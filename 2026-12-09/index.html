@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APL 2.3 第 3 堂｜無人店的代價</title>
+<style>
+:root{
+  --topbar:#123d32;
+  --ink:#162e28;
+  --muted:#52645d;
+  --green:#176d50;
+  --green-dark:#10523c;
+  --bg:#f2f7f3;
+  --pale:#eaf3ef;
+  --border:#cbded0;
+  --warn-bg:#fff6df;
+  --warn-border:#b77a1d;
+  --red:#a04a2a;
+  --red-bg:#fdf2ee;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.65 "Microsoft JhengHei","PingFang HK",sans-serif;
+}
+header.topbar{
+  background:var(--topbar);
+  color:#fff;
+  padding:14px 20px;
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topbar-kicker{font-size:14px;opacity:.9;margin:0}
+.topbar-title{font-size:24px;font-weight:700;margin:2px 0 0}
+.topbar-badge{
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:14px;
+  font-weight:700;
+}
+main{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+.notice{
+  background:var(--warn-bg);
+  border-left:5px solid var(--warn-border);
+  padding:12px 15px;
+  border-radius:6px;
+  margin-bottom:16px;
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin:16px 0;
+}
+h2{margin:0 0 10px;font-size:21px;color:var(--topbar)}
+h3{margin:12px 0 6px;font-size:18px;color:var(--green)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.link-btn{
+  font:inherit;
+  font-weight:700;
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+  display:inline-block;
+  text-decoration:none;
+}
+button:hover,.link-btn:hover{background:var(--green-dark)}
+button.secondary{
+  background:#e3eee6;
+  color:#173b30;
+  border:1px solid #9bb6a2;
+}
+button.secondary:hover{background:#d4e5d9}
+button.scenario-btn[aria-pressed="true"],button.toggle-btn[aria-pressed="true"]{
+  background:var(--topbar);
+  color:#fff;
+  border-color:var(--topbar);
+}
+.scenario-desc{
+  margin:12px 0 0;
+  padding:12px 14px;
+  background:var(--pale);
+  border-radius:7px;
+  border:1px solid var(--border);
+}
+pre.prompt-box{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#f7fbf8;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:14px;
+  margin:10px 0;
+  font:16px/1.6 "Microsoft JhengHei",sans-serif;
+}
+.status{
+  min-height:1.4em;
+  font-weight:700;
+  color:var(--green);
+  margin:6px 0 0;
+}
+.demo-box{
+  margin-top:12px;
+  padding:14px;
+  border-radius:8px;
+  background:#f8faf9;
+  border:1px dashed #6b8d7e;
+}
+.demo-warn{
+  display:inline-block;
+  background:var(--warn-bg);
+  color:#6c4507;
+  border:1px solid #d4a64a;
+  font-size:13.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:5px;
+  margin-bottom:8px;
+}
+.checklist{list-style:none;padding:0;margin:12px 0}
+.checklist li{
+  padding:10px 12px;
+  margin:8px 0;
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--green)}
+.summary-badge{
+  padding:12px 14px;
+  border-radius:7px;
+  background:var(--pale);
+  border:1px solid #89b39d;
+  font-weight:700;
+  margin-top:10px;
+}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.mini-card{
+  background:#f8fbf9;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+}
+.tag-high{color:var(--red);font-weight:700}
+.tag-med{color:#9c6b16;font-weight:700}
+.tag-low{color:var(--green);font-weight:700}
+.stance-card{
+  margin-top:12px;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+.stance-weak{background:var(--red-bg);border-color:#dfb0a1}
+.stance-strong{background:var(--pale);border-color:#93beab}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale);color:var(--topbar)}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  main{padding:12px 12px 32px}
+  .topbar-title{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="topbar-kicker">HKIT APL 應用學習｜Module 2 · 2.3 AI 與零售 · 第 3 堂</p>
+      <h1 class="topbar-title">無人店的代價（教師投影示範台 × 課後自學頁）</h1>
+    </div>
+    <span class="topbar-badge">唯一正式功課：紙本工作紙</span>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>課堂模式提醒（Zero-Distraction Live Demo）：</strong>堂上由<strong>老師在主螢幕操作示範</strong>並帶領全班口頭問答，同學全程<strong>不開電腦／手機</strong>，把專注力留給討論並直接手寫入<strong>紙本工作紙</strong>（課後可重溫本頁或自行切換其他情境練習）。
+  </div>
+
+  <section class="panel" aria-labelledby="sec-scenario">
+    <h2 id="sec-scenario">先選本堂分析情境（Prompt 會自動套用）</h2>
+    <p>全班預設使用「香港屋邨 24 小時社區便利店」進行示範與分析；完成主要要求後，亦可在下兩組香港情境切換比較：</p>
+    <div class="row" role="group" aria-label="零售情境切換">
+      <button type="button" class="secondary scenario-btn" data-scenario="estate" aria-pressed="true">香港屋邨 24 小時社區便利店（預設）</button>
+      <button type="button" class="secondary scenario-btn" data-scenario="ramen" aria-pressed="false">24 小時無人韓式拉麵店</button>
+      <button type="button" class="secondary scenario-btn" data-scenario="store" aria-pressed="false">香港舊區傳統士多</button>
+    </div>
+    <div id="scenarioDesc" class="scenario-desc"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step1">
+    <h2 id="sec-step1">Step 1｜複製 Prompt A 問 Gemini（收集四方原料）</h2>
+    <p>我們不問「無人店好唔好」，而是強制 AI 分別站在<strong>店主、前線員工、顧客、私隱／監管專員</strong>角度列出正反觀點：</p>
+    <pre id="promptAText" class="prompt-box"></pre>
+    <div class="row">
+      <button type="button" id="copyPromptABtn">複製 Prompt A</button>
+      <a class="link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini</a>
+      <button type="button" class="secondary" id="toggleDemoABtn" aria-expanded="false" aria-controls="demoABox">教師一鍵示範（Prompt A 參考輸出）</button>
+    </div>
+    <p id="statusA" class="status" aria-live="polite"></p>
+    <div id="demoABox" class="demo-box" hidden>
+      <span class="demo-warn">教學示範參考，非即時 AI 生成（課室未能登入 Gemini 時對照用）</span>
+      <div id="demoAContent"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step2">
+    <h2 id="sec-step2">Step 2｜複製 Prompt B 追問數據界線 ＋ 5 項 AI 體檢清單</h2>
+    <p>收到 Gemini 第一輪回覆後，<strong>在同一對話繼續貼上 Prompt B</strong>（不屈 AI、改以商業數據顧問角度補出隱形角色與開舖前必收指標），並用下方 5 項體檢清單與全班舉手對照（結果直接勾選於紙本<strong>第二部分 B</strong>，不須抄寫螢幕句子）：</p>
+    <pre id="promptBText" class="prompt-box"></pre>
+    <div class="row">
+      <button type="button" id="copyPromptBBtn">複製 Prompt B</button>
+      <button type="button" class="secondary" id="toggleDemoBBtn" aria-expanded="false" aria-controls="demoBBox">教師一鍵示範（Prompt B 顧問追問對照）</button>
+    </div>
+    <p id="statusB" class="status" aria-live="polite"></p>
+    <div id="demoBBox" class="demo-box" hidden>
+      <span class="demo-warn">教學示範參考，非即時 AI 生成</span>
+      <div id="demoBContent"></div>
+    </div>
+
+    <h3>AI 商業數據界線體檢清單（教師投影全班舉手打勾，課後可自測）</h3>
+    <ul class="checklist" id="biasChecklist">
+      <li><label><input type="checkbox" data-tag="本店真實營運數據"><span>1. 有沒有提供「這間店」的<strong>真實營運數字</strong>（而非只用「龐大投入／大幅削減」等通識形容詞）？</span></label></li>
+      <li><label><input type="checkbox" data-tag="開舖前必收反制指標"><span>2. 有沒有列出開舖前必須先收集的<strong>「反制指標／關鍵數據」</strong>（如長者現金客佔比、月維護費、故障退客率）？</span></label></li>
+      <li><label><input type="checkbox" data-tag="第5方隱形持份者"><span>3. 有沒有主動補足指令以外的<strong>「第 5 方隱形持份者」</strong>（如凌晨送貨供應商／麵包車司機、商場鄰居與保安）？</span></label></li>
+      <li><label><input type="checkbox" data-tag="香港最新實證與PCPD護欄"><span>4. 有沒有結合<strong>香港最新實測事故與 PCPD（2024）四支柱落地護欄</strong>（如觀塘困客爬窗結業、數百呎 6 位數投資）？</span></label></li>
+      <li><label><input type="checkbox" data-tag="商業輕重取捨與排序"><span>5. 有沒有幫店主<strong>判斷輕重緩急（高／中／低）</strong>，而非四方 12 點平排一樣重？</span></label></li>
+    </ul>
+    <div id="checklistSummary" class="summary-badge" aria-live="polite">
+      請根據 Gemini 第一輪回答逐項檢驗：<strong>目前未通過／欠缺 5 項</strong>（正正證明「無本地數據輸入 → AI 只能出通用模版」，請將最關鍵的補救寫入紙本「第二部分 C」！）。
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step3">
+    <h2 id="sec-step3">Step 3｜第三部分＆第四部分輔助尺（程度判斷 × 立場對照 × PCPD 護欄）</h2>
+    <p>紙本<strong>第三部分分析表</strong>必須由你自己決定「高／中／低」，<strong>第四部分</strong>須提出有護欄的個人立場與約 100 字反思：</p>
+    <div class="grid3">
+      <div class="mini-card">
+        <div class="tag-high">高影響（High）</div>
+        <p>涉及基本生計（失業）、大額投資虧蝕、不可逆轉生物特徵私隱風險、被困人身安全或徹底排拒長者客群。</p>
+      </div>
+      <div class="mini-card">
+        <div class="tag-med">中影響（Medium）</div>
+        <p>造成明顯不便或摩擦，但可透過清晰指引、轉型培訓或客服機制逐步緩解。</p>
+      </div>
+      <div class="mini-card">
+        <div class="tag-low">低影響（Low）</div>
+        <p>屬短期適應性質，或社區內已有充足替代店舖與補救方法。</p>
+      </div>
+    </div>
+
+    <h3>立場寫作對照：切換看看「空泛立場」與「有理據＋有護欄立場」的分別</h3>
+    <div class="row" role="group" aria-label="立場對照切換">
+      <button type="button" class="secondary toggle-btn" data-stance="strong" aria-pressed="true">查看高分示範：有條件＋有證據＋有護欄</button>
+      <button type="button" class="secondary toggle-btn" data-stance="weak" aria-pressed="false">查看常見失分：空泛一面倒立場</button>
+    </div>
+    <div id="stanceDisplay" class="stance-card stance-strong"></div>
+
+    <h3>香港 PCPD（2024）《AI：個人資料保障模範框架》四大護欄參考</h3>
+    <div class="grid2">
+      <div class="mini-card"><strong>1. 管治與問責：</strong>指定專責人員監督，不得推卸「電腦出錯」。</div>
+      <div class="mini-card"><strong>2. 風險評估與人性監督：</strong>錯扣數、被反鎖或爭議必須有真人介入處理。</div>
+      <div class="mini-card"><strong>3. 資料安全與適度收集：</strong>不為賣零食而過度強制人臉識別。</div>
+      <div class="mini-card"><strong>4. 透明度與告知：</strong>進店前顯眼告示鏡頭用途、保留期與申訴方法。</div>
+    </div>
+
+    <h3>本堂實測可播參考資源</h3>
+    <ul>
+      <li>RTHK《凝聚香港》無人商店是商機還是危機？（05:00）：<a href="https://www.youtube.com/watch?v=2TBiVWoj1Ko" target="_blank" rel="noopener">YouTube 官方片段</a></li>
+      <li>TVB《時事多面睇》無人經濟關鍵挑戰（10:18）：<a href="https://www.youtube.com/watch?v=ERd4BbhG1mo" target="_blank" rel="noopener">TVB News 官方片段</a></li>
+      <li>海外對照：內地貨櫃無人店 <a href="https://www.youtube.com/watch?v=1gFKDweZ_jM" target="_blank" rel="noopener">Auchan Minute</a>｜新加坡 <a href="https://www.youtube.com/watch?v=g-d4duIJ-oQ" target="_blank" rel="noopener">7-Eleven Shop &amp; Go</a>｜<a href="https://www.youtube.com/watch?v=ZX5nTV8lwr0" target="_blank" rel="noopener">Jen Golbeck TED</a></li>
+      <li>香港個人資料私隱專員公署 PCPD（2024）：<a href="https://www.pcpd.org.hk/tc_chi/resources_centre/publications/files/ai_protection_framework.pdf" target="_blank" rel="noopener">AI 個人資料保障模範框架（PDF）</a></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var SCENARIOS = {
+    estate: {
+      label: "香港屋邨 24 小時社區便利店",
+      desc: "<strong>情境背景：</strong>位於香港公屋／居屋商場地下，客群包括早出晚歸上班族、學生及區內長者。現有 3 名全職＋夜更兼職，店主考慮改裝為「拿了就走」全無人便利店。",
+      promptA: "我們正在評估香港一間屋邨「24 小時社區便利店」應否全面改造成「無人零售店（拿了就走，無駐店收銀員）」。\n請分別以「店主／管理層」、「前線員工」、「顧客」、「私隱／監管專員」四個持份者身份，各列出 2 至 3 個他們最關注的具體好處、憂慮或代價（正反皆可），並用繁體中文分點作答。",
+      promptB: "剛才的四方分析很工整，但因為我未提供本店真實營運數據，這份回覆只屬「通用參考清單」。\n請你以商業數據分析顧問身份補充：\n1. 【隱形盲區】除上述四方外，這間屋邨店實際營運還遺漏了哪 2 個「隱形持份者」或突發環節（如凌晨送貨簽收、商場鄰居／保安）？\n2. 【必收真實數據】既然你沒有本店帳目，若店主決定改不改無人店，開舖前必須先收集哪 3 組具體真實數據／反制指標（切勿虛構數字），才不會只被「省夜更人工」誤導？\n3. 【人機界線】上述 12 個觀點中，哪部分必須留給香港店主與社區親自權衡輕重（高／中／低），AI 無法代答？",
+      demoA: "<ul><li><strong>店主／管理層：</strong>可舒緩夜班招聘難題與長期人力成本；但前期改裝及系統維護「資本投入龐大」、回本期可能過長，且斷網或防損錯帳風險高。</li><li><strong>前線員工：</strong>免除通宵當值的安全與健康風險；但面對收銀職位縮減、跨區補貨及數碼技能與監察壓力，失去與街坊互動人情味。</li><li><strong>顧客：</strong>上班族與學生可免排隊快買；但屋邨長者面對數碼鴻溝（慣用現金／八達通），亦失去翻熱熟食、代繳帳單及故障即時支援。</li><li><strong>私隱／監管專員：</strong>全場鏡頭與生物辨識須嚴守香港《個人資料（私隱）條例》告知及保存期；禁向 18 歲以下售煙酒難核實，且自動扣款易生消費爭議。</li></ul>",
+      demoB: "<ul><li><strong>【隱形盲區】第 5 方角色：</strong>(1) 凌晨送貨的供應商與麵包車司機（無人駐店誰開閘點貨簽收及點算損耗？）；(2) 屋邨商場鄰居與夜間保安（須額外替店方處理故障警鐘及醉客衝突）。</li><li><strong>【必收真實數據／反制指標】不虛構假數，開舖前必收 3 組實數：</strong>(1) 屋邨深夜 22:00–06:00 實際成交宗數與<strong>長者現金／八達通客佔比</strong>；(2) 本地<strong>6 位數改裝資本攤折＋技術維護開支（TVB 案例佔營運 10%+）</strong>vs 現有夜更薪金；(3) <strong>每千單誤扣／系統故障投訴與門鎖反鎖退客率</strong>。</li><li><strong>【人機界線】AI 無法代答：</strong>上述 12 點全部平排寫出，究竟「慳夜更人工」抑或「排拒長者／第 486 章生物特徵風險」屬於高影響不可妥協，必須由香港店主與社區親自定輕重。</li></ul>"
+    },
+    ramen: {
+      label: "24 小時無人韓式拉麵店",
+      desc: "<strong>情境背景：</strong>參考香港實例（RTHK／TVB 報道）：以自動售賣機收款、顧客自助取料與電磁爐煮麵，晚上不設駐店店員，技術系統支出佔整體營運成本一成以上。",
+      promptA: "我們正在評估香港一間「24 小時無人韓式拉麵店」（靠售賣機點餐與自助煮麵，無店員駐守）的運作與影響。\n請分別以「店主／管理層」、「前線員工」、「顧客」、「私隱／監管專員」四個持份者身份，各列出 2 至 3 個他們最關注的具體好處、憂慮或代價（正反皆可），並用繁體中文分點作答。",
+      promptB: "剛才的四方分析很工整，但因為我未提供本店真實營運數據，這份回覆只屬「通用參考清單」。\n請你以商業數據分析顧問身份補充：\n1. 【隱形盲區】除上述四方外，這間無人拉麵店還遺漏了哪 2 個「隱形持份者」或突發場景（如：食環清潔承辦商、鄰近大廈管理處／熱湯燙傷責任）？\n2. 【必收真實數據】開舖前必須先收集哪 3 組具體真實數據／反制指標（提示：技術開支可佔一成以上、公物被盜與卡機退單），切勿作假數？\n3. 【人機界線】哪部分輕重取捨必須由店主與食客親自承擔判斷？",
+      demoA: "<ul><li><strong>店主／管理層：</strong>解決凌晨請人困難並吸納學生宵夜客；但系統開支佔成本一成以上、斷 Wi-Fi 即停擺，且須靠多部 CCTV 防範盜竊。</li><li><strong>前線員工：</strong>免去通宵守舖，但須於日間負責高密度備料、清潔消毒機器與處理遙距投訴。</li><li><strong>顧客：</strong>宵夜選擇多且流程新鮮；但遇配料包難開、機器卡住或清潔度不理想時沒有即時人手幫助。</li><li><strong>私隱／監管專員：</strong>關注食物安全自潔責任誰屬、熱水與電磁爐無人監管安全，以及多部防盜鏡頭有否清晰告知顧客。</li></ul>",
+      demoB: "<ul><li><strong>【隱形盲區】第 5 方角色：</strong>凌晨無人收拾下的食環及外判清潔承辦商、同區商廈管理處及大廈火警／熱水燙傷責任方。</li><li><strong>【必收真實數據／反制指標】</strong>單店深夜實際出麵碗數、每月技術與 6 部 CCTV 維護費佔比（是否高於人工）、每月因斷網／開包失敗導致的退款及掛鐘等公物失竊損耗。</li><li><strong>【人機界線】</strong>省夜更人工能否換取衛生安全與食客口碑，須由店主按真實數字與街坊評價決定。</li></ul>"
+    },
+    store: {
+      label: "香港舊區傳統士多",
+      desc: "<strong>情境背景：</strong>連結 2.3a：位於舊區街角 300 呎傳統士多，售賣散裝飲品零食與日用品，熟客多為長者與學生，習慣現金交易並向店主搭單問價寒暄。",
+      promptA: "我們正在評估香港舊區一間 300 呎「傳統街角士多」應否改裝成全「無人零售店（需手機掃碼或拍卡開門，無店主看舖）」。\n請分別以「店主／管理層」、「前線員工（或家族幫手）」、「顧客（含舊區長者）」、「私隱／監管專員」四個持份者身份，各列出 2 至 3 個具體好處、憂慮或代價（正反皆可），用繁體中文分點作答。",
+      promptB: "剛才的四方分析很工整，但因為我未提供這間 300 呎小店的帳目，這份回覆只屬「通用參考清單」。\n請你以商業數據分析顧問身份補充：\n1. 【隱形盲區】有沒有遺漏獨居長者／街坊互助據點、家長信任，以及散裝無條碼貨與送貨司機交收等問題？\n2. 【必收真實數據】若老闆評估應否花 6 位數改裝，開舖前必先核對哪 3 組真實經營數字／反制指標？\n3. 【人機界線】街坊人情價值與小店生存底線，為何 AI 無法替店主打分？",
+      demoA: "<ul><li><strong>店主：</strong>理論上可延長營業至深夜；實際上面對數十萬港元感測改裝成本遠高於小店盈利，散裝貨亦難全部上碼。</li><li><strong>員工／家人：</strong>免卻長時間看舖，但原本賴以為生的工作與街坊口碑一同消失。</li><li><strong>顧客（長者與街坊）：</strong>年輕人夜晚可買水；但大量長者慣用現金且不擅用手機開門，直接被排斥在外。</li><li><strong>私隱／監管專員：</strong>舊式細舖若全場密裝人臉／動作鏡頭會帶來強烈的街坊不信任與第 486 章合規負擔。</li></ul>",
+      demoB: "<ul><li><strong>AI 常見遺漏群體：</strong>獨居長者（依賴士多順便有人留意安全）、區內中小學生家長（放心子女去熟人商店購物）。</li><li><strong>不貼香港實況處：</strong>300 呎士多不可能套用大型連鎖便利店標準計算回本。</li><li><strong>須標記「待查證」主張：</strong>小店日均交易額是否足以負擔每月寬頻及系統保養開支。</li></ul>"
+    }
+  };
+
+  var STANCES = {
+    strong: {
+      cls: "stance-card stance-strong",
+      html: "<h4>高分示例（有條件試點 ＋ 分析表證據 ＋ PCPD 護欄）</h4><p>「對香港屋邨社區便利店，我<strong>不建議全面無人化，而是建議『日間保留真人店員＋僅於深夜 12:00–06:00 試用局部自助機（半無人）』</strong>。根據我的分析表，雖然店主在深夜面對請人困難，但全面改裝成本可達六位數且屋邨長者慣用現金與真人幫忙（顧客及社區代價為『高』）。因此我加上三道護欄：(1) 日間維持現金與八達通人工櫃位；(2) 入口只使用一般防盜閉路電視，<strong>絕不啟用人臉識別</strong>並清晰張貼《私隱條例》用途告示；(3) 深夜遇門鎖或扣數異常時，須設 24 小時一鍵接通真人遙距解鎖客服。」</p>"
+    },
+    weak: {
+      cls: "stance-card stance-weak",
+      html: "<h4>較弱示例（容易在 Rubric 失分）</h4><p>「我覺得無人便利店很先進又不用排隊，香港應該全面推廣，幫老闆省人工又可以 24 小時買嘢。雖然有私隱問題同員工會少咗份工，但科技進步無可避免，大家習慣吓就得。」</p><p><strong>失分原因：</strong>(1) 沒有引用自己分析表的高／中／低比較；(2) 忽略香港 6 位數成本與長者現金現實；(3) 完全沒有提出任何減少傷害的條件與護欄。</p>"
+    }
+  };
+
+  var currentKey = "estate";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function renderScenario(key) {
+    currentKey = key;
+    var s = SCENARIOS[key];
+    $("scenarioDesc").innerHTML = s.desc;
+    $("promptAText").textContent = s.promptA;
+    $("promptBText").textContent = s.promptB;
+    $("demoAContent").innerHTML = s.demoA;
+    $("demoBContent").innerHTML = s.demoB;
+    document.querySelectorAll(".scenario-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.scenario === key));
+    });
+    $("statusA").textContent = "";
+    $("statusB").textContent = "";
+  }
+
+  function renderStance(kind) {
+    var obj = STANCES[kind];
+    var box = $("stanceDisplay");
+    box.className = obj.cls;
+    box.innerHTML = obj.html;
+    document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.stance === kind));
+    });
+  }
+
+  function updateChecklistSummary() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#biasChecklist input[type=checkbox]"));
+    var unchecked = boxes.filter(function (cb) { return !cb.checked; }).map(function (cb) { return cb.dataset.tag; });
+    var summary = $("checklistSummary");
+    if (unchecked.length === 0) {
+      summary.innerHTML = "<strong>5 項已全部核實通過！</strong>請記下你最想補充驗證的一個真實香港數據到工作紙「第二部分 C」。";
+    } else {
+      summary.innerHTML = "尚有 <strong>" + unchecked.length + " 項未通過／待補全</strong>（" + unchecked.join("、") + "）——先在紙本「第二部分 B」打勾記低，再挑選最關鍵的一項寫入「第二部分 C」！";
+    }
+  }
+
+  function copyText(text, statusId) {
+    var target = $(statusId);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        target.textContent = "已複製到剪貼簿，可直接貼到 Gemini。";
+      }).catch(function () {
+        fallbackCopy(text, target);
+      });
+    } else {
+      fallbackCopy(text, target);
+    }
+  }
+
+  function fallbackCopy(text, target) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    target.textContent = ok ? "已複製到剪貼簿，可直接貼到 Gemini。" : "未能自動複製，請手動選取上方文字按 Ctrl+C。";
+  }
+
+  document.querySelectorAll(".scenario-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderScenario(btn.dataset.scenario); });
+  });
+
+  document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderStance(btn.dataset.stance); });
+  });
+
+  $("copyPromptABtn").addEventListener("click", function () {
+    copyText($("promptAText").textContent, "statusA");
+  });
+  $("copyPromptBBtn").addEventListener("click", function () {
+    copyText($("promptBText").textContent, "statusB");
+  });
+
+  $("toggleDemoABtn").addEventListener("click", function () {
+    var box = $("demoABox");
+    var nextHidden = !box.hidden;
+    box.hidden = nextHidden;
+    $("toggleDemoABtn").setAttribute("aria-expanded", String(!nextHidden));
+  });
+  $("toggleDemoBBtn").addEventListener("click", function () {
+    var box = $("demoBBox");
+    var nextHidden = !box.hidden;
+    box.hidden = nextHidden;
+    $("toggleDemoBBtn").setAttribute("aria-expanded", String(!nextHidden));
+  });
+
+  document.querySelectorAll("#biasChecklist input[type=checkbox]").forEach(function (cb) {
+    cb.addEventListener("change", updateChecklistSummary);
+  });
+
+  renderScenario("estate");
+  renderStance("strong");
+  updateChecklistSummary();
+})();
+</script>
+</body>
+</html>
