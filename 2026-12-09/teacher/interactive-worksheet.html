@@ -313,7 +313,10 @@ body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
     <div class="task-head">
       <h2>任務四｜商業數據分析鏈 ＆ 人機分工設計（S41–S43｜針對所選「拉麵店」或「士多」）</h2>
       <div class="task-actions no-print">
-        <button type="button" class="mini-btn fill" data-fill-task="t4">✨ 填入任務四示範</button>
+        <button type="button" class="mini-btn fill" data-fill-t4="描述">✨ 描述款</button>
+        <button type="button" class="mini-btn fill" data-fill-t4="診斷">✨ 診斷款</button>
+        <button type="button" class="mini-btn fill" data-fill-t4="預測">✨ 預測款</button>
+        <button type="button" class="mini-btn fill" data-fill-t4="建議">✨ 建議款</button>
         <button type="button" class="mini-btn" data-clear-task="t4">清除本題</button>
       </div>
     </div>
@@ -525,25 +528,95 @@ const DEMO_T3_BY_SCENARIO = {
 
 const DEMO_T4_BY_SCENARIO = {
   A: {
-    radios: { t4_3_type: "診斷" },
-    fields: {
-      t4_1_q: "深夜無人煮麵故障頻繁，加上 10%+ 技術開支，全無人化會否令口碑同回本一齊出事？",
-      t4_2_metrics: "真實數據：22:00–06:00 每晚實售碗數、不同配料出錯次數；反制指標：月度故障退單率（％）。",
-      t4_3_finding: "診斷發現過半數退單集中在兩款配料包拆封及深夜無職員解困時段，日間反而需要人手兼顧備料與衛生。",
-      t4_4_decision: "支持改採「日間真人＋深夜半無人＋遙距一鍵協助」方案；仍須查證 6 部 CCTV 年維護費與第 486 章告示合規審查。",
-      t4_5a_ai: "快速分類故障時段紀錄、歸納四方潛在風險清單，並協助擬定告示牌條文初稿。",
-      t4_5b_human: "核實本店真實收支與退單損失、判斷顧客體驗與技術成本輕重，並為第 486 章合規負最終責任。"
+    "描述": {
+      radios: { t4_3_type: "描述" },
+      fields: {
+        t4_1_q: "現時無人拉麵店 24 小時各時段的實際銷售分布、故障頻率與技術開支現況究竟是怎樣？",
+        t4_2_metrics: "真實數據：分時段每小時實售碗數、每日 Wi-Fi／煮麵機維護開支佔比；反制指標：每百單故障退單宗數。",
+        t4_3_finding: "描述統計顯示 22:00–02:00 佔全日銷量約三成，但同段技術維護佔營運成本逾一成，且連掛鐘亦曾遭竊，無人在場時設備報修延誤明顯。",
+        t4_4_decision: "掌握基準現況：不可單憑深夜有生意就誤以為純無人更賺錢；須進一步查證不同時段毛利淨額與 6 部 CCTV 年費。",
+        t4_5a_ai: "自動彙整 24 小時 POS 銷量與故障紀錄，生成分時段表現對比圖與摘要表。",
+        t4_5b_human: "由人親自核對帳目單據真實性、界定哪些突發損失（如品牌口碑與公物損毀）必須納入決策，並承擔最終拍板責任。"
+      }
+    },
+    "診斷": {
+      radios: { t4_3_type: "診斷" },
+      fields: {
+        t4_1_q: "深夜無人煮麵故障與退單頻繁，背後究竟是哪個環節導致顧客不滿與 10%+ 技術開支失血？",
+        t4_2_metrics: "真實數據：故障發生時段分布、各款配料卡紙／打不開次數；反制指標：負評／棄買流失率。",
+        t4_3_finding: "診斷發現過半數求助與退單集中在深夜無職員當值時「拆開湯包／加熱逾時」卡關，加上斷網即全機停擺，反映純自助欠缺現場容錯力。",
+        t4_4_decision: "支持放棄全無人模式，改採「日間真人＋深夜遙距一鍵協助＋簡化配料包」；仍須查證店員調班勞工法例與第 486 章 CCTV 告示細節。",
+        t4_5a_ai: "快速按時段與機台代碼歸類大量客服與故障文字紀錄，找出高頻異常組合。",
+        t4_5b_human: "由人親身到店試用確認「拆包手感與老人家操作難度」，判斷顧客體驗代價輕重，並親自決定補救投資額度。"
+      }
+    },
+    "預測": {
+      radios: { t4_3_type: "預測" },
+      fields: {
+        t4_1_q: "若未來一年維持「全無人化」與加裝 AI 感測鏡頭，店舖 12 個月後能否回本，抑或會加速虧損？",
+        t4_2_metrics: "真實數據：近 3 個月深夜客流增長／回頭率、6 位數改裝投資總額；反制指標：未來機器折舊＋維護佔比上升幅度。",
+        t4_3_finding: "按保守退單率與 10%+ 維護佔比推算，若回頭客因無人求助下降 15%，6 位數設備攤折期將拉長至兩年以上，回本風險高於半無人模式。",
+        t4_4_decision: "決定暫不追加純無人全自動設備，先做 3 個月「半無人試點」收集實數再定去留；須查證租約續期條款與通膨後夜更薪金報價。",
+        t4_5a_ai: "協助建立三套情境推算表（樂觀／基準／悲觀客流與維護費），快速試算不同月賣碗數下的回本點。",
+        t4_5b_human: "由人決定採納哪套保守假設作風險底線、設定「連蝕兩季即止蝕轉型」的商業紅線，並對投資損益全權負責。"
+      }
+    },
+    "建議": {
+      radios: { t4_3_type: "建議" },
+      fields: {
+        t4_1_q: "兼顧深夜人手難請與顧客安全私隱，這間韓式拉麵店明天應採取什麼具體營運與護欄方案？",
+        t4_2_metrics: "真實數據：日／夜各時段淨利、夜更招聘實際成本；反制指標：遙距求助 30 秒內接通率、第 486 章合規審查通過率。",
+        t4_3_finding: "綜合對比後，建議採「日間 1 名店員補貨助客 ＋ 22:00 後半無人配雙向通話掣及第 486 章明示告示」，比全無人或全人手通宵更具韌性。",
+        t4_4_decision: "正式拍板「日間真人＋深夜半無人＋4 項平面圖護欄」試點；仍須查證夜間雙重防火／門鎖逃生合規（防重演觀塘反鎖爬窗事故）。",
+        t4_5a_ai: "生成不同排班組合與護欄檢核清單初稿，並草擬第 486 章／PCPD 用途告示牌措辭。",
+        t4_5b_human: "由人與員工協商日間工作轉型條件、親自覆核緊急逃生與私隱紅線，並承擔最終營運與法律合規責任。"
+      }
     }
   },
   B: {
-    radios: { t4_3_type: "建議" },
-    fields: {
-      t4_1_q: "舊區 300 呎士多若投入 6 位數改裝費，會否因趕走長者現金熟客而倒蝕？",
-      t4_2_metrics: "真實數據：每日長者／學生現金與八達通交易佔比、散裝貨毛利；反制指標：熟客流失率 vs 系統月費佔比。",
-      t4_3_finding: "分析顯示逾半日常營業額來自白天現金熟客與人情互動，AI 視覺改裝開支遠高於節省的工資。",
-      t4_4_decision: "支持維持真人看舖（只引自助八達通／電子付款機助減排隊）；仍須查證店東資金上限與租約年期。",
-      t4_5a_ai: "整理收銀流水對比不同時段毛利結構，列出低成本數位化輔助工具選項。",
-      t4_5b_human: "決定不可因慳工資而犧牲長者鄰里照顧價值，由店主親自把關經營定位。"
+    "描述": {
+      radios: { t4_3_type: "描述" },
+      fields: {
+        t4_1_q: "舊區 300 呎傳統士多現時的客群年齡、付款方式及各類貨品毛利真實分佈是怎樣？",
+        t4_2_metrics: "真實數據：每日長者／學生現金與八達通交易佔比（％）、散裝零食／雜貨毛利率；反制指標：無智能手機熟客每日到訪人次。",
+        t4_3_finding: "描述統計顯示逾六成日常流水來自白天街坊現金與傳統八達通消費，單價細且多散裝無條碼貨品，凌晨實質客量極微。",
+        t4_4_decision: "確認「現金熟客＋散裝高頻小額」是士多命脈，不具備全無人店客群基礎；仍須查證實地舖租及電費負擔。",
+        t4_5a_ai: "整理每日收銀機與進貨紀錄，快速歸納現金／電子付款比例與暢銷低毛利貨品類別。",
+        t4_5b_human: "由人親自核對紙本帳簿與人情賒借往來（系統以外的社區關係），判斷哪些無形熟客價值不可用金額取代。"
+      }
+    },
+    "診斷": {
+      radios: { t4_3_type: "診斷" },
+      fields: {
+        t4_1_q: "為什麼過去鄰近舊區曾出現類似無人店短期結業？若士多照搬會有什麼致命病因？",
+        t4_2_metrics: "真實數據：實測無人門禁掃碼失敗率、長者棄購率；反制指標：顧客被反鎖或誤扣後再光顧率。",
+        t4_3_finding: "診斷顯示兩大主因：(1) App 實名與信用卡按金門檻直接把獨居長者與學生拒諸門外；(2) 散裝貨難用低成本條碼機準確辨識，而 AI 視覺又需 6 位數投資。",
+        t4_4_decision: "拍板「不能拆走真人收銀」，最多保留實體現金與八達通自助簡化機；須查證 6 位數視覺設備在 300 呎細舖的電力與防火負荷。",
+        t4_5a_ai: "歸納過往零售結業案例與四方痛點對照表，整理出長者體驗與技術成本失衡的因果清單。",
+        t4_5b_human: "由人親自向舊區長者熟客溝通了解真正困難，確認「人情照顧」屬不可外包的核心價值，自己作取捨決定。"
+      }
+    },
+    "預測": {
+      radios: { t4_3_type: "預測" },
+      fields: {
+        t4_1_q: "若店主強行借錢投入 6 位數把 300 呎士多改成全無人店，半年至一年後的現金流與熟客量會變成怎樣？",
+        t4_2_metrics: "真實數據：現時月均純利、改裝分期攤折與維護月費；反制指標：長者現金熟客半年累計流失比例。",
+        t4_3_finding: "按士多低毛利及長者客群佔比推算，若改裝後失去四成長者現金客並新增一成以上系統維護開支，半年內極可能出現現金流負數。",
+        t4_4_decision: "強烈否決全無人化改裝投資，保留現金安全墊應對租金壓力；仍須查證業主明年續租加幅與家人可支援看舖時數。",
+        t4_5a_ai: "快速建立改裝前後每月損益與現金流敏感度測試模型，算出流失客數對回本的影響。",
+        t4_5b_human: "由人親自決定可承受的最高虧損底線與家庭生計保障原則，為店主身家與員工生計負上最終把關責任。"
+      }
+    },
+    "建議": {
+      radios: { t4_3_type: "建議" },
+      fields: {
+        t4_1_q: "在不多花 6 位數大改裝的前提下，傳統士多應採什麼務實升級策略，兼顧效率、人情與私隱合規？",
+        t4_2_metrics: "真實數據：白天排隊最久時段交易宗數、簡易八達通終端月租；反制指標：熟客滿意度與第 486 章防盜告示完備度。",
+        t4_3_finding: "建議維持「真人駐店看舖＋保留現金與八達通雙線＋門外張貼第 486 章有限度防盜告示（不採人臉識別）」，以低成本改善繁忙時段結帳速度。",
+        t4_4_decision: "決定不走無人化，改為「低成本微數碼化護熟客」；須查證電子支付手續費回贈方案及防盜鏡頭不拍及街道途人。",
+        t4_5a_ai: "比較市面上低成本零售輔助方案（八達通機／簡易庫存表格），生成員工與熟客溝通告示草稿。",
+        t4_5b_human: "由人拍板拒絕高風險跟風轉型，親手設定「絕不趕走無手機長者」的社區商業準則並承擔經營責任。"
+      }
     }
   }
 };
@@ -862,12 +935,27 @@ function getCurrentScenario() {
   return r ? r.value : "A";
 }
 
+function getCurrentT4Type() {
+  const r = document.querySelector('input[name="t4_3_type"]:checked');
+  return r ? r.value : "診斷";
+}
+
+function fillTask4Variant(t4Type) {
+  const scen = getCurrentScenario();
+  const byType = DEMO_T4_BY_SCENARIO[scen] || DEMO_T4_BY_SCENARIO.A;
+  const d = byType[t4Type] || byType["診斷"];
+  applyFields(d.fields, true);
+  applyRadios(d.radios);
+  syncOptionVisuals();
+  scheduleSave();
+}
+
 function fillTask(id) {
   const scen = getCurrentScenario();
   if (id === "t1") applyFields(DEMO_T1, true);
   else if (id === "t2") { applyChecks(DEMO_T2.checks); applyRadios(DEMO_T2.radios); applyFields(DEMO_T2.fields, true); }
   else if (id === "t3") { const d = DEMO_T3_BY_SCENARIO[scen]; applyFields(d.fields, true); applyRadios(d.radios); }
-  else if (id === "t4") { const d = DEMO_T4_BY_SCENARIO[scen]; applyFields(d.fields, true); applyRadios(d.radios); }
+  else if (id === "t4") { fillTask4Variant(getCurrentT4Type()); return; }
   else if (id === "t5") { drawDemoFloorplan(); applyFields(DEMO_T5, true); }
   else if (id === "t6") { applyRadios(DEMO_T6.radios); applyFields(DEMO_T6.fields, true); }
   else if (id === "t7") applyFields(DEMO_T7, true);
@@ -909,6 +997,9 @@ document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach
 });
 document.querySelectorAll("[data-fill-task]").forEach(btn => {
   btn.addEventListener("click", () => fillTask(btn.dataset.fillTask));
+});
+document.querySelectorAll("[data-fill-t4]").forEach(btn => {
+  btn.addEventListener("click", () => fillTask4Variant(btn.dataset.fillT4));
 });
 document.querySelectorAll("[data-clear-task]").forEach(btn => {
   btn.addEventListener("click", () => clearTask(btn.dataset.clearTask));

@@ -7,7 +7,7 @@
 @page{size:A4;margin:11mm}
 body{font:10pt/1.48 "Microsoft JhengHei",sans-serif;color:#162e28;max-width:820px;margin:0 auto;padding:14px}
 h1{font-size:15pt;color:#123d32;border-bottom:2px solid #123d32;padding-bottom:6px}
-h2{font-size:11pt;color:#123d32;background:#eaf3ef;border-left:4px solid #008162;padding:4px 8px;margin:12px 0 6px}
+h2{font-size:11pt;color:#123d32;background:#eaf3ef;border-left:4px solid #008162;padding:4px 8px;margin:12px 0 6px;break-after:avoid;page-break-after:avoid}
 table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:9.3pt}
 th,td{border:1px solid #9ab3a5;padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#f1f7f4;color:#123d32}
@@ -50,7 +50,43 @@ th{background:#f1f7f4;color:#123d32}
     <tr><td><strong>情境 B：舊區 300 呎傳統士多</strong>（高）</td><td>店主：延長營業，但 6 位數視覺改裝遠超小店盈利且散裝貨無條碼；員工／家人：生計與熟客口碑一同流失。</td><td>顧客：獨居長者／學生慣用現金且缺手機，直接被拒並失去街坊照應（高）；私隱：全場鏡頭引街坊不信任。<br><strong>反制指標：</strong>長者現金熟客流失率、日均毛利 vs 系統月費。</td></tr>
   </tbody>
 </table>
-<p><strong>任務四（數據分析鏈參考示例，以無人拉麵店選「診斷／建議」為例）：</strong>(1) 問題：深夜煮麵故障與 10%+ 技術開支會否拖垮回本；(2) 實數＋反制：每晚實售碗數＋月故障退單率；(3) 分析（選「診斷」或「建議」）：找出最常出錯的配料／時段並提出半無人排班方案；(4) 支持決定＋待查：決定改「日間真人＋深夜半無人」，須待查 6 部 CCTV 維修年費；(5) 人機分工：AI 展開多方風險清单，人負責收本店實數與定護欄底線。</p>
+<h2>任務四｜商業數據分析鏈：4 款分析類型參考示例（以無人拉麵店為例，每款皆含 AI ＋ 人機分工）</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:11%">分析類型</th>
+      <th style="width:45%">1–4 數據分析鏈（問題 → 實數＋反制指標 → 發現 → 決定）</th>
+      <th style="width:20%">5a. AI 負責（加速）</th>
+      <th style="width:24%">5b. 人親自判斷與承責</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>① 描述</strong><br>（發生緊乜）</td>
+      <td>(1) 問題：各時段銷量與設備故障現況；(2) 實數＋反制：分時段碗數、10%+ 技術佔比＋每百單故障退單宗數；(3) 發現：22:00–02:00 佔約三成銷量但報修延誤高；(4) 決定：不可單睇夜銷即全無人化，須查夜班毛利淨額。</td>
+      <td>自動彙整 24 小時 POS 銷量與故障紀錄，生成分時段圖表。</td>
+      <td>由<strong>人</strong>親自核對單據真偽，將口碑與公物損毀等隱性損失納入基準評估。</td>
+    </tr>
+    <tr>
+      <td><strong>② 診斷</strong><br>（點解會）</td>
+      <td>(1) 問題：深夜退單與技術失血主因；(2) 實數＋反制：故障時段、配料卡關次數＋負評流失率；(3) 發現：過半求助集中深夜拆包／加熱逾時卡關及斷網停擺；(4) 決定：改「日間真人＋深夜遙距求助」，須查第 486 章告示與排班限制。</td>
+      <td>快速分類大量客服與故障代碼紀錄，歸納高頻異常組合。</td>
+      <td>由<strong>人</strong>親身實測操作手感與老人困難，權衡顧客體驗代價並定補救投資。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 預測</strong><br>（將來會點）</td>
+      <td>(1) 問題：維持全無人與 6 位數改裝一年後能否回本；(2) 實數＋反制：近 3 月夜客回頭率、改裝投資額＋折舊維護佔比升幅；(3) 發現：若回頭客跌 15%，攤折期延至兩年以上；(4) 決定：暫緩全自動追加投資，先試 3 個月半無人並查續約租金。</td>
+      <td>建立樂觀／基準／悲觀三套現金流與回本點敏感度試算表。</td>
+      <td>由<strong>人</strong>拍板採用哪套保守風險假設、定下止蝕紅線，並對投資損益全權負責。</td>
+    </tr>
+    <tr>
+      <td><strong>④ 建議</strong><br>（應該點做）</td>
+      <td>(1) 問題：兼顧夜更難請與安全私隱的落地方案；(2) 實數＋反制：日／夜淨利、夜更招聘成本＋遙距 30 秒接通率；(3) 發現：採「日間 1 店東補貨助客＋22:00 後雙向通話掣＋PCPD 告示」最穩健；(4) 決定：正式實施半無人＋4 項護欄並查逃生門鎖安全。</td>
+      <td>產出多套排班與護欄檢核清單初稿，並草擬第 486 章告示文稿。</td>
+      <td>由<strong>人</strong>與員工協商工作轉型、親自覆核逃生及私隱紅線，並承擔最終營運與法律責任。</td>
+    </tr>
+  </tbody>
+</table>
 
 <h2>任務五、六＆七｜有護欄平面圖檢核、約 100 字反思示例與同儕互評</h2>
 <p><strong>任務五平面圖 4 項必畫檢查點：</strong>① 入口無障礙＋保留現金／八達通通道；② 標出鏡頭／感測器覆蓋範圍並註明「不採人臉識別」；③ 門外顯眼處畫有第 486 章／PCPD 用途告示牌；④ 櫃位旁設緊急真人遙距求助掣或日間店員崗位。</p>
