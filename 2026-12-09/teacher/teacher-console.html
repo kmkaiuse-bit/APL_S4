@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>教師操作台｜2.3 第 3 堂 Prompt、實測影片與離線示範</title>
+<style>
+body{font:16.5px/1.65 "Microsoft JhengHei",sans-serif;max-width:980px;margin:25px auto;padding:0 18px;color:#162e28;background:#f4f8f5}
+h1,h2{color:#123d32}
+.card{background:#fff;border:1px solid #cbded0;border-radius:9px;padding:16px;margin:14px 0}
+.meta{color:#52645d;font-size:14.5px;margin:4px 0 8px}
+pre{white-space:pre-wrap;background:#f7fbf8;border:1px solid #cbded0;padding:12px;border-radius:6px;font:inherit}
+button{padding:8px 14px;background:#176d50;color:#fff;border:0;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+.warn{background:#fff6df;border-left:5px solid #b77a1d;padding:10px 14px;border-radius:5px}
+.status{color:#176d50;font-weight:700;margin-left:10px}
+</style>
+</head>
+<body>
+<h1>教師操作台｜12 月 9 日（2.3 第 3 堂「無人店的代價」）</h1>
+<p><a href="index.html">← 返回課前入口</a> ｜ <a href="https://apls4.vercel.app/2026-12-09/" target="_blank" rel="noopener">開啟線上學生版</a> ｜ <a href="../" target="_blank" rel="noopener">開啟本機離線學生頁</a></p>
+
+<div class="card">
+  <h2>1. 教師示範一鍵複製 Prompt（S31 &amp; S34）</h2>
+  <p><strong>Prompt A（四方持份者觀點）：</strong></p>
+  <pre id="pa">我們正在評估香港一間屋邨「24 小時社區便利店」應否全面改造成「無人零售店（拿了就走，無駐店收銀員）」。
+請分別以「店主／管理層」、「前線員工」、「顧客」、「私隱／監管專員」四個持份者身份，各列出 2 至 3 個他們最關注的具體好處、憂慮或代價（正反皆可），並用繁體中文分點作答。</pre>
+  <button onclick="cp('pa','sa')">複製 Prompt A</button><span id="sa" class="status"></span>
+  <p style="margin-top:14px"><strong>Prompt B（商業數據顧問追問：隱形盲區＋必收真實數據＋人機界線）：</strong></p>
+  <pre id="pb">剛才的四方分析很工整，但因為我未提供本店真實營運數據，這份回覆只屬「通用參考清單」。
+請你以商業數據分析顧問身份補充：
+1. 【隱形盲區】除上述四方外，這間屋邨店實際營運還遺漏了哪 2 個「隱形持份者」或突發環節（如凌晨送貨簽收、商場鄰居／保安）？
+2. 【必收真實數據】既然你沒有本店帳目，若店主決定改不改無人店，開舖前必須先收集哪 3 組具體真實數據／反制指標（切勿虛構數字），才不會只被「省夜更人工」誤導？
+3. 【人機界線】上述 12 個觀點中，哪部分必須留給香港店主與社區親自權衡輕重（高／中／低），AI 無法代答？</pre>
+  <button onclick="cp('pb','sb')">複製 Prompt B</button><span id="sb" class="status"></span>
+</div>
+
+<div class="card">
+  <h2>2. 離線 Gemini 示範後備參考</h2>
+  <div class="warn"><strong>教學示範參考，非即時 AI 生成：</strong>當課室網絡不穩或教師帳號未能即時生成時使用，投影時必須向學生明言此為課前備用示範，真實 AI 回覆須以現場生成結果為準。</div>
+  <ul>
+    <li><strong>Prompt A 參考實況（工整通用模版）：</strong>只要鎖定屋邨與私隱專員，AI 連長者現金／八達通、香港《私隱條例》、斷網錯帳都能覆蓋；但全篇只有「龐大／大幅」形容詞，零本店真實數字、漏凌晨供應商／鄰居，且 12 點平排未定輕重。</li>
+    <li><strong>Prompt B 顧問補漏重點：</strong>補回 (1) 隱形角色：夜間送貨／麵包車司機、商場鄰居保安；(2) 開舖必收 3 組實數：深夜人流與長者現金客佔比、6 位數攤折＋10%+ 維護費 vs 夜更薪金、故障退客率；(3) 人機界線：價值輕重只能由香港店主與社區親自拍板。</li>
+  </ul>
+</div>
+
+<h2>3. 已核實可播 YouTube 影片與精準時間碼（課堂建議選段）</h2>
+<p>※ 已核實 CBS 片段（_hERITbwSy4）在香港屬地區封鎖，本堂完全不採用。</p>
+<div class="card">
+  <h3>本地片段 A｜凝聚香港 - 無人商店是商機還是危機？</h3>
+  <p class="meta">頻道：RTHK 香港電台｜片長：<strong>05:00</strong>｜語言：廣東話｜<a href="https://www.youtube.com/watch?v=2TBiVWoj1Ko" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:07–00:22</code>：介紹香港無人模式（機場拍卡店、誠信書店）及觀塘 24 小時無人店反鎖事件。</li><li><code>00:44–01:49</code>：無人韓式拉麵店主談香港人工貴、夜更（22:00–02:00）極難請人，故改全自動營運。</li><li><code>01:49–02:05</code>：早期因 Wi-Fi 欠費致全店無法運作；整體顧客自律性不俗。</li><li><code>02:28–03:02</code>：分析香港 2–3 更制人手及高昂薪金成本壓力。</li><li><code>03:09–03:58</code>：香港嚴格私隱法例限制 CCTV 拍攝、信用卡／現金習慣、無即時職員協助及盜竊風險。</li><li><code>04:19–04:40</code>：長者未必用電子支付並重視現金與人情味，無人店較難建立長期顧客關係。</li></ul>
+</div><div class="card">
+  <h3>本地片段 B｜時事多面睇｜無人經濟大勢所趨 關鍵挑戰：用戶體驗、保安、技術成熟性</h3>
+  <p class="meta">頻道：無綫新聞 TVB NEWS Official｜片長：<strong>10:18</strong>｜語言：廣東話｜<a href="https://www.youtube.com/watch?v=ERd4BbhG1mo" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>01:02–01:50</code>：無人韓式拉麵店實測：學生開包裝遇困難，認為有職員更能處理突發問題。</li><li><code>02:18–03:24</code>：店主擁 7 間分店，冷氣燈光全自動化，系統與技術成本佔整體營運開支一成以上。</li><li><code>03:33–04:04</code>：售賣機故障會即時退款；因無店員，曾有分店連掛鐘被偷，需裝至少 6 部 CCTV 阻嚇。</li><li><code>04:13–05:33</code>：食肆引入炒菜機械人省卻中菜廚師高薪（約月薪 3 萬港元），但仍未能完全無人化。</li><li><code>06:07–07:56</code>：科創公司指 AI 視覺無人店數百呎亦需 6 位數投資；引 Amazon 關店，當技術維護貴過人工便無客落實開店。</li><li><code>08:04–09:42</code>：重提觀塘無人店顧客被困須微信掃碼開門最終爬窗離店（店舖其後結業）；議員指出用戶體驗、保安與員工再培訓挑戰。</li></ul>
+</div><div class="card">
+  <h3>海外對照 1（孫老師素材）｜New Retail - Inside China&#x27;s Unmanned Stores (Auchan Minute)</h3>
+  <p class="meta">頻道：ChinaTalk - Ed Sander &amp; Jessica Sun｜片長：<strong>05:49</strong>｜語言：英文（實景示範）｜<a href="https://www.youtube.com/watch?v=1gFKDweZ_jM" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:43–01:42</code>：貨櫃無人店戶外 QR 碼在強光下難掃；首次入店需微信實名、電話及短訊驗證才可開門。</li><li><code>03:55–04:49</code>：付款後門鎖只開數秒防尾隨，主持停步拍照即被反鎖店內，最後再買一件貨品才成功開門。</li></ul>
+</div><div class="card">
+  <h3>海外對照 2（孫老師素材）｜Shopping at the World&#x27;s Most Advanced 7-Eleven Convenience Store</h3>
+  <p class="meta">頻道：DancingBacons｜片長：<strong>08:20</strong>｜語言：英文／字幕｜<a href="https://www.youtube.com/watch?v=g-d4duIJ-oQ" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:06–00:58</code>：新加坡 7-Eleven Shop &amp; Go：先拍信用卡預授權按金入閘，天花裝有三款不同感測與追蹤鏡頭。</li><li><code>01:30 &amp; 08:14</code>：店內商品售價明顯高於一般有店員分店。</li><li><code>06:56–07:58</code>：把商品直接放入自備袋拿了就走仍準確扣款，但查電子收據要輸入卡號，用 Apple Watch 付款更無法查收據。</li></ul>
+</div><div class="card">
+  <h3>私隱視角（孫老師素材）｜How Surveillance Tech Erodes Your Privacy | Jen Golbeck | TED</h3>
+  <p class="meta">頻道：TED｜片長：<strong>10:59</strong>｜語言：英文（可開中／英字幕）｜<a href="https://www.youtube.com/watch?v=ZX5nTV8lwr0" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>01:32–02:17</code>：智能手機位置數據記錄顧客走進的每間實體店；「監控定價（surveillance pricing）」已由網店延伸到實體零售。</li><li><code>07:23–07:46</code>：美國連鎖超市 Kroger 因顧客抵制及國會關注，最終取消加裝鏡頭的電子貨架標籤計劃。</li></ul>
+</div><div class="card">
+  <h3>理論補充（孫老師素材）｜What is the stakeholder theory ? by R. Edward Freeman | ESSEC Classes</h3>
+  <p class="meta">頻道：ESSEC Business School｜片長：<strong>09:51</strong>｜語言：英文（課外補充參考）｜<a href="https://www.youtube.com/watch?v=epxmG3YRgok" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:44–01:17</code>：持份者理論核心：企業必須同時為顧客、供應商、員工、社區及投資者創造價值，而非只顧單方面利益。</li></ul>
+</div>
+
+<div class="card">
+  <h2>4. 香港權威監管參考</h2>
+  <p>香港個人資料私隱專員公署 PCPD（2024）：<a href="https://www.pcpd.org.hk/tc_chi/resources_centre/publications/files/ai_protection_framework.pdf" target="_blank" rel="noopener">《人工智能（AI）：個人資料保障模範框架》PDF</a></p>
+</div>
+
+<script>
+function cp(id, sid){
+  var txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(function(){
+    document.getElementById(sid).textContent = '已複製！';
+  });
+}
+</script>
+</body>
+</html>
