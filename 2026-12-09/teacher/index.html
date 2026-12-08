@@ -23,6 +23,7 @@ body{margin:0;font:16px/1.6 "Microsoft JhengHei",sans-serif;color:#162e28;backgr
 .card p{margin:0;font-size:13.8px;color:#52645d}
 .btn-sec{display:inline-block;background:#e3eee6;color:#123d32;text-decoration:none;font-weight:700;padding:7px 13px;border-radius:6px;font-size:14px;align-self:flex-start}
 .btn-sec:hover{background:#d0e4d7}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
 footer{margin:28px 0 32px;padding-top:12px;border-top:1px solid #cbded0;font-size:13.5px;color:#52645d}
 </style>
 </head>
@@ -70,8 +71,11 @@ footer{margin:28px 0 32px;padding-top:12px;border-top:1px solid #cbded0;font-siz
   <h2 class="sec-title">二、參考答案、上堂回顧與簡報檔</h2>
   <div class="grid">
     <div class="card">
-      <div><h3>教師工作紙參考答案（2 頁 A4 PDF）</h3><p>覆蓋任務一至七參考要點、盲測體檢、反制指標與 8 分 Rubric。</p></div>
-      <a class="btn-sec" href="teacher-answer-key.pdf">開啟參考答案 PDF</a>
+      <div><h3>教師工作紙參考答案（2 頁 A4）</h3><p>覆蓋任務一至七參考要點、盲測體檢、反制指標與 8 分 Rubric。</p></div>
+      <div class="btn-row">
+        <a class="btn-sec" href="teacher-answer-key.pdf">開啟答案 PDF</a>
+        <a class="btn-sec" href="teacher-answer-key.html">開啟 HTML 版</a>
+      </div>
     </div>
     <div class="card">
       <div><h3>上堂回顧：孫 Sir 2.3b 一頁速覽 PDF</h3><p>一頁濃縮上週重點與 2.3c 銜接三問，方便課前 30 秒對口。</p></div>
@@ -90,16 +94,44 @@ footer{margin:28px 0 32px;padding-top:12px;border-top:1px solid #cbded0;font-siz
   <h2 class="sec-title">三、紙本工作紙與學生頁</h2>
   <div class="grid">
     <div class="card">
-      <div><h3>學生工作紙（中文版 3 頁 A4 PDF）</h3><p>7 項階梯任務：任務一至七完整版。</p></div>
-      <a class="btn-sec" href="worksheet-zh.pdf">下載中文工作紙 PDF</a>
+      <div><h3>學生工作紙（中文版 3 頁 A4）</h3><p>7 項階梯任務：任務一至七完整版。</p></div>
+      <div class="btn-row">
+        <a class="btn-sec" href="worksheet-zh.pdf">下載中文 PDF</a>
+        <a class="btn-sec" href="worksheet-zh.html">開啟 HTML 版</a>
+      </div>
     </div>
     <div class="card">
-      <div><h3>Student Worksheet（英文版 3 頁 A4 PDF）</h3><p>Complete English 3-page A4 student worksheet (Tasks 1–7).</p></div>
-      <a class="btn-sec" href="worksheet-en.pdf">下載英文工作紙 PDF</a>
+      <div><h3>Student Worksheet（英文版 3 頁 A4）</h3><p>Complete English 3-page A4 student worksheet (Tasks 1–7).</p></div>
+      <div class="btn-row">
+        <a class="btn-sec" href="worksheet-en.pdf">下載英文 PDF</a>
+        <a class="btn-sec" href="worksheet-en.html">開啟 HTML 版</a>
+      </div>
     </div>
     <div class="card">
       <div><h3>學生互動主頁（課後重溫／教師示範）</h3><p>前往 <code>2026-12-09/</code> 學生公開主頁。</p></div>
       <a class="btn-sec" href="../">前往學生互動頁</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title">四、學校電腦離線打包與驗收記錄</h2>
+  <div class="grid">
+    <div class="card">
+      <div><h3>學校電腦專用包（一鍵下載 ZIP，4.35 MB）</h3><p>內含 19 個離線課件檔案＋開課說明（與家中版本完全隔離，開包即上堂）。</p></div>
+      <div class="btn-row">
+        <a class="btn-sec" href="school-pc-bundle.zip">下載學校包 ZIP</a>
+        <a class="btn-sec" href="school-pc-readme.txt">開課說明 TXT</a>
+      </div>
+    </div>
+    <div class="card">
+      <div><h3>全套課件驗收記錄（QA 報告）</h3><p>60 頁簡報×講稿對齊、逐頁用時 180 分鐘與 Playwright 自動驗收記錄。</p></div>
+      <div class="btn-row">
+        <a class="btn-sec" href="acceptance-record.pdf">開啟驗收 PDF</a>
+        <a class="btn-sec" href="acceptance-record.html">開啟 HTML 版</a>
+      </div>
+    </div>
+    <div class="card">
+      <div><h3>粵語有聲預演朗讀清單元數據</h3><p>60 頁 TTS 朗讀實際秒數與經正規化之粵語朗讀原文 JSON。</p></div>
+      <a class="btn-sec" href="rehearsal/audio_meta.json">查看 audio_meta.json</a>
     </div>
   </div>
 
