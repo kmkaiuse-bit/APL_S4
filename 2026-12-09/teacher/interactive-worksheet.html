@@ -378,9 +378,10 @@ body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
     <div class="task-head">
       <h2>任務五｜設計你的「有護欄」店舖改裝平面圖（S45–S49）</h2>
       <div class="task-actions no-print">
-        <button type="button" class="mini-btn fill" data-fill-t5="A">✨ 拉麵店示範圖</button>
-        <button type="button" class="mini-btn fill" data-fill-t5="B">✨ 士多示範圖</button>
-        <button type="button" class="mini-btn" data-clear-task="t5">清除平面圖及說明</button>
+        <button type="button" class="mini-btn" id="baseFloorBtn">🏠 簡單底圖（入口＋貨架）</button>
+        <button type="button" class="mini-btn fill" data-fill-t5="A">✨ 拉麵店示範</button>
+        <button type="button" class="mini-btn fill" data-fill-t5="B">✨ 士多示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t5">清空全白</button>
       </div>
     </div>
     <p class="note">請為所選「拉麵店」或「士多」繪畫／點選貼上 4 項標示：① 入口與無障礙／現金八達通通道　② 鏡頭／感測器（標明非人臉識別）　③ 第 486 章／PCPD 告示牌　④ 緊急真人求助掣或店員崗位。</p>
@@ -689,13 +690,63 @@ function resetCanvasBlank(saveHistory) {
   for (let y = 40; y < canvas.height; y += 40) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
   }
-  // Subtle perimeter frame
   ctx.strokeStyle = "#8aa597";
   ctx.lineWidth = 2;
   ctx.strokeRect(18, 16, canvas.width - 36, canvas.height - 32);
   ctx.fillStyle = "#6c8279";
   ctx.font = "bold 14px Microsoft JhengHei, sans-serif";
-  ctx.fillText("店舖平面草圖區（手寫或點上方「＋標示」直接蓋章）", 30, 38);
+  ctx.fillText("店舖平面草圖區（手寫或點上方元件／「＋標示」直接貼上）", 30, 38);
+}
+
+function drawSimpleBaseFloorplan(saveHistory) {
+  resetCanvasBlank(saveHistory);
+  ctx.fillStyle = "#1b5a49";
+  ctx.fillRect(18, 16, canvas.width - 36, 30);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14px Microsoft JhengHei, sans-serif";
+  ctx.fillText("【簡單店舖底圖】一般配置（入口・雪櫃・貨架・櫃台）— 請現場一齊加 ①–④ 護欄標示", 30, 36);
+
+  // Clean outer walls with front entrance gap
+  ctx.strokeStyle = "#162e28";
+  ctx.lineWidth = 3.5;
+  ctx.strokeRect(54, 58, 852, 304);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(102, 356, 94, 12);
+
+  // Door swing arc at entrance
+  ctx.strokeStyle = "#1254aa";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(102, 362); ctx.lineTo(102, 306); ctx.stroke();
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.arc(102, 362, 56, -Math.PI / 2, 0); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#1254aa";
+  ctx.font = "bold 13px Microsoft JhengHei, sans-serif";
+  ctx.fillText("🚪 入口", 122, 344);
+
+  // Simple Beverage Fridge
+  ctx.fillStyle = "#e8f4fa"; ctx.strokeStyle = "#2b7a9e"; ctx.lineWidth = 2;
+  ctx.fillRect(76, 120, 118, 120); ctx.strokeRect(76, 120, 118, 120);
+  ctx.fillStyle = "#144f6b"; ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
+  ctx.fillText("🥤 雪櫃", 104, 185);
+
+  // 2 Spacious General Shelves
+  for (let r = 0; r < 2; r++) {
+    const sy = 90 + r * 82;
+    ctx.fillStyle = "#f7f3e8"; ctx.strokeStyle = "#8d7b56"; ctx.lineWidth = 2;
+    ctx.fillRect(300, sy, 280, 52); ctx.strokeRect(300, sy, 280, 52);
+    ctx.beginPath(); ctx.moveTo(300, sy + 18); ctx.lineTo(580, sy + 18); ctx.stroke();
+    ctx.fillStyle = "#4b3e23"; ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText(`🛒 貨架 ${r + 1}`, 408, sy + 40);
+  }
+
+  // Simple Counter / Self-service machine bay
+  ctx.fillStyle = "#eaf6f0"; ctx.strokeStyle = "#008162"; ctx.lineWidth = 2;
+  ctx.fillRect(692, 120, 184, 120); ctx.strokeRect(692, 120, 184, 120);
+  ctx.fillStyle = "#123d32"; ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
+  ctx.fillText("💵 收銀／機台區", 726, 185);
+
+  if (saveHistory) scheduleSave();
 }
 
 function drawStamp(x, y, text) {
@@ -1170,7 +1221,7 @@ function saveAllState() {
 function loadAllState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) { resetCanvasBlank(false); syncOptionVisuals(); updateCharCounter(); return; }
+    if (!raw) { drawSimpleBaseFloorplan(false); syncOptionVisuals(); updateCharCounter(); return; }
     const st = JSON.parse(raw);
     if (st.proj) {
       document.body.classList.add("proj");
@@ -1199,10 +1250,10 @@ function loadAllState() {
       img.onload = () => ctx.drawImage(img, 0, 0);
       img.src = st.canvas;
     } else {
-      resetCanvasBlank(false);
+      drawSimpleBaseFloorplan(false);
     }
   } catch (e) {
-    resetCanvasBlank(false);
+    drawSimpleBaseFloorplan(false);
   }
   syncOptionVisuals();
   updateCharCounter();
@@ -1316,6 +1367,9 @@ document.querySelectorAll("[data-fill-t4]").forEach(btn => {
 });
 document.querySelectorAll("[data-fill-t5]").forEach(btn => {
   btn.addEventListener("click", () => fillTask5Scenario(btn.dataset.fillT5));
+});
+document.getElementById("baseFloorBtn").addEventListener("click", () => {
+  drawSimpleBaseFloorplan(true);
 });
 document.querySelectorAll("[data-clear-task]").forEach(btn => {
   btn.addEventListener("click", () => clearTask(btn.dataset.clearTask));
