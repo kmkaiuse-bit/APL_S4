@@ -74,7 +74,9 @@ body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
 .ct-btn.stamp{background:#eaf6f0;border-color:#68b295;color:#0d523d}
 .ct-btn.stamp.active{background:#008162;color:#fff;border-color:#008162}
 .canvas-wrap{position:relative;width:100%;background:#fff}
-#floorCanvas{display:block;width:100%;height:320px;cursor:crosshair;touch-action:none}
+#floorCanvas{display:block;width:100%;height:390px;cursor:crosshair;touch-action:none}
+.tool-sep{width:1px;height:20px;background:#bfd3c6;margin:0 2px}
+.custom-lbl{border:1px solid #9ab3a5;border-radius:5px;padding:3px 7px;font:inherit;font-size:12.5px;width:138px;background:#fff}
 .rubric{font-size:13.5px;background:#f7faf8;border:1px solid #cbded0;padding:10px 12px;border-radius:8px;margin-top:8px}
 @media (max-width:760px){
   .opt-grid{grid-template-columns:1fr}
@@ -390,15 +392,26 @@ body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
         <button type="button" class="ct-btn" data-tool="color" data-color="#008162">● 綠</button>
         <button type="button" class="ct-btn" data-tool="color" data-color="#1254aa">● 藍</button>
         <button type="button" class="ct-btn" data-tool="color" data-color="#b02020">● 紅</button>
+        <span class="tool-sep"></span>
+        <button type="button" class="ct-btn" data-elem="door">＋ 🚪 入口大門</button>
+        <button type="button" class="ct-btn" data-elem="shelf">＋ 🛒 貨架</button>
+        <button type="button" class="ct-btn" data-elem="fridge">＋ 🥤 雪櫃</button>
+        <button type="button" class="ct-btn" data-elem="machine">＋ 🍜 自助機</button>
+        <button type="button" class="ct-btn" data-elem="counter">＋ 💵 收銀台</button>
+        <button type="button" class="ct-btn" data-elem="gate">＋ 🚧 閘機</button>
+        <button type="button" class="ct-btn" data-elem="cctv">＋ 📹 鏡頭視角</button>
+        <span class="tool-sep"></span>
         <button type="button" class="ct-btn stamp" data-stamp="① 現金/八達通入口">＋ ①入口通道</button>
         <button type="button" class="ct-btn stamp" data-stamp="② 鏡頭（非人臉識別）">＋ ②鏡頭標示</button>
         <button type="button" class="ct-btn stamp" data-stamp="③ 第486章/PCPD告示">＋ ③PCPD告示</button>
         <button type="button" class="ct-btn stamp" data-stamp="④ 緊急真人求助掣">＋ ④求助掣</button>
+        <input type="text" class="custom-lbl" id="customLabelIn" placeholder="自訂標籤(點畫板貼)">
+        <button type="button" class="ct-btn stamp" id="customLabelBtn">＋ 貼文字</button>
         <button type="button" class="ct-btn" id="undoCanvasBtn">↶ 復原</button>
         <button type="button" class="ct-btn" id="clearCanvasBtn">🧹 清空畫板</button>
       </div>
       <div class="canvas-wrap">
-        <canvas id="floorCanvas" width="960" height="320"></canvas>
+        <canvas id="floorCanvas" width="960" height="390"></canvas>
       </div>
     </div>
 
@@ -653,6 +666,7 @@ const ctx = canvas.getContext("2d");
 let toolMode = "pen";
 let penColor = "#162e28";
 let stampLabel = "";
+let elemType = "";
 let drawing = false;
 let historyStack = [];
 
@@ -703,6 +717,119 @@ function drawStamp(x, y, text) {
   scheduleSave();
 }
 
+function drawElemShape(x, y, kind, skipHistory) {
+  if (!skipHistory) pushCanvasHistory();
+  ctx.save();
+  if (kind === "door") {
+    const rx = Math.max(24, Math.min(canvas.width - 130, x - 48));
+    const ry = Math.max(24, Math.min(canvas.height - 60, y));
+    ctx.strokeStyle = "#1254aa";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx, ry - 48);
+    ctx.stroke();
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.arc(rx, ry, 48, -Math.PI / 2, 0);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#1254aa";
+    ctx.font = "bold 12px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🚪 入口", rx + 8, ry - 8);
+  } else if (kind === "shelf") {
+    const rx = Math.max(24, Math.min(canvas.width - 160, x - 68));
+    const ry = Math.max(24, Math.min(canvas.height - 56, y - 22));
+    ctx.fillStyle = "#f7f3e8";
+    ctx.strokeStyle = "#8d7b56";
+    ctx.lineWidth = 2;
+    ctx.fillRect(rx, ry, 136, 44);
+    ctx.strokeRect(rx, ry, 136, 44);
+    ctx.beginPath();
+    ctx.moveTo(rx, ry + 15); ctx.lineTo(rx + 136, ry + 15);
+    ctx.stroke();
+    ctx.fillStyle = "#4b3e23";
+    ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🛒 貨架", rx + 40, ry + 34);
+  } else if (kind === "fridge") {
+    const rx = Math.max(24, Math.min(canvas.width - 136, x - 56));
+    const ry = Math.max(24, Math.min(canvas.height - 62, y - 24));
+    ctx.fillStyle = "#e8f4fa";
+    ctx.strokeStyle = "#2b7a9e";
+    ctx.lineWidth = 2;
+    ctx.fillRect(rx, ry, 112, 48);
+    ctx.strokeRect(rx, ry, 112, 48);
+    ctx.beginPath(); ctx.moveTo(rx + 56, ry); ctx.lineTo(rx + 56, ry + 48); ctx.stroke();
+    ctx.fillStyle = "#144f6b";
+    ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🥤 飲品雪櫃", rx + 18, ry + 29);
+  } else if (kind === "machine") {
+    const rx = Math.max(24, Math.min(canvas.width - 170, x - 74));
+    const ry = Math.max(24, Math.min(canvas.height - 62, y - 25));
+    ctx.fillStyle = "#f4f8f5";
+    ctx.strokeStyle = "#426a5a";
+    ctx.lineWidth = 2;
+    ctx.fillRect(rx, ry, 148, 50);
+    ctx.strokeRect(rx, ry, 148, 50);
+    ctx.strokeStyle = "#9ab3a5";
+    ctx.strokeRect(rx + 8, ry + 8, 38, 22);
+    ctx.strokeRect(rx + 54, ry + 8, 38, 22);
+    ctx.strokeRect(rx + 100, ry + 8, 38, 22);
+    ctx.fillStyle = "#123d32";
+    ctx.font = "bold 11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🍜 自助機台區", rx + 34, ry + 44);
+  } else if (kind === "counter") {
+    const rx = Math.max(24, Math.min(canvas.width - 165, x - 70));
+    const ry = Math.max(24, Math.min(canvas.height - 64, y - 26));
+    ctx.fillStyle = "#eaf6f0";
+    ctx.strokeStyle = "#008162";
+    ctx.lineWidth = 2;
+    ctx.fillRect(rx, ry, 140, 52);
+    ctx.strokeRect(rx, ry, 140, 52);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(rx + 10, ry + 10, 34, 20);
+    ctx.strokeRect(rx + 10, ry + 10, 34, 20);
+    ctx.fillStyle = "#123d32";
+    ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("💵 收銀／櫃台", rx + 50, ry + 31);
+  } else if (kind === "gate") {
+    const rx = Math.max(24, Math.min(canvas.width - 130, x - 52));
+    const ry = Math.max(24, Math.min(canvas.height - 46, y - 16));
+    ctx.fillStyle = "#354a42";
+    ctx.fillRect(rx, ry, 24, 34);
+    ctx.fillRect(rx + 80, ry, 24, 34);
+    ctx.strokeStyle = "#b77a1d";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(rx + 24, ry + 17); ctx.lineTo(rx + 80, ry + 17); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#8a5300";
+    ctx.font = "bold 11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🚧 閘機", rx + 26, ry + 13);
+  } else if (kind === "cctv") {
+    const rx = Math.max(30, Math.min(canvas.width - 100, x));
+    const ry = Math.max(30, Math.min(canvas.height - 90, y));
+    ctx.fillStyle = "rgba(176, 32, 32, 0.08)";
+    ctx.strokeStyle = "#b02020";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx - 44, ry + 68);
+    ctx.lineTo(rx + 44, ry + 68);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#b02020";
+    ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "bold 11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("📹 CCTV", rx - 24, ry - 10);
+  }
+  ctx.restore();
+  if (!skipHistory) scheduleSave();
+}
+
 function drawDemoFloorplan(scen) {
   const s = scen === "B" ? "B" : "A";
   resetCanvasBlank(true);
@@ -713,54 +840,160 @@ function drawDemoFloorplan(scen) {
   ctx.font = "bold 14.5px Microsoft JhengHei, sans-serif";
   ctx.fillText(
     s === "A"
-      ? "【情境 A 示範】24 小時無人韓式拉麵店（半無人試點 ＋ 4 項護欄）"
-      : "【情境 B 示範】舊區 300 呎傳統士多（保留真人看舖 ＋ 低成本微數碼護欄）",
+      ? "【情境 A 示範】24 小時無人韓式拉麵店（完整平面規劃 ＋ 4 項護欄）"
+      : "【情境 B 示範】舊區 300 呎傳統士多（完整平面規劃 ＋ 低成本微數碼護欄）",
     30,
     36
   );
 
-  // Outer store walls
+  // Outer perimeter walls
   ctx.strokeStyle = "#162e28";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(56, 58, 848, 234);
+  ctx.lineWidth = 3.5;
+  ctx.strokeRect(42, 58, 876, 306);
 
-  let zones = [];
-  let boxes = [];
   if (s === "A") {
-    zones = [
-      [295, 134, 365, 72, "#f4f8f5", "#9ab3a5", "自助煮麵機 × 3 台 ＋ 易開湯料區（防燙隔板）"],
-    ];
-    boxes = [
-      [72, 220, 255, 56, "#e8f0fc", "#1254aa", "① 現金 / 八達通無障礙入口", "（配急開逃生推門，防反鎖）"],
-      [72, 68, 255, 54, "#fff4db", "#b77a1d", "③ 第486章 / PCPD 告示牌", "（列明用途、保存期與聯絡人）"],
-      [350, 68, 295, 54, "#fdecec", "#b02020", "② 6 部防盜鏡頭（非人臉識別）", "（只照機台及出入口）"],
-      [676, 206, 214, 70, "#eaf6f0", "#008162", "④ 緊急一鍵真人通話掣", "＋ 日班店員崗位（10–22 時）"],
+    // Doorway cut on bottom-left + emergency side exit cut on left
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(88, 358, 96, 12);
+    ctx.fillRect(36, 144, 12, 54);
+    // Door swing arcs
+    ctx.strokeStyle = "#1254aa";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(88, 364); ctx.lineTo(88, 310); ctx.stroke();
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.arc(88, 364, 54, -Math.PI / 2, 0); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#b02020";
+    ctx.beginPath(); ctx.moveTo(42, 144); ctx.lineTo(82, 144); ctx.stroke();
+    ctx.fillStyle = "#b02020";
+    ctx.font = "bold 11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("急開逃生門", 48, 164);
+
+    // Left wall equipment: Fridge + Utensils bar
+    ctx.fillStyle = "#e8f4fa"; ctx.strokeStyle = "#2b7a9e"; ctx.lineWidth = 2;
+    ctx.fillRect(58, 198, 102, 62); ctx.strokeRect(58, 198, 102, 62);
+    ctx.beginPath(); ctx.moveTo(109, 198); ctx.lineTo(109, 260); ctx.stroke();
+    ctx.fillStyle = "#144f6b"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🥤 飲品雪櫃", 68, 234);
+
+    ctx.fillStyle = "#f7f3e8"; ctx.strokeStyle = "#8d7b56";
+    ctx.fillRect(170, 198, 114, 62); ctx.strokeRect(170, 198, 114, 62);
+    ctx.fillStyle = "#4b3e23";
+    ctx.fillText("🧺 餐具・熱水台", 177, 234);
+
+    // Top-center: 3 Ramen Cooker Bays + Seasoning bench
+    ctx.fillStyle = "#f4f8f5"; ctx.strokeStyle = "#426a5a";
+    ctx.fillRect(306, 70, 326, 74); ctx.strokeRect(306, 70, 326, 74);
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#8aa597";
+      ctx.fillRect(320 + i * 102, 78, 92, 34); ctx.strokeRect(320 + i * 102, 78, 92, 34);
+      ctx.fillStyle = "#123d32"; ctx.font = "bold 12px Microsoft JhengHei, sans-serif";
+      ctx.fillText(`🍜 煮麵機 ${i + 1}`, 328 + i * 102, 100);
+    }
+    ctx.fillStyle = "#123d32"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🌶 易開湯料區（設防燙安全隔板）", 362, 134);
+
+    // Center: 2 Dining Tables + Aisle
+    for (let i = 0; i < 2; i++) {
+      const tx = 330 + i * 150;
+      ctx.fillStyle = "#f9fcfa"; ctx.strokeStyle = "#9ab3a5";
+      ctx.fillRect(tx, 168, 118, 52); ctx.strokeRect(tx, 168, 118, 52);
+      ctx.fillStyle = "#52645d"; ctx.font = "bold 12px Microsoft JhengHei, sans-serif";
+      ctx.fillText(`🪑 堂食高腳檯 ${i + 1}`, tx + 14, 198);
+    }
+    ctx.fillStyle = "#52645d"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("⬅ 寬敞輪椅／取餐主通道 ➡", 358, 255);
+
+    // CCTV Camera + FOV cone pointing at cookers & door
+    ctx.fillStyle = "rgba(176,32,32,0.08)"; ctx.strokeStyle = "#b02020"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(656, 74); ctx.lineTo(596, 152); ctx.lineTo(712, 152); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#b02020"; ctx.beginPath(); ctx.arc(656, 74, 7, 0, Math.PI * 2); ctx.fill();
+
+    // Right side: Restock/Staff room & Emergency Help
+    ctx.fillStyle = "#f1f7f4"; ctx.strokeStyle = "#68b295"; ctx.lineWidth = 2;
+    ctx.fillRect(646, 250, 256, 100); ctx.strokeRect(646, 250, 256, 100);
+    ctx.fillStyle = "#123d32"; ctx.font = "bold 13px Microsoft JhengHei, sans-serif";
+    ctx.fillText("👷 日班店員工作台／補貨儲物房", 662, 286);
+    ctx.fillStyle = "#415850"; ctx.font = "12px Microsoft JhengHei, sans-serif";
+    ctx.fillText("（10:00–22:00 駐店清潔、補料、助客）", 662, 310);
+
+    // 4 Highlighted Guardrail Callouts
+    var callouts = [
+      [58, 70, 228, 54, "#fff4db", "#b77a1d", "③ 第486章 / PCPD 告示牌", "（門外當眼處列用途與保存期）"],
+      [666, 72, 236, 78, "#fdecec", "#b02020", "② 6 部防盜鏡頭（非人臉識別）", "（僅照機台與通道，不追蹤人臉）"],
+      [196, 290, 286, 56, "#e8f0fc", "#1254aa", "① 現金／八達通無障礙大門", "（無預授權卡鎖，配防反鎖推門）"],
+      [646, 168, 256, 66, "#eaf6f0", "#008162", "④ 緊急一鍵真人通話掣", "（24 小時 30 秒內接通遙距支援）"],
     ];
   } else {
-    zones = [
-      [72, 68, 225, 134, "#f7f5ee", "#b2a486", "散裝零食・汽水貨架（大字價牌）"],
-      [318, 134, 305, 70, "#f4f8f5", "#9ab3a5", "寬敞買餸車／輪椅無閘機通道（免手機）"],
-    ];
-    boxes = [
-      [72, 220, 265, 56, "#e8f0fc", "#1254aa", "① 開放式入口：現金／八達通雙線", "（零信用卡預授權／零 App 門檻）"],
-      [318, 68, 305, 54, "#fff4db", "#b77a1d", "③ 門柱第486章／PCPD 防盜告示", "（嚴禁拍攝街道途人）"],
-      [640, 68, 248, 56, "#fdecec", "#b02020", "② 僅 1–2 部基礎防盜鏡頭", "（標明非人臉識別・只照收銀）"],
-      [640, 198, 248, 78, "#eaf6f0", "#008162", "④ 店主／家人真人收銀台", "（長者找續・街坊即時協助）"],
+    // Open wide shopfront shutter opening at bottom-left/center
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(72, 358, 320, 12);
+    ctx.strokeStyle = "#1254aa"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(72, 364); ctx.lineTo(392, 364); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#1254aa"; ctx.font = "bold 12px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🚪 開放式無閘門捲閘入口（免手機直入）", 108, 353);
+
+    // Left wall: Double Beverage Chiller + Promo Basket
+    ctx.fillStyle = "#e8f4fa"; ctx.strokeStyle = "#2b7a9e"; ctx.lineWidth = 2;
+    ctx.fillRect(58, 138, 114, 112); ctx.strokeRect(58, 138, 114, 112);
+    ctx.beginPath(); ctx.moveTo(115, 138); ctx.lineTo(115, 250); ctx.stroke();
+    ctx.fillStyle = "#144f6b"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🥤 雙門雪櫃", 76, 190);
+    ctx.font = "11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("（汽水／維他奶）", 66, 212);
+
+    ctx.fillStyle = "#fff8ec"; ctx.strokeStyle = "#b29a6c";
+    ctx.fillRect(184, 184, 120, 66); ctx.strokeRect(184, 184, 120, 66);
+    ctx.fillStyle = "#4b3e23"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("📦 門口雜貨籃", 196, 214);
+    ctx.font = "11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("（散裝特價／大字價）", 188, 234);
+
+    // Center: 2 rows of wooden shelves + wide trolley/wheelchair aisle
+    for (let r = 0; r < 2; r++) {
+      const sy = 70 + r * 68;
+      ctx.fillStyle = "#f7f3e8"; ctx.strokeStyle = "#8d7b56"; ctx.lineWidth = 2;
+      ctx.fillRect(326, sy, 286, 54); ctx.strokeRect(326, sy, 286, 54);
+      ctx.beginPath(); ctx.moveTo(326, sy + 18); ctx.lineTo(612, sy + 18); ctx.stroke();
+      ctx.fillStyle = "#4b3e23"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+      ctx.fillText(r === 0 ? "🛒 貨架 A：零食・餅乾・麵包（大字價牌）" : "🛒 貨架 B：糧油・日用品（無須 6 位數 AI 棚）", 336, sy + 41);
+    }
+    ctx.fillStyle = "#f4f8f5"; ctx.strokeStyle = "#9ab3a5"; ctx.lineWidth = 1.5;
+    ctx.fillRect(326, 206, 286, 50); ctx.strokeRect(326, 206, 286, 50);
+    ctx.fillStyle = "#354a42"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("🚶 寬敞買餸車／輪椅無閘機主通道", 358, 236);
+
+    // CCTV Camera on ceiling aimed strictly inward
+    ctx.fillStyle = "rgba(176,32,32,0.08)"; ctx.strokeStyle = "#b02020"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(886, 78); ctx.lineTo(790, 146); ctx.lineTo(894, 166); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#b02020"; ctx.beginPath(); ctx.arc(886, 78, 7, 0, Math.PI * 2); ctx.fill();
+
+    // Right bottom: Real human cashier counter + elderly rest stool
+    ctx.fillStyle = "#eaf6f0"; ctx.strokeStyle = "#008162"; ctx.lineWidth = 2;
+    ctx.fillRect(634, 166, 268, 92); ctx.strokeRect(634, 166, 268, 92);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(648, 178, 74, 34); ctx.strokeRect(648, 178, 74, 34);
+    ctx.fillRect(734, 178, 74, 34); ctx.strokeRect(734, 178, 74, 34);
+    ctx.fillStyle = "#123d32"; ctx.font = "bold 11.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("💵 現金錢箱", 654, 200);
+    ctx.fillText("💳 八達通機", 740, 200);
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(860, 195, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#415850"; ctx.fillText("長者凳", 842, 224);
+    ctx.fillStyle = "#123d32"; ctx.font = "bold 12.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText("👨‍👩‍👧 店主／家人真人收銀工作台", 650, 244);
+
+    // 4 Highlighted Guardrail Callouts
+    var callouts = [
+      [58, 70, 246, 54, "#fff4db", "#b77a1d", "③ 門柱第486章／PCPD 防盜告示", "（嚴禁拍攝街道途人）"],
+      [634, 72, 240, 74, "#fdecec", "#b02020", "② 僅 1–2 部基礎防盜鏡頭", "（非人臉識別・只照收銀通道）"],
+      [58, 276, 336, 58, "#e8f0fc", "#1254aa", "① 保留現金／簡易八達通雙線", "（零信用卡預授權／免 App 門檻）"],
+      [634, 274, 268, 74, "#eaf6f0", "#008162", "④ 真人駐守＋鄰里協助", "（長者找續、散裝秤重與即時退換）"],
     ];
   }
 
-  zones.forEach(([x, y, w, h, bg, bd, label]) => {
-    ctx.fillStyle = bg;
-    ctx.fillRect(x, y, w, h);
-    ctx.strokeStyle = bd;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = "#354a42";
-    ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
-    ctx.fillText(label, x + 14, y + h / 2 + 5);
-  });
-
-  boxes.forEach(([x, y, w, h, bg, bd, l1, l2]) => {
+  callouts.forEach(([x, y, w, h, bg, bd, l1, l2]) => {
     ctx.fillStyle = bg;
     ctx.strokeStyle = bd;
     ctx.lineWidth = 2;
@@ -790,6 +1023,10 @@ function getCanvasPt(evt) {
 
 canvas.addEventListener("pointerdown", (e) => {
   const pt = getCanvasPt(e);
+  if (toolMode === "elem" && elemType) {
+    drawElemShape(pt.x, pt.y, elemType, false);
+    return;
+  }
   if (toolMode === "stamp" && stampLabel) {
     drawStamp(pt.x, pt.y, stampLabel);
     return;
@@ -822,10 +1059,22 @@ document.querySelectorAll("#canvasTools [data-tool]").forEach(btn => {
     if (t === "pen") {
       toolMode = "pen";
       stampLabel = "";
+      elemType = "";
     } else if (t === "color") {
       toolMode = "pen";
       penColor = btn.dataset.color;
+      elemType = "";
     }
+    document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
+document.querySelectorAll("#canvasTools [data-elem]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    toolMode = "elem";
+    elemType = btn.dataset.elem;
+    stampLabel = "";
     document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   });
@@ -835,9 +1084,20 @@ document.querySelectorAll("#canvasTools [data-stamp]").forEach(btn => {
   btn.addEventListener("click", () => {
     toolMode = "stamp";
     stampLabel = btn.dataset.stamp;
+    elemType = "";
     document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   });
+});
+
+document.getElementById("customLabelBtn").addEventListener("click", () => {
+  const val = document.getElementById("customLabelIn").value.trim();
+  if (!val) { document.getElementById("customLabelIn").focus(); return; }
+  toolMode = "stamp";
+  stampLabel = val;
+  elemType = "";
+  document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("customLabelBtn").classList.add("active");
 });
 
 document.getElementById("undoCanvasBtn").addEventListener("click", () => {
