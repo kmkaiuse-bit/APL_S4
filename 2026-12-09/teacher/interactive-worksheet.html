@@ -376,7 +376,8 @@ body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
     <div class="task-head">
       <h2>任務五｜設計你的「有護欄」店舖改裝平面圖（S45–S49）</h2>
       <div class="task-actions no-print">
-        <button type="button" class="mini-btn fill" data-fill-task="t5">✨ 一鍵繪製＋填入示範</button>
+        <button type="button" class="mini-btn fill" data-fill-t5="A">✨ 拉麵店示範圖</button>
+        <button type="button" class="mini-btn fill" data-fill-t5="B">✨ 士多示範圖</button>
         <button type="button" class="mini-btn" data-clear-task="t5">清除平面圖及說明</button>
       </div>
     </div>
@@ -621,8 +622,13 @@ const DEMO_T4_BY_SCENARIO = {
   }
 };
 
-const DEMO_T5 = {
-  t5_guardrail: "門外設第 486 章／PCPD 用途及保存期告示、入口保留現金及八達通無障礙通道、全店標明非人臉識別，並設緊急一鍵真人遙距協助掣。"
+const DEMO_T5_BY_SCENARIO = {
+  A: {
+    t5_guardrail: "針對「無人拉麵店」高影響（顧客體驗安全＋店主 10%+ 設備維護）：門外設第 486 章／PCPD 用途及保存期告示；入口設八達通／現金雙線並配防反鎖急開逃生推門；6 部鏡頭明示非人臉識別；加設緊急一鍵真人通話掣配日間店員。"
+  },
+  B: {
+    t5_guardrail: "針對「舊區 300 呎士多」高影響（獨居長者／學生顧客＋店主 6 位數投資壓力）：拆走 App／信用卡入閘門檻，保留開放式街坊入口與現金／八達通收銀；只設 1–2 部基礎鏡頭（不拍街道、非人臉識別）並於門柱貼第 486 章告示，維持店主真人看舖。"
+  }
 };
 
 const DEMO_T6 = {
@@ -697,29 +703,64 @@ function drawStamp(x, y, text) {
   scheduleSave();
 }
 
-function drawDemoFloorplan() {
+function drawDemoFloorplan(scen) {
+  const s = scen === "B" ? "B" : "A";
   resetCanvasBlank(true);
+
+  ctx.fillStyle = "#123d32";
+  ctx.fillRect(18, 16, canvas.width - 36, 30);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14.5px Microsoft JhengHei, sans-serif";
+  ctx.fillText(
+    s === "A"
+      ? "【情境 A 示範】24 小時無人韓式拉麵店（半無人試點 ＋ 4 項護欄）"
+      : "【情境 B 示範】舊區 300 呎傳統士多（保留真人看舖 ＋ 低成本微數碼護欄）",
+    30,
+    36
+  );
+
+  // Outer store walls
   ctx.strokeStyle = "#162e28";
   ctx.lineWidth = 3;
-  ctx.strokeRect(70, 50, 820, 240);
+  ctx.strokeRect(56, 58, 848, 234);
 
-  // Zones
-  ctx.fillStyle = "#f4f8f5";
-  ctx.fillRect(260, 75, 420, 150);
-  ctx.strokeStyle = "#9ab3a5";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(260, 75, 420, 150);
-  ctx.fillStyle = "#354a42";
-  ctx.font = "bold 15px Microsoft JhengHei, sans-serif";
-  ctx.fillText("貨架 / 自助煮麵機區域", 390, 155);
+  let zones = [];
+  let boxes = [];
+  if (s === "A") {
+    zones = [
+      [295, 134, 365, 72, "#f4f8f5", "#9ab3a5", "自助煮麵機 × 3 台 ＋ 易開湯料區（防燙隔板）"],
+    ];
+    boxes = [
+      [72, 220, 255, 56, "#e8f0fc", "#1254aa", "① 現金 / 八達通無障礙入口", "（配急開逃生推門，防反鎖）"],
+      [72, 68, 255, 54, "#fff4db", "#b77a1d", "③ 第486章 / PCPD 告示牌", "（列明用途、保存期與聯絡人）"],
+      [350, 68, 295, 54, "#fdecec", "#b02020", "② 6 部防盜鏡頭（非人臉識別）", "（只照機台及出入口）"],
+      [676, 206, 214, 70, "#eaf6f0", "#008162", "④ 緊急一鍵真人通話掣", "＋ 日班店員崗位（10–22 時）"],
+    ];
+  } else {
+    zones = [
+      [72, 68, 225, 134, "#f7f5ee", "#b2a486", "散裝零食・汽水貨架（大字價牌）"],
+      [318, 134, 305, 70, "#f4f8f5", "#9ab3a5", "寬敞買餸車／輪椅無閘機通道（免手機）"],
+    ];
+    boxes = [
+      [72, 220, 265, 56, "#e8f0fc", "#1254aa", "① 開放式入口：現金／八達通雙線", "（零信用卡預授權／零 App 門檻）"],
+      [318, 68, 305, 54, "#fff4db", "#b77a1d", "③ 門柱第486章／PCPD 防盜告示", "（嚴禁拍攝街道途人）"],
+      [640, 68, 248, 56, "#fdecec", "#b02020", "② 僅 1–2 部基礎防盜鏡頭", "（標明非人臉識別・只照收銀）"],
+      [640, 198, 248, 78, "#eaf6f0", "#008162", "④ 店主／家人真人收銀台", "（長者找續・街坊即時協助）"],
+    ];
+  }
 
-  const boxes = [
-    [95, 215, 220, 48, "#e8f0fc", "#1254aa", "① 現金 / 八達通無障礙入口"],
-    [75, 130, 175, 48, "#fff4db", "#b77a1d", "③ 第486章 / PCPD 告示"],
-    [470, 58, 220, 42, "#fdecec", "#b02020", "② 鏡頭（標明非人臉識別）"],
-    [685, 195, 190, 58, "#eaf6f0", "#008162", "④ 緊急真人求助掣 / 日班員"],
-  ];
-  boxes.forEach(([x, y, w, h, bg, bd, label]) => {
+  zones.forEach(([x, y, w, h, bg, bd, label]) => {
+    ctx.fillStyle = bg;
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = bd;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle = "#354a42";
+    ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText(label, x + 14, y + h / 2 + 5);
+  });
+
+  boxes.forEach(([x, y, w, h, bg, bd, l1, l2]) => {
     ctx.fillStyle = bg;
     ctx.strokeStyle = bd;
     ctx.lineWidth = 2;
@@ -729,7 +770,12 @@ function drawDemoFloorplan() {
     ctx.stroke();
     ctx.fillStyle = "#162e28";
     ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
-    ctx.fillText(label, x + 10, y + h / 2 + 5);
+    ctx.fillText(l1, x + 10, y + (l2 ? 23 : h / 2 + 5));
+    if (l2) {
+      ctx.fillStyle = "#415850";
+      ctx.font = "12px Microsoft JhengHei, sans-serif";
+      ctx.fillText(l2, x + 10, y + 44);
+    }
   });
   scheduleSave();
 }
@@ -950,13 +996,20 @@ function fillTask4Variant(t4Type) {
   scheduleSave();
 }
 
+function fillTask5Scenario(scen) {
+  const s = scen === "B" ? "B" : "A";
+  drawDemoFloorplan(s);
+  applyFields(DEMO_T5_BY_SCENARIO[s], true);
+  scheduleSave();
+}
+
 function fillTask(id) {
   const scen = getCurrentScenario();
   if (id === "t1") applyFields(DEMO_T1, true);
   else if (id === "t2") { applyChecks(DEMO_T2.checks); applyRadios(DEMO_T2.radios); applyFields(DEMO_T2.fields, true); }
   else if (id === "t3") { const d = DEMO_T3_BY_SCENARIO[scen]; applyFields(d.fields, true); applyRadios(d.radios); }
   else if (id === "t4") { fillTask4Variant(getCurrentT4Type()); return; }
-  else if (id === "t5") { drawDemoFloorplan(); applyFields(DEMO_T5, true); }
+  else if (id === "t5") { fillTask5Scenario(scen); return; }
   else if (id === "t6") { applyRadios(DEMO_T6.radios); applyFields(DEMO_T6.fields, true); }
   else if (id === "t7") applyFields(DEMO_T7, true);
   syncOptionVisuals();
@@ -1000,6 +1053,9 @@ document.querySelectorAll("[data-fill-task]").forEach(btn => {
 });
 document.querySelectorAll("[data-fill-t4]").forEach(btn => {
   btn.addEventListener("click", () => fillTask4Variant(btn.dataset.fillT4));
+});
+document.querySelectorAll("[data-fill-t5]").forEach(btn => {
+  btn.addEventListener("click", () => fillTask5Scenario(btn.dataset.fillT5));
 });
 document.querySelectorAll("[data-clear-task]").forEach(btn => {
   btn.addEventListener("click", () => clearTask(btn.dataset.clearTask));
