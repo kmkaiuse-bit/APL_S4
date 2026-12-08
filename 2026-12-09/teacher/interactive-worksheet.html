@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>堂上互動示範工作紙｜2.3 第 3 堂：無人店的代價</title>
+<style>
+@page{size:A4;margin:9mm 10mm}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Microsoft JhengHei",sans-serif;color:#162e28;background:#eef5f0;padding-bottom:44px}
+body.proj{font-size:17.5px}
+.toolbar{position:sticky;top:0;z-index:40;background:#123d32;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.tb-title{font-weight:700;font-size:15.5px;margin-right:auto}
+.tb-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tb-btn{border:1px solid rgba(255,255,255,.26);background:#1b5a49;color:#fff;border-radius:6px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tb-btn:hover{background:#24745f}
+.tb-btn.active{background:#fff;color:#123d32;border-color:#fff}
+.tb-btn.warn{background:#b77a1d;border-color:#d89c3b}
+.tb-btn.warn:hover{background:#9d6615}
+.tb-btn.danger{background:#8c2b2b;border-color:#b84b4b}
+.tb-btn.danger:hover{background:#742020}
+.tb-link{background:rgba(255,255,255,.15)}
+.banner-status{max-width:1040px;margin:12px auto 0;padding:8px 14px;background:#fff6df;border:1px solid #e2c278;border-left:5px solid #b77a1d;border-radius:8px;font-size:13.5px;color:#553b0c;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.banner-status strong{color:#8a5300}
+.save-badge{font-size:12.5px;color:#008162;font-weight:700}
+.sheet-wrap{max-width:1040px;margin:12px auto;padding:0 14px;display:grid;gap:18px}
+.page{background:#fff;border:1px solid #c3d6ca;border-radius:12px;padding:18px 20px;box-shadow:0 3px 12px rgba(18,61,50,.06)}
+.page.hidden{display:none}
+.header{border-bottom:2.5px solid #123d32;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.title{font-size:20px;font-weight:700;color:#123d32;margin:0}
+.sub{font-size:13px;color:#52645d;margin:3px 0 0}
+.meta-inputs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.meta-inputs label{display:flex;align-items:center;gap:4px;font-weight:700;color:#123d32}
+.meta-inputs input{border:1px solid #9ab3a5;border-radius:5px;padding:4px 7px;font:inherit;font-size:13.5px;color:#123d32;background:#f8fbf9;width:110px}
+.meta-inputs input.name-in{width:165px}
+.meta-inputs input.id-in{width:72px}
+.task-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#eaf3ef;border-left:5px solid #008162;padding:6px 10px;margin:14px 0 8px;border-radius:4px}
+.task-head h2{font-size:16px;color:#123d32;margin:0}
+.task-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{border:1px solid #88b8a4;background:#fff;color:#123d32;border-radius:5px;padding:3px 9px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.mini-btn:hover{background:#dff0e8}
+.mini-btn.fill{background:#008162;color:#fff;border-color:#008162}
+.mini-btn.fill:hover{background:#006950}
+table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:14px}
+th,td{border:1px solid #9ab3a5;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f7f4;color:#123d32}
+textarea.live-in,input.live-in{width:100%;border:1.5px solid #bfd3c6;border-radius:6px;padding:7px 9px;font:inherit;font-size:14.5px;line-height:1.45;color:#0f2b23;background:#fbfefd;resize:vertical;transition:border-color .12s,background .12s}
+body.proj textarea.live-in,body.proj input.live-in{font-size:17px;line-height:1.5}
+textarea.live-in:focus,input.live-in:focus{outline:none;border-color:#008162;background:#fff;box-shadow:0 0 0 3px rgba(0,129,98,.14)}
+textarea.live-in.demo-filled{background:#fffdf2;border-color:#d4a23d}
+.q-sub{font-size:14px;color:#162e28;font-weight:700;margin-bottom:5px;display:block}
+.write-box{border:1px solid #9ab3a5;border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.transfer-box{background:#fff8e7;border:2px solid #b77a1d;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:14.5px}
+.pill-group{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:6px 0 8px}
+.chk-pill,.rad-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #9ab3a5;border-radius:7px;padding:6px 10px;background:#f9fcfa;cursor:pointer;font-size:13.8px;font-weight:600;user-select:none;transition:all .12s}
+body.proj .chk-pill,body.proj .rad-pill{font-size:15.5px}
+.chk-pill:hover,.rad-pill:hover{border-color:#008162;background:#eaf6f0}
+.chk-pill.checked,.rad-pill.checked{background:#123d32;color:#fff;border-color:#123d32}
+.rad-pill.verdict-acc.checked{background:#008162;border-color:#008162}
+.rad-pill.verdict-rej.checked{background:#a02020;border-color:#a02020}
+.rad-pill.verdict-chk.checked{background:#b77a1d;border-color:#b77a1d}
+.chk-pill input,.rad-pill input{position:absolute;opacity:0;pointer-events:none}
+.box-ico{font-size:15px;line-height:1}
+.note{font-size:13.5px;color:#52645d;margin:4px 0 7px}
+.char-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px;font-size:13px;font-weight:700}
+.char-pill{padding:2px 9px;border-radius:999px;background:#eef3f0;color:#354a42}
+.char-pill.good{background:#e1f5ec;color:#006950}
+.char-pill.warn{background:#fff4db;color:#8a5300}
+.canvas-shell{border:1.5px solid #729182;border-radius:8px;background:#fff;overflow:hidden;margin:6px 0 10px}
+.canvas-tools{background:#f1f7f4;border-bottom:1px solid #c3d6ca;padding:7px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ct-btn{border:1px solid #9ab3a5;background:#fff;color:#123d32;border-radius:5px;padding:4px 8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ct-btn.active{background:#123d32;color:#fff;border-color:#123d32}
+.ct-btn.stamp{background:#eaf6f0;border-color:#68b295;color:#0d523d}
+.ct-btn.stamp.active{background:#008162;color:#fff;border-color:#008162}
+.canvas-wrap{position:relative;width:100%;background:#fff}
+#floorCanvas{display:block;width:100%;height:320px;cursor:crosshair;touch-action:none}
+.rubric{font-size:13.5px;background:#f7faf8;border:1px solid #cbded0;padding:10px 12px;border-radius:8px;margin-top:8px}
+@media (max-width:760px){
+  .opt-grid{grid-template-columns:1fr}
+  .page{padding:12px}
+  .toolbar{padding:8px 10px}
+  table,thead,tbody,tr,th,td{font-size:12.8px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .no-print,.toolbar,.banner-status,.task-actions,.canvas-tools{display:none!important}
+  .sheet-wrap{max-width:100%;margin:0;padding:0}
+  .page{border:0;border-radius:0;box-shadow:none;padding:0;page-break-after:always;break-after:page}
+  .page.hidden{display:block!important}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  textarea.live-in,input.live-in{border:1px solid #9ab3a5;background:#fff!important}
+  #floorCanvas{height:68mm}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar no-print">
+  <div class="tb-title">🖥 堂上互動示範工作紙｜2.3 第 3 堂「無人店的代價」</div>
+  <div class="tb-group">
+    <a class="tb-btn tb-link" href="index.html">← 教師入口</a>
+    <button type="button" class="tb-btn active" data-page-tab="all">全部三頁</button>
+    <button type="button" class="tb-btn" data-page-tab="1">第 1 頁 (S14, 31–38)</button>
+    <button type="button" class="tb-btn" data-page-tab="2">第 2 頁 (S39–43)</button>
+    <button type="button" class="tb-btn" data-page-tab="3">第 3 頁 (S45–52)</button>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-btn" id="projToggleBtn">🔍 投影放大文字</button>
+    <button type="button" class="tb-btn warn" id="fillAllBtn">✨ 全份填入示範</button>
+    <button type="button" class="tb-btn danger" id="clearAllBtn">🗑 清空重寫</button>
+    <button type="button" class="tb-btn" onclick="window.print()">🖨 列印 / 存 PDF</button>
+  </div>
+</header>
+
+<div class="banner-status no-print">
+  <div><strong>課堂投影示範模式：</strong>同學手持三頁紙本，你可直接即場打字、點選及畫平面圖示範；若按「填入示範」，請提醒學生<strong>教學示範僅作參考，切勿照抄螢幕</strong>。</div>
+  <span class="save-badge" id="saveStatus">💾 已啟用自動儲存</span>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap">
+
+  <!-- PAGE 1 -->
+  <section class="page" data-page="1">
+    <div class="header">
+      <div>
+        <h1 class="title">HKIT APL 2.3 第 3 堂｜無人店的代價（第 1 頁）</h1>
+        <p class="sub">唯一正式評估（7 項階梯任務，獨立完成）｜課後重溫網：apls4.vercel.app/2026-12-09/</p>
+      </div>
+      <div class="meta-inputs">
+        <label>班別 <input type="text" id="metaClass" data-field="metaClass" placeholder="例如 4A"></label>
+        <label>姓名 <input type="text" class="name-in" id="metaName" data-field="metaName" placeholder="教師課堂示範"></label>
+        <label>學號 <input type="text" class="id-in" id="metaNo" data-field="metaNo" placeholder="Demo"></label>
+      </div>
+    </div>
+
+    <div class="task-head">
+      <h2>任務一｜課堂核心概念與數據視角（S14 填寫：用自己的一句話寫重點）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t1">✨ 填入任務一示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t1">清除本題</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th style="width:23%">概念</th><th style="width:45%">你的意思（一句話）</th><th style="width:32%">香港或海外實例</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 持份者（Stakeholder）</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_1_meaning" placeholder="即場寫下「持份者」的意思..."></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_1_ex" placeholder="香港／海外例子..."></textarea></td>
+        </tr>
+        <tr>
+          <td><strong>2. 無人店／Just Walk Out</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_2_meaning" placeholder="即場寫下「拿了就走」運作與背後人力..."></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_2_ex" placeholder="新加坡 7-11／Auchan／香港拉麵店..."></textarea></td>
+        </tr>
+        <tr>
+          <td><strong>3. 做得到 ≠ 應該做</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_3_meaning" placeholder="為什麼技術可行不代表應該做？"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t1_3_ex" placeholder="6 位數投資／觀塘被困爬窗..."></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="write-box">
+      <span class="q-sub">4. 【AI 與數據視角】單看「AI 鏡頭自動扣費慳人工」，實測影片反映哪 1 項容易漏計的數據雜訊／缺失數據風險？（例：商品疊放誤扣、斷網停擺、長者現金客流）</span>
+      <textarea class="live-in" rows="2" data-field="t1_4_data" placeholder="請寫下 1 項實測影片反映的數據雜訊或缺失數據盲區..."></textarea>
+    </div>
+
+    <div class="task-head">
+      <h2>任務二｜教師示範台（屋邨 24 小時便利店）：做「AI 審核官」，免抄螢幕（S31–S38）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t2">✨ 填入任務二示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t2">清除本題</button>
+      </div>
+    </div>
+    <div class="write-box">
+      <span class="q-sub">A｜按送出前・30 秒盲測落注（老師未按 Gemini 前先圈 1–2 項，揭曉後不可偷改！）：</span>
+      <div class="note">我們沒有把這間屋邨店的實際帳目餵給 AI。你估 Gemini 第一輪覆完後，最欠缺什麼令老闆仍不敢簽約？</div>
+      <div class="opt-grid">
+        <label class="chk-pill"><input type="checkbox" data-check="t2a_opt1"><span class="box-ico">☐</span> 缺本店真實數字（客流／現金％／報價）</label>
+        <label class="chk-pill"><input type="checkbox" data-check="t2a_opt2"><span class="box-ico">☐</span> 漏咗指令外隱形角色（送貨供應商／鄰居）</label>
+        <label class="chk-pill"><input type="checkbox" data-check="t2a_opt3"><span class="box-ico">☐</span> 欠香港最新實證與 2024 PCPD 四支柱</label>
+        <label class="chk-pill"><input type="checkbox" data-check="t2a_opt4"><span class="box-ico">☐</span> 12 點平排一樣重，冇排邊項最致命</label>
+      </div>
+      <span class="note">我揀呢項嘅原因（約 10–15 字；或自填其他你估 AI 會漏嘅點）：</span>
+      <input type="text" class="live-in" data-field="t2a_reason" placeholder="即場寫下全班／同學盲測理由...">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:72%">B｜揭曉後・5 項 AI 商業數據界線體檢表（對照大螢幕，全班舉手核對打勾）</th>
+          <th style="width:28%">大螢幕實況核對</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. 有沒有提供「這間店」的真實營運數字（而非只用「龐大／大幅」形容詞）？</td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t2b_1" value="有寫"><span class="box-ico">○</span> 有寫</label><label class="rad-pill"><input type="radio" name="t2b_1" value="欠缺"><span class="box-ico">○</span> 欠缺</label></div></td>
+        </tr>
+        <tr>
+          <td>2. 有沒有列出開舖前必先收集的「反制指標／關鍵數據」（如長者現金％、維護費、故障率）？</td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t2b_2" value="有寫"><span class="box-ico">○</span> 有寫</label><label class="rad-pill"><input type="radio" name="t2b_2" value="欠缺"><span class="box-ico">○</span> 欠缺</label></div></td>
+        </tr>
+        <tr>
+          <td>3. 有沒有主動補足指令外的「第 5 方隱形持份者」（如凌晨送貨供應商、商場鄰居保安）？</td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t2b_3" value="有寫"><span class="box-ico">○</span> 有寫</label><label class="rad-pill"><input type="radio" name="t2b_3" value="欠缺"><span class="box-ico">○</span> 欠缺</label></div></td>
+        </tr>
+        <tr>
+          <td>4. 有沒有結合 2026 香港實測事故（觀塘爬窗／數百呎 6 位數）與 PCPD 2024 四支柱護欄？</td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t2b_4" value="有寫"><span class="box-ico">○</span> 有寫</label><label class="rad-pill"><input type="radio" name="t2b_4" value="欠缺"><span class="box-ico">○</span> 欠缺</label></div></td>
+        </tr>
+        <tr>
+          <td>5. 有沒有幫店主判斷輕重緩急（高／中／低），而非四方 12 點平排一樣重？</td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t2b_5" value="有寫"><span class="box-ico">○</span> 有寫</label><label class="rad-pill"><input type="radio" name="t2b_5" value="欠缺"><span class="box-ico">○</span> 欠缺</label></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead><tr><th>C｜Prompt B 顧問追問後・AI 壓力審核（用自己一句話作答，不抄螢幕）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>1. 【拆穿空泛說法與裁決】</strong>從 Prompt A 挑 1 句聽落合理但缺本店真實數據的說法（5–10 字關鍵詞），並決定裁決：
+            <div class="pill-group">
+              <label class="rad-pill verdict-acc"><input type="radio" name="t2c_verdict" value="接受"><span class="box-ico">○</span> 接受</label>
+              <label class="rad-pill verdict-rej"><input type="radio" name="t2c_verdict" value="反駁"><span class="box-ico">○</span> 反駁</label>
+              <label class="rad-pill verdict-chk"><input type="radio" name="t2c_verdict" value="待查"><span class="box-ico">○</span> 待查</label>
+            </div>
+            <textarea class="live-in" rows="2" data-field="t2c_1_reason" placeholder="寫明所挑說法（例：「大幅削減長期人力成本」）及你的裁決原因..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>2. 【必收真實數據／反制指標】</strong>結合 Prompt B 討論，寫出老闆開舖前必須先收集的 <strong>2 組</strong>真實商業數據或反制指標（不能只睇省人工）：
+            <textarea class="live-in" rows="2" data-field="t2c_2_metrics" placeholder="例：(1) 屋邨 22:00–06:00 實客與長者現金％；(2) 6 位數攤折＋維護佔比 vs 夜更薪金 / 故障退客率..."></textarea>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" data-page="2">
+    <div class="header">
+      <div>
+        <h1 class="title">無人店的代價（第 2 頁：情境遷移四方表 ＋ 商業數據分析鏈）</h1>
+        <p class="sub">請把大螢幕學到的方法遷移至新店舖，對照高／中／低尺度獨立完成</p>
+      </div>
+      <div class="meta-inputs">
+        <span class="note">（與第 1 頁同期儲存）</span>
+      </div>
+    </div>
+
+    <div class="task-head">
+      <h2>任務三｜情境遷移：四方持份者影響分析表（S39–S43）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t3">✨ 填入任務三示範（按所選情境）</button>
+        <button type="button" class="mini-btn" data-clear-task="t3">清除本題</button>
+      </div>
+    </div>
+    <div class="transfer-box">
+      <strong>【情境遷移實戰——禁止寫大螢幕示範的「屋邨便利店」！】</strong>請先選擇堂上示範情境：
+      <div class="pill-group" style="margin-top:6px">
+        <label class="rad-pill"><input type="radio" name="t3_scenario" value="A" checked><span class="box-ico">○</span> 情境 A：24 小時無人韓式拉麵店（參考 TVB 實測片）</label>
+        <label class="rad-pill"><input type="radio" name="t3_scenario" value="B"><span class="box-ico">○</span> 情境 B：舊區 300 呎傳統士多（連結 2.3a 舊課）</label>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">持份者</th>
+          <th style="width:31%">可能好處（1–2 點）</th>
+          <th style="width:33%">可能代價／風險（1–2 點）</th>
+          <th style="width:19%">自評影響程度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>店主／管理層</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_owner_pro"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_owner_con"></textarea></td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t3_owner_lvl" value="高">高</label><label class="rad-pill"><input type="radio" name="t3_owner_lvl" value="中">中</label><label class="rad-pill"><input type="radio" name="t3_owner_lvl" value="低">低</label></div></td>
+        </tr>
+        <tr>
+          <td><strong>前線員工</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_staff_pro"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_staff_con"></textarea></td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t3_staff_lvl" value="高">高</label><label class="rad-pill"><input type="radio" name="t3_staff_lvl" value="中">中</label><label class="rad-pill"><input type="radio" name="t3_staff_lvl" value="低">低</label></div></td>
+        </tr>
+        <tr>
+          <td><strong>顧客（含長者）</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_cust_pro"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_cust_con"></textarea></td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t3_cust_lvl" value="高">高</label><label class="rad-pill"><input type="radio" name="t3_cust_lvl" value="中">中</label><label class="rad-pill"><input type="radio" name="t3_cust_lvl" value="低">低</label></div></td>
+        </tr>
+        <tr>
+          <td><strong>私隱／監管專員</strong></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_priv_pro"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_priv_con"></textarea></td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t3_priv_lvl" value="高">高</label><label class="rad-pill"><input type="radio" name="t3_priv_lvl" value="中">中</label><label class="rad-pill"><input type="radio" name="t3_priv_lvl" value="低">低</label></div></td>
+        </tr>
+        <tr>
+          <td><em>［選做］第 5 方：</em><input type="text" class="live-in" data-field="t3_5th_role" placeholder="如：凌晨送貨／鄰居" style="margin-top:4px"></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_5th_pro"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t3_5th_con"></textarea></td>
+          <td><div class="pill-group"><label class="rad-pill"><input type="radio" name="t3_5th_lvl" value="高">高</label><label class="rad-pill"><input type="radio" name="t3_5th_lvl" value="中">中</label><label class="rad-pill"><input type="radio" name="t3_5th_lvl" value="低">低</label></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="task-head">
+      <h2>任務四｜商業數據分析鏈 ＆ 人機分工設計（S41–S43｜針對所選「拉麵店」或「士多」）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t4">✨ 填入任務四示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t4">清除本題</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th colspan="2">假如你是這間新店的數據分析員，如何用真實數據＋AI 幫店主做決定？（必填）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td colspan="2">
+            <strong>1. 想解決的核心商業問題：</strong><span class="note">（例：深夜人手不足／改裝後能否回本／會否趕走長者熟客）</span>
+            <textarea class="live-in" rows="2" data-field="t4_1_q"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <strong>2. 必須收集的真實數據 ＋ 1 個反制指標（Counter-Metric）：</strong>
+            <textarea class="live-in" rows="2" data-field="t4_2_metrics" placeholder="例：每晚實售碗數／現金客％ ＋ 反制指標：故障退單率／技術維護佔比"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <strong>3. 分析類型（選 1 項）及預計發現：</strong>
+            <div class="pill-group">
+              <label class="rad-pill"><input type="radio" name="t4_3_type" value="描述">描述（發生緊乜）</label>
+              <label class="rad-pill"><input type="radio" name="t4_3_type" value="診斷">診斷（點解會）</label>
+              <label class="rad-pill"><input type="radio" name="t4_3_type" value="預測">預測（將來會點）</label>
+              <label class="rad-pill"><input type="radio" name="t4_3_type" value="建議">建議（應該點做）</label>
+            </div>
+            <textarea class="live-in" rows="2" data-field="t4_3_finding" placeholder="寫下預計分析出的發現..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <strong>4. 分析結果可支持店主做什麼決定？</strong><span class="note">（並寫明 1 項仍須查證的設備費用／人手／第 486 章法例限制）</span>
+            <textarea class="live-in" rows="2" data-field="t4_4_decision"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td style="width:50%"><strong>5a. 【人機分工】哪 1 步適合交給 AI 加速？</strong><textarea class="live-in" rows="2" data-field="t4_5a_ai" style="margin-top:4px"></textarea></td>
+          <td style="width:50%"><strong>5b. 【人機分工】哪 1 步必須由人親自判斷與承責？</strong><textarea class="live-in" rows="2" data-field="t4_5b_human" style="margin-top:4px"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" data-page="3">
+    <div class="header">
+      <div>
+        <h1 class="title">無人店的代價（第 3 頁：有護欄平面圖 ＋ 反思 ＋ 互評表）</h1>
+        <p class="sub">請緊扣任務三、四的數據分析結果，親手設計「有護欄」方案並互相學習</p>
+      </div>
+      <div class="meta-inputs">
+        <span class="note">（與第 1–2 頁同期儲存）</span>
+      </div>
+    </div>
+
+    <div class="task-head">
+      <h2>任務五｜設計你的「有護欄」店舖改裝平面圖（S45–S49）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t5">✨ 一鍵繪製＋填入示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t5">清除平面圖及說明</button>
+      </div>
+    </div>
+    <p class="note">請為所選「拉麵店」或「士多」繪畫／點選貼上 4 項標示：① 入口與無障礙／現金八達通通道　② 鏡頭／感測器（標明非人臉識別）　③ 第 486 章／PCPD 告示牌　④ 緊急真人求助掣或店員崗位。</p>
+
+    <div class="canvas-shell">
+      <div class="canvas-tools no-print" id="canvasTools">
+        <button type="button" class="ct-btn active" data-tool="pen">✏ 手寫畫筆</button>
+        <button type="button" class="ct-btn" data-tool="color" data-color="#162e28">● 黑</button>
+        <button type="button" class="ct-btn" data-tool="color" data-color="#008162">● 綠</button>
+        <button type="button" class="ct-btn" data-tool="color" data-color="#1254aa">● 藍</button>
+        <button type="button" class="ct-btn" data-tool="color" data-color="#b02020">● 紅</button>
+        <button type="button" class="ct-btn stamp" data-stamp="① 現金/八達通入口">＋ ①入口通道</button>
+        <button type="button" class="ct-btn stamp" data-stamp="② 鏡頭（非人臉識別）">＋ ②鏡頭標示</button>
+        <button type="button" class="ct-btn stamp" data-stamp="③ 第486章/PCPD告示">＋ ③PCPD告示</button>
+        <button type="button" class="ct-btn stamp" data-stamp="④ 緊急真人求助掣">＋ ④求助掣</button>
+        <button type="button" class="ct-btn" id="undoCanvasBtn">↶ 復原</button>
+        <button type="button" class="ct-btn" id="clearCanvasBtn">🧹 清空畫板</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="floorCanvas" width="960" height="320"></canvas>
+      </div>
+    </div>
+
+    <div class="write-box">
+      <span class="q-sub">護欄說明：你在上圖設計了哪 1 道最重要的「數據／私隱或營運護欄」來保護表格內「高影響」一方？</span>
+      <textarea class="live-in" rows="2" data-field="t5_guardrail" placeholder="即場寫下你的核心護欄如何保護高影響一方..."></textarea>
+    </div>
+
+    <div class="task-head">
+      <h2>任務六｜負責任建議 ＋ 約 100 字個人反思（S49–S50 不開機手寫）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t6">✨ 填入任務六示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t6">清除本題</button>
+      </div>
+    </div>
+    <div class="write-box">
+      <span class="q-sub">1. 我對所選店舖的決定（圈出立場）：</span>
+      <div class="pill-group">
+        <label class="rad-pill"><input type="radio" name="t6_pos" value="全面無人化"><span class="box-ico">○</span> 全面無人化</label>
+        <label class="rad-pill"><input type="radio" name="t6_pos" value="半無人試點"><span class="box-ico">○</span> 僅局部／深夜試點（半無人）</label>
+        <label class="rad-pill"><input type="radio" name="t6_pos" value="不建議推行"><span class="box-ico">○</span> 現階段不建議推行</label>
+      </div>
+      <span class="q-sub" style="margin-top:6px">2. 個人反思（約 80–120 字）：結合香港實證數據、AI 數據界線、分析表權衡與你的平面圖護欄，你怎樣看無人零售在香港的發展？</span>
+      <textarea class="live-in" rows="4" id="t6Reflection" data-field="t6_reflection" placeholder="現場即打約 80–120 字個人反思..."></textarea>
+      <div class="char-bar">
+        <span class="note" style="margin:0">提示：須包含「立場決定 ＋ 實證數字／AI 缺點 ＋ 護欄做法」</span>
+        <span class="char-pill" id="charCounter">已寫 0 字（目標約 80–120 字）</span>
+      </div>
+    </div>
+
+    <div class="task-head">
+      <h2>任務七｜全班立場分享：同學觀點互評表（S51–S52 邊聽邊填）</h2>
+      <div class="task-actions no-print">
+        <button type="button" class="mini-btn fill" data-fill-task="t7">✨ 填入任務七示範</button>
+        <button type="button" class="mini-btn" data-clear-task="t7">清除本題</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">同學姓名／所選店舖與立場</th>
+          <th style="width:40%">最有說服力的數據證據或平面圖護欄</th>
+          <th style="width:36%">你提醒他／她可能漏計的 1 個風險</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><textarea class="live-in" rows="2" data-field="t7_1_who" placeholder="1. 同學／店舖與立場"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t7_1_pro" placeholder="最強數據理據或護欄..."></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t7_1_risk" placeholder="善意提醒 1 個風險..."></textarea></td>
+        </tr>
+        <tr>
+          <td><textarea class="live-in" rows="2" data-field="t7_2_who" placeholder="2. 同學／店舖與立場"></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t7_2_pro" placeholder="最強數據理據或護欄..."></textarea></td>
+          <td><textarea class="live-in" rows="2" data-field="t7_2_risk" placeholder="善意提醒 1 個風險..."></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rubric">
+      <strong>本堂評估準則（總分 8 分）：</strong>
+      ① 成功情境遷移，四方分析與平面圖護欄設計完整（2 分）｜
+      ② 具體壓力審核 AI 缺數據處（接受/反駁/待查）並提出開舖必收之真實數據／反制指標（2 分）｜
+      ③ 數據分析鏈（描述/診斷/預測/建議）有理據，且釐清 AI 與人的分工（2 分）｜
+      ④ 約 100 字個人反思與互評緊扣證據、立場一致（2 分）。
+    </div>
+  </section>
+
+</div>
+
+<script>
+const STORE_KEY = "hkit_apl_2_3c_interactive_ws_v1";
+
+const DEMO_T1 = {
+  t1_1_meaning: "會被商業決定影響，或能反過來影響該決定的所有群體（不止老闆與客人）。",
+  t1_1_ex: "店主、前線員工、屋邨長者顧客、私隱專員、凌晨送貨供應商。",
+  t1_2_meaning: "靠天花鏡頭、貨架感測與帳戶自動扣帳，但背後仍需人手補貨、清潔及維護。",
+  t1_2_ex: "新加坡 7-Eleven Shop & Go、內地 Auchan、香港無人韓式拉麵店。",
+  t1_3_meaning: "技術上做到全自動，仍要計回本、員工生計、第 486 章合規與街坊接受度。",
+  t1_3_ex: "TVB 數百呎 AI 店要 6 位數投資貴過請人；觀塘店被困爬窗後結業。",
+  t1_4_data: "鏡頭遇到貨品疊放或自備袋遮擋會產生數據雜訊；若只計電子支付亦會漏計長者現金客與斷網／6 部 CCTV 故障維修成本。"
+};
+
+const DEMO_T2 = {
+  checks: { t2a_opt1: true, t2a_opt2: true, t2a_opt3: false, t2a_opt4: true },
+  radios: { t2b_1: "欠缺", t2b_2: "欠缺", t2b_3: "欠缺", t2b_4: "欠缺", t2b_5: "欠缺", t2c_verdict: "待查" },
+  fields: {
+    t2a_reason: "未俾本店帳目，AI 實會答空泛形容詞同漏計凌晨送貨角色。",
+    t2c_1_reason: "針對「大幅削減長期人力成本」選【待查／反駁】：只有形容詞，沒有本店夜間客量與 6 位數設備攤折及 10%+ 維護費對比，不能作準。",
+    t2c_2_metrics: "(1) 22:00–06:00 實際交易宗數與長者現金客佔比（％）；(2) 6 位數改裝攤折＋技術維護佔比 vs 夜更薪金，及每千單故障／誤扣退客率。"
+  }
+};
+
+const DEMO_T3_BY_SCENARIO = {
+  A: {
+    fields: {
+      t3_owner_pro: "減輕 22:00–02:00 夜更極難請人與高薪金壓力，維持深夜宵夜時段營業。",
+      t3_owner_con: "技術維護佔開支一成以上、斷 Wi-Fi 即全店停擺；曾連掛鐘被偷須裝 6 部 CCTV。",
+      t3_staff_pro: "免除員工通宵獨自當值面對醉酒滋擾的安全風險。",
+      t3_staff_con: "前線收銀削減，須轉型日間密集備料、清潔與遙距客服支援。",
+      t3_cust_pro: "宵夜時段即煮即買免排隊，選擇多。",
+      t3_cust_con: "實測學生遇開配料包或機器故障無人即時協助，體驗受挫。",
+      t3_priv_pro: "清晰系統留痕便於核對機器扣帳紀錄。",
+      t3_priv_con: "全店至少 6 部防盜鏡頭，須嚴守香港第 486 章張貼用途與保存期告示。",
+      t3_5th_role: "湯底配料深夜供應商",
+      t3_5th_pro: "配合固定時段送貨流程。",
+      t3_5th_con: "無人駐店時卸貨與冷鏈異常難即時簽收驗貨。"
+    },
+    radios: { t3_owner_lvl: "高", t3_staff_lvl: "中", t3_cust_lvl: "高", t3_priv_lvl: "中", t3_5th_lvl: "中" }
+  },
+  B: {
+    fields: {
+      t3_owner_pro: "理論上可延長深夜營業或節省長駐收銀時間。",
+      t3_owner_con: "300 呎舊區士多毛利薄，6 位數 AI 視覺改裝回本遙遙無期，且散裝貨難掃碼。",
+      t3_staff_pro: "減輕家人看舖工時負擔。",
+      t3_staff_con: "失去看舖生計及與街坊多年建立的信任口碑。",
+      t3_cust_pro: "方便少數夜歸年輕人自助購買飲品。",
+      t3_cust_con: "獨居長者與學生慣用現金／八達通，無信用卡即被拒諸門外。",
+      t3_priv_pro: "減少現金遺失爭議。",
+      t3_priv_con: "細店滿佈鏡頭追蹤易惹街坊反感及觸及第 486 章合規風險。",
+      t3_5th_role: "鄰近商戶／屋苑保安",
+      t3_5th_pro: "店面整潔燈光自動化。",
+      t3_5th_con: "顧客一旦如觀塘店被反鎖，須靠鄰居或保安協助報警解困。"
+    },
+    radios: { t3_owner_lvl: "高", t3_staff_lvl: "高", t3_cust_lvl: "高", t3_priv_lvl: "中", t3_5th_lvl: "中" }
+  }
+};
+
+const DEMO_T4_BY_SCENARIO = {
+  A: {
+    radios: { t4_3_type: "診斷" },
+    fields: {
+      t4_1_q: "深夜無人煮麵故障頻繁，加上 10%+ 技術開支，全無人化會否令口碑同回本一齊出事？",
+      t4_2_metrics: "真實數據：22:00–06:00 每晚實售碗數、不同配料出錯次數；反制指標：月度故障退單率（％）。",
+      t4_3_finding: "診斷發現過半數退單集中在兩款配料包拆封及深夜無職員解困時段，日間反而需要人手兼顧備料與衛生。",
+      t4_4_decision: "支持改採「日間真人＋深夜半無人＋遙距一鍵協助」方案；仍須查證 6 部 CCTV 年維護費與第 486 章告示合規審查。",
+      t4_5a_ai: "快速分類故障時段紀錄、歸納四方潛在風險清單，並協助擬定告示牌條文初稿。",
+      t4_5b_human: "核實本店真實收支與退單損失、判斷顧客體驗與技術成本輕重，並為第 486 章合規負最終責任。"
+    }
+  },
+  B: {
+    radios: { t4_3_type: "建議" },
+    fields: {
+      t4_1_q: "舊區 300 呎士多若投入 6 位數改裝費，會否因趕走長者現金熟客而倒蝕？",
+      t4_2_metrics: "真實數據：每日長者／學生現金與八達通交易佔比、散裝貨毛利；反制指標：熟客流失率 vs 系統月費佔比。",
+      t4_3_finding: "分析顯示逾半日常營業額來自白天現金熟客與人情互動，AI 視覺改裝開支遠高於節省的工資。",
+      t4_4_decision: "支持維持真人看舖（只引自助八達通／電子付款機助減排隊）；仍須查證店東資金上限與租約年期。",
+      t4_5a_ai: "整理收銀流水對比不同時段毛利結構，列出低成本數位化輔助工具選項。",
+      t4_5b_human: "決定不可因慳工資而犧牲長者鄰里照顧價值，由店主親自把關經營定位。"
+    }
+  }
+};
+
+const DEMO_T5 = {
+  t5_guardrail: "門外設第 486 章／PCPD 用途及保存期告示、入口保留現金及八達通無障礙通道、全店標明非人臉識別，並設緊急一鍵真人遙距協助掣。"
+};
+
+const DEMO_T6 = {
+  radios: { t6_pos: "半無人試點" },
+  fields: {
+    t6_reflection: "對無人韓式拉麵店，我建議採「日間真人＋深夜半無人試點」而非全無人化。TVB 實測見技術佔開支一成以上，亦有客人遇拆包及機器故障求助無門。故應先收每晚實售碗數與退單率，並加現金八達通入口、非人臉識別告示及緊急真人掣，兼顧方便與私隱。"
+  }
+};
+
+const DEMO_T7 = {
+  t7_1_who: "陳同學｜傳統士多（不建議推行）",
+  t7_1_pro: "用長者現金熟客佔比＋ 6 位數改裝遠超毛利作實證，極具說服力。",
+  t7_1_risk: "可補充白天高峰時段可加設簡單八達通拍卡位分流。",
+  t7_2_who: "李同學｜無人拉麵店（半無人試點）",
+  t7_2_pro: "平面圖清楚標明 6 部防盜鏡頭不採人臉識別及門口緊急開門掣。",
+  t7_2_risk: "要注意深夜供應商卸貨簽收同冷氣故障時的即時通知機制。"
+};
+
+// Canvas setup & interactive tools
+const canvas = document.getElementById("floorCanvas");
+const ctx = canvas.getContext("2d");
+let toolMode = "pen";
+let penColor = "#162e28";
+let stampLabel = "";
+let drawing = false;
+let historyStack = [];
+
+function pushCanvasHistory() {
+  try {
+    historyStack.push(canvas.toDataURL("image/png"));
+    if (historyStack.length > 25) historyStack.shift();
+  } catch (e) {}
+}
+
+function resetCanvasBlank(saveHistory) {
+  if (saveHistory) pushCanvasHistory();
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "#d9e4dd";
+  ctx.lineWidth = 1;
+  for (let x = 40; x < canvas.width; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 40; y < canvas.height; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+  // Subtle perimeter frame
+  ctx.strokeStyle = "#8aa597";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(18, 16, canvas.width - 36, canvas.height - 32);
+  ctx.fillStyle = "#6c8279";
+  ctx.font = "bold 14px Microsoft JhengHei, sans-serif";
+  ctx.fillText("店舖平面草圖區（手寫或點上方「＋標示」直接蓋章）", 30, 38);
+}
+
+function drawStamp(x, y, text) {
+  pushCanvasHistory();
+  ctx.font = "bold 15px Microsoft JhengHei, sans-serif";
+  const w = Math.max(150, ctx.measureText(text).width + 24);
+  const h = 32;
+  const rx = Math.max(22, Math.min(canvas.width - w - 22, x - w / 2));
+  const ry = Math.max(20, Math.min(canvas.height - h - 20, y - h / 2));
+  ctx.fillStyle = "#eaf6f0";
+  ctx.strokeStyle = "#008162";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(rx, ry, w, h, 7);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#123d32";
+  ctx.fillText(text, rx + 12, ry + 21);
+  scheduleSave();
+}
+
+function drawDemoFloorplan() {
+  resetCanvasBlank(true);
+  ctx.strokeStyle = "#162e28";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(70, 50, 820, 240);
+
+  // Zones
+  ctx.fillStyle = "#f4f8f5";
+  ctx.fillRect(260, 75, 420, 150);
+  ctx.strokeStyle = "#9ab3a5";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(260, 75, 420, 150);
+  ctx.fillStyle = "#354a42";
+  ctx.font = "bold 15px Microsoft JhengHei, sans-serif";
+  ctx.fillText("貨架 / 自助煮麵機區域", 390, 155);
+
+  const boxes = [
+    [95, 215, 220, 48, "#e8f0fc", "#1254aa", "① 現金 / 八達通無障礙入口"],
+    [75, 130, 175, 48, "#fff4db", "#b77a1d", "③ 第486章 / PCPD 告示"],
+    [470, 58, 220, 42, "#fdecec", "#b02020", "② 鏡頭（標明非人臉識別）"],
+    [685, 195, 190, 58, "#eaf6f0", "#008162", "④ 緊急真人求助掣 / 日班員"],
+  ];
+  boxes.forEach(([x, y, w, h, bg, bd, label]) => {
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = bd;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#162e28";
+    ctx.font = "bold 13.5px Microsoft JhengHei, sans-serif";
+    ctx.fillText(label, x + 10, y + h / 2 + 5);
+  });
+  scheduleSave();
+}
+
+function getCanvasPt(evt) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((evt.clientX - rect.left) / rect.width) * canvas.width,
+    y: ((evt.clientY - rect.top) / rect.height) * canvas.height
+  };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  const pt = getCanvasPt(e);
+  if (toolMode === "stamp" && stampLabel) {
+    drawStamp(pt.x, pt.y, stampLabel);
+    return;
+  }
+  pushCanvasHistory();
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(pt.x, pt.y);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!drawing) return;
+  const pt = getCanvasPt(e);
+  ctx.lineTo(pt.x, pt.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener("pointerup", () => {
+  if (drawing) { drawing = false; scheduleSave(); }
+});
+
+document.querySelectorAll("#canvasTools [data-tool]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tool;
+    if (t === "pen") {
+      toolMode = "pen";
+      stampLabel = "";
+    } else if (t === "color") {
+      toolMode = "pen";
+      penColor = btn.dataset.color;
+    }
+    document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
+document.querySelectorAll("#canvasTools [data-stamp]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    toolMode = "stamp";
+    stampLabel = btn.dataset.stamp;
+    document.querySelectorAll("#canvasTools .ct-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
+document.getElementById("undoCanvasBtn").addEventListener("click", () => {
+  if (!historyStack.length) return;
+  const img = new Image();
+  img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); scheduleSave(); };
+  img.src = historyStack.pop();
+});
+
+document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+  resetCanvasBlank(true);
+  scheduleSave();
+});
+
+// UI helpers for checkboxes & radios
+function syncOptionVisuals() {
+  document.querySelectorAll(".chk-pill").forEach(lbl => {
+    const inp = lbl.querySelector("input");
+    const on = Boolean(inp && inp.checked);
+    lbl.classList.toggle("checked", on);
+    const ico = lbl.querySelector(".box-ico");
+    if (ico) ico.textContent = on ? "☑" : "☐";
+  });
+  document.querySelectorAll(".rad-pill").forEach(lbl => {
+    const inp = lbl.querySelector("input");
+    const on = Boolean(inp && inp.checked);
+    lbl.classList.toggle("checked", on);
+    const ico = lbl.querySelector(".box-ico");
+    if (ico) ico.textContent = on ? "●" : "○";
+  });
+}
+
+function updateCharCounter() {
+  const txt = document.getElementById("t6Reflection").value.replace(/\s+/g, "");
+  const n = txt.length;
+  const pill = document.getElementById("charCounter");
+  pill.textContent = `已寫 ${n} 字（目標約 80–120 字）`;
+  pill.classList.remove("good", "warn");
+  if (n >= 80 && n <= 145) pill.classList.add("good");
+  else if (n > 0) pill.classList.add("warn");
+}
+
+let saveTimer = null;
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  document.getElementById("saveStatus").textContent = "⏳ 儲存中...";
+  saveTimer = setTimeout(saveAllState, 250);
+}
+
+function saveAllState() {
+  const state = { fields: {}, checks: {}, radios: {}, proj: document.body.classList.contains("proj"), canvas: "" };
+  document.querySelectorAll("[data-field]").forEach(el => {
+    state.fields[el.dataset.field] = el.value;
+  });
+  document.querySelectorAll("[data-check]").forEach(el => {
+    state.checks[el.dataset.check] = el.checked;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+    state.radios[el.name] = el.value;
+  });
+  try {
+    state.canvas = canvas.toDataURL("image/png");
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    document.getElementById("saveStatus").textContent = "💾 已自動儲存於本機";
+  } catch (e) {
+    document.getElementById("saveStatus").textContent = "💾 即時示範模式";
+  }
+}
+
+function loadAllState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) { resetCanvasBlank(false); syncOptionVisuals(); updateCharCounter(); return; }
+    const st = JSON.parse(raw);
+    if (st.proj) {
+      document.body.classList.add("proj");
+      document.getElementById("projToggleBtn").classList.add("active");
+    }
+    if (st.fields) {
+      Object.entries(st.fields).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-field="${k}"]`);
+        if (el) el.value = v;
+      });
+    }
+    if (st.checks) {
+      Object.entries(st.checks).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-check="${k}"]`);
+        if (el) el.checked = Boolean(v);
+      });
+    }
+    if (st.radios) {
+      Object.entries(st.radios).forEach(([name, val]) => {
+        const el = document.querySelector(`input[type="radio"][name="${name}"][value="${val}"]`);
+        if (el) el.checked = true;
+      });
+    }
+    if (st.canvas) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0);
+      img.src = st.canvas;
+    } else {
+      resetCanvasBlank(false);
+    }
+  } catch (e) {
+    resetCanvasBlank(false);
+  }
+  syncOptionVisuals();
+  updateCharCounter();
+}
+
+function applyFields(map, markDemo) {
+  Object.entries(map).forEach(([k, v]) => {
+    const el = document.querySelector(`[data-field="${k}"]`);
+    if (el) {
+      el.value = v;
+      el.classList.toggle("demo-filled", Boolean(markDemo && v));
+    }
+  });
+}
+
+function applyChecks(map) {
+  Object.entries(map).forEach(([k, v]) => {
+    const el = document.querySelector(`[data-check="${k}"]`);
+    if (el) el.checked = Boolean(v);
+  });
+}
+
+function applyRadios(map) {
+  Object.entries(map).forEach(([name, val]) => {
+    if (!val) {
+      document.querySelectorAll(`input[type="radio"][name="${name}"]`).forEach(r => r.checked = false);
+      return;
+    }
+    const el = document.querySelector(`input[type="radio"][name="${name}"][value="${val}"]`);
+    if (el) el.checked = true;
+  });
+}
+
+function getCurrentScenario() {
+  const r = document.querySelector('input[name="t3_scenario"]:checked');
+  return r ? r.value : "A";
+}
+
+function fillTask(id) {
+  const scen = getCurrentScenario();
+  if (id === "t1") applyFields(DEMO_T1, true);
+  else if (id === "t2") { applyChecks(DEMO_T2.checks); applyRadios(DEMO_T2.radios); applyFields(DEMO_T2.fields, true); }
+  else if (id === "t3") { const d = DEMO_T3_BY_SCENARIO[scen]; applyFields(d.fields, true); applyRadios(d.radios); }
+  else if (id === "t4") { const d = DEMO_T4_BY_SCENARIO[scen]; applyFields(d.fields, true); applyRadios(d.radios); }
+  else if (id === "t5") { drawDemoFloorplan(); applyFields(DEMO_T5, true); }
+  else if (id === "t6") { applyRadios(DEMO_T6.radios); applyFields(DEMO_T6.fields, true); }
+  else if (id === "t7") applyFields(DEMO_T7, true);
+  syncOptionVisuals();
+  updateCharCounter();
+  scheduleSave();
+}
+
+function clearTask(id) {
+  const prefix = id + "_";
+  document.querySelectorAll(`[data-field^="${prefix}"]`).forEach(el => { el.value = ""; el.classList.remove("demo-filled"); });
+  if (id === "t2") {
+    document.querySelectorAll('[data-check^="t2a_"]').forEach(el => el.checked = false);
+    ["t2b_1","t2b_2","t2b_3","t2b_4","t2b_5","t2c_verdict"].forEach(n => applyRadios({ [n]: "" }));
+  } else if (id === "t3") {
+    ["t3_owner_lvl","t3_staff_lvl","t3_cust_lvl","t3_priv_lvl","t3_5th_lvl"].forEach(n => applyRadios({ [n]: "" }));
+  } else if (id === "t4") {
+    applyRadios({ t4_3_type: "" });
+  } else if (id === "t5") {
+    resetCanvasBlank(true);
+  } else if (id === "t6") {
+    applyRadios({ t6_pos: "" });
+  }
+  syncOptionVisuals();
+  updateCharCounter();
+  scheduleSave();
+}
+
+// Listeners
+document.querySelectorAll("[data-field]").forEach(el => {
+  el.addEventListener("input", () => {
+    el.classList.remove("demo-filled");
+    if (el.id === "t6Reflection") updateCharCounter();
+    scheduleSave();
+  });
+});
+document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(el => {
+  el.addEventListener("change", () => { syncOptionVisuals(); scheduleSave(); });
+});
+document.querySelectorAll("[data-fill-task]").forEach(btn => {
+  btn.addEventListener("click", () => fillTask(btn.dataset.fillTask));
+});
+document.querySelectorAll("[data-clear-task]").forEach(btn => {
+  btn.addEventListener("click", () => clearTask(btn.dataset.clearTask));
+});
+
+document.getElementById("fillAllBtn").addEventListener("click", () => {
+  if (!document.getElementById("metaName").value) document.getElementById("metaName").value = "教師課堂示範";
+  ["t1","t2","t3","t4","t5","t6","t7"].forEach(fillTask);
+});
+document.getElementById("clearAllBtn").addEventListener("click", () => {
+  ["t1","t2","t3","t4","t5","t6","t7"].forEach(clearTask);
+});
+document.getElementById("projToggleBtn").addEventListener("click", (e) => {
+  const on = document.body.classList.toggle("proj");
+  e.currentTarget.classList.toggle("active", on);
+  scheduleSave();
+});
+document.querySelectorAll("[data-page-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.pageTab;
+    document.querySelectorAll("[data-page-tab]").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".page").forEach(p => {
+      p.classList.toggle("hidden", target !== "all" && p.dataset.page !== target);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+loadAllState();
+</script>
+</body>
+</html>
