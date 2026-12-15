@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>教師操作台｜2.4 第 1 堂 Prompt、實測影片與離線示範</title>
+<style>
+body{font:16.5px/1.65 "Microsoft JhengHei",sans-serif;max-width:980px;margin:25px auto;padding:0 18px;color:#162e28;background:#f4f8f5}
+h1,h2{color:#123d32}
+.card{background:#fff;border:1px solid #cbded0;border-radius:9px;padding:16px;margin:14px 0}
+.meta{color:#52645d;font-size:14.5px;margin:4px 0 8px}
+pre{white-space:pre-wrap;background:#f7fbf8;border:1px solid #cbded0;padding:12px;border-radius:6px;font:inherit}
+button{padding:8px 14px;background:#176d50;color:#fff;border:0;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+.warn{background:#fff6df;border-left:5px solid #b77a1d;padding:10px 14px;border-radius:5px}
+.status{color:#176d50;font-weight:700;margin-left:10px}
+</style>
+</head>
+<body>
+<h1>教師操作台｜12 月 16 日（2.4 第 1 堂「AI 行銷大師賽」）</h1>
+<p><a href="index.html">← 返回教師專區主頁</a> ｜ <a href="../" target="_blank" rel="noopener">前往線上學生頁（../）</a></p>
+
+<div class="card">
+  <h2>1. 教師示範一鍵複製 Prompt（S29–S32 大螢幕「芥末朱古力棒」示範）</h2>
+  <p><strong>Prompt A（先 Persona → 5 句校園標語 ＋ Canva 視覺畫面）：</strong></p>
+  <pre id="pa">你是創意文案與行銷設計助理。我們正在推銷一款香港中學生試食用的「芥末朱古力棒」，目標客群是 14 至 17 歲、放學想買「夠搞笑又可以打卡炫耀」零食的青少年。
+請你：
+1. 寫 5 句語氣鮮明、帶校園幽默感的繁體中文廣告標語（可用誇張修辭）；
+2. 為最吸引的一句，描述一幅可直接交給 Canva 套版的宣傳海報視覺畫面（列出主體動作、背景、主要色調與文字排位）。</pre>
+  <button onclick="cp('pa','sa')">複製 Prompt A</button><span id="sa" class="status"></span>
+  <p style="margin-top:14px"><strong>Prompt B（合規風險查證 ＋ 必收 3 組實數與反制指標 ＋ 人機界線）：</strong></p>
+  <pre id="pb">剛才生成的標語與視覺畫面很吸睛，但我們還未投入本店真實成本與試食數據。
+請你以商業數據分析與廣告合規顧問身份補充：
+1. 【誇大與合規風險】剛才 5 句中，哪些字眼（例如「保證全班成為焦點」「絕對無敵」）可能跨過「誇張語氣」變成難以查證的保證句？請示範如何刪絕對、改回真實口感與場景描述。
+2. 【開賣前必收真實數據＋反制指標】除了「點擊率／讚好數」或「覺得好笑」，店員正式印海報及進貨前必須先收集哪 3 組真實營運數據與反制指標（Counter-Metric）？
+3. 【人機界線】在上述「定客群 → 出標語 → 定視覺 → 查誇大 → 拍板投放」之中，哪幾步可由 AI 加速，哪 2 步必須由人親自判斷與承責？</pre>
+  <button onclick="cp('pb','sb')">複製 Prompt B</button><span id="sb" class="status"></span>
+</div>
+
+<div class="card">
+  <h2>2. 離線 Gemini 示範後備參考</h2>
+  <div class="warn"><strong>教學示範參考，非即時 AI 生成：</strong>當課室網絡受限或教師帳號未能即時生成時使用，投影時必須向學生明言此為課前教學示範參考，真實 AI 輸出以現場貼上結果為準。</div>
+  <ul>
+    <li><strong>Prompt A 參考實況：</strong>AI 秒速寫出 5 句校園幽默標語（如「一口芥末衝擊：同學都想問你吃甚麼！」及夾雜「保證全班成為焦點！試過返唔到轉頭！」）及儲物櫃驚訝咬開海報視覺；但零進貨價、零試食實數，且夾雜無法證實之社交保證字眼。</li>
+    <li><strong>Prompt B 顧問追問重點：</strong>(1) 刪「保證全班成為焦點」改寫真實口感體驗；(2) 開賣必收 3 組實數＋反制指標（每條淨毛利、20–30 人試食購買轉換率、一週回購與太嗆棄食負評宗數）；(3) 人機分工：AI 加速變體排版，人負責試味、核價與校規口碑把關。</li>
+  </ul>
+</div>
+
+<h2>3. 已於香港瀏覽器實測可播的 4 條 YouTube 影片與時間碼</h2>
+<div class="warn">
+  <strong>優先序實況紀錄：</strong>香港主片（MANOS 粵語）＋ 國外對照（Red Bull / Contagious / A/B Testing）全部實測無地區封鎖；<strong>中國大陸影片於本單元基準素材庫為 0 條</strong>，故第二順位留空並順延處理。課室斷網時操作台可啟用孫老師本地實測 MP4 後備（<code>2.4a_短片B_點樣做Persona.mp4</code> 3:39、<code>2.4a_短片D_RedBull虛假廣告訴訟.mp4</code> 5:41）。
+</div>
+<div class="card">
+  <h3>本地主片（粵語）｜【網上創業】點樣做Persona？先可以令你的廣告寫進目標顧客心裏！ | 成長黑客營銷誌</h3>
+  <p class="meta">頻道：MANOS 梅豪 香港 FB IG 廣告增長顧問｜發布：2020-11-12｜片長：<strong>03:38</strong>｜語言：廣東話｜<a href="https://www.youtube.com/watch?v=oxxs5dyaAwI" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:00–00:53</code>：面膜與保濕乳液老闆只答「女人啊／想變靚嘅女人」，推 5 折仍少人買單，引出無清晰 Persona（用戶畫像）之迷思。</li><li><code>00:53–01:09</code>：點明核心：20 歲與 40 歲、單身與懷孕媽媽、上流與中產女性對保養的需求與痛點截然不同。</li><li><code>01:09–01:32</code>：清晰 Persona 可助摸清顧客心理與購買決策觸發點，引發共鳴而非盲目大減價。</li><li><code>02:55–03:38</code>：製作 Persona 的實戰法：想像一位活生生顧客（性別、年齡、生活處境、職業、平時聊什麼），再寫出對準痛點的廣告文案。</li></ul>
+</div><div class="card">
+  <h3>海外對照案例（英語）｜How One Guy Sued Red Bull For $13 Million (And Won)</h3>
+  <p class="meta">頻道：Sue &amp; Settle｜發布：2026-08-15｜片長：<strong>05:40</strong>｜語言：英文（附 AI 旁白與章節）｜<a href="https://www.youtube.com/watch?v=IS18yP8ZKsA" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:00–01:40</code>：案件緣起與咖啡因事實核對：8 安士 Red Bull 的咖啡因含量並不高於一般美式滴漏咖啡。</li><li><code>01:40–02:50</code>：法庭焦點：究竟「Red Bull gives you wings」與表現提升說法屬合法誇張修辭（puffery），抑或構成誤導消費者的虛假陳述？</li><li><code>02:50–04:30</code>：Careathers v. Red Bull 案以約 1,300 萬美元達成集體和解（Red Bull 否認任何不當行為；SBS / NBC4 Washington 2014 核實報道）。</li></ul>
+</div><div class="card">
+  <h3>海外傳播理論（英語）｜6 Reasons Things Go Viral – Contagious: Why Things Catch On by Jonah Berger</h3>
+  <p class="meta">頻道：FightMediocrity｜發布：2015-08-14｜片長：<strong>08:07</strong>｜語言：英文｜<a href="https://www.youtube.com/watch?v=HfSs_hOAkzY" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:10–01:34</code>：社交貨幣（Social Currency）：人們傾向分享讓自己顯得有品味、有話題的產品。</li><li><code>01:34–03:21</code>：記憶觸發（Triggers）：日常場景如何不斷提醒受眾想起該產品。</li><li><code>03:21–05:40</code>：高喚起情緒（Emotion）、公開可見度（Public）與實用價值（Practical Value）。</li><li><code>05:40–07:36</code>：故事載體（Stories）：把品牌賣點包進讓人想轉述的故事與畫面。</li></ul>
+</div><div class="card">
+  <h3>海外實驗方法（英語）｜A/B Testing - How to Run Experiments that Improve Results (7 Minutes)</h3>
+  <p class="meta">頻道：Business Microlearning｜發布：2026-05-10｜片長：<strong>06:30</strong>｜語言：英文｜<a href="https://www.youtube.com/watch?v=hXEuj-jcUWY" target="_blank" rel="noopener">開啟 YouTube 原片</a></p>
+  <ul><li><code>00:00–01:24</code>：A/B 測試定義：對比版本 A 與版本 B，並為測試先設明確可量度的目標。</li><li><code>01:59–03:20</code>：公平實驗三條件：一次只改一個變因（single variable）、隨機分流受眾、預估足夠樣本量。</li><li><code>03:20–04:15</code>：常見誤區：切勿過早叫停實驗或同時改動多個變數，須等統計顯著結果再疊代。</li></ul>
+</div>
+
+<div class="card">
+  <h2>4. 多方新聞核實與香港監管參考（S46 / S47 / S59）</h2>
+  <ul>
+    <li><strong>Careathers v. Red Bull 訴訟核實：</strong>2013 提訴、2014 達成約 1,300 萬美元集體和解（2015 獲最終批准；SBS 2014-10-08、NBC4 Washington、LawsuitWatch 核實）；同時必須交代 Red Bull 在和解中明確「否認有任何不當行為」，不把和解誇張成定罪。</li>
+    <li><strong>香港法例第 362 章《商品說明條例》：</strong>禁止對貨品功效與事實作虛假或具誤導性陳述。</li>
+    <li><strong>香港法例第 486 章《個人資料（私隱）條例》 &amp; PCPD（2024）：</strong><a href="https://www.pcpd.org.hk/tc_chi/resources_centre/publications/files/ai_protection_framework.pdf" target="_blank" rel="noopener">《人工智能（AI）：個人資料保障模範框架》PDF</a>。</li>
+  </ul>
+</div>
+
+<script>
+function cp(id, sid){
+  var txt = document.getElementById(id).textContent;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(function(){
+      document.getElementById(sid).textContent = '已複製！';
+    }).catch(function(){ fb(txt, sid); });
+  } else { fb(txt, sid); }
+}
+function fb(txt, sid){
+  var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  document.getElementById(sid).textContent = '已複製！';
+}
+</script>
+</body>
+</html>

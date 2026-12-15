@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.4 第 1 堂｜60 頁四層速覽講稿（雙模式：1 秒速覽卡 ＋ 可展開逐字稿）</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.55 "Microsoft JhengHei",sans-serif;color:#162e28;max-width:980px;margin:0 auto;padding:16px 20px 40px;background:#f4f8f5}
+.toolbar{position:sticky;top:0;z-index:20;background:#123d32;color:#fff;padding:10px 14px;border-radius:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.toolbar strong{margin-right:auto;font-size:15px}
+.toolbar button{padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:5px;cursor:pointer;background:#1d8360;color:#fff}
+.toolbar button.sec{background:#e3eee6;color:#123d32}
+h1{font-size:22px;color:#123d32;margin:6px 0}
+.legend{font-size:13.5px;color:#52645d;margin:0 0 10px}
+.note{background:#fff6df;padding:10px 14px;border-left:4px solid #b77a1d;border-radius:5px;margin-bottom:14px;font-size:14px}
+.slide-card{background:#fff;border:1px solid #cbded0;border-left:5px solid #008162;border-radius:8px;padding:11px 14px;margin-bottom:11px}
+.slide-card.sheet{border-left-color:#1254aa}
+.slide-card.screen{border-left-color:#b02020}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.card-head h2{font-size:17px;margin:0;color:#123d32}
+.slide-card.sheet .card-head h2{color:#1254aa}
+.slide-card.screen .card-head h2{color:#b02020}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge-lock{background:#eef3f0;color:#354a42;border:1px solid #c3d2ca}
+.badge-video{background:#fff4db;color:#8a5300;border:1px solid #e4c17a}
+.badge-sheet{background:#e8f0fc;color:#1254aa;border:1px solid #a9c3ec}
+.badge-break{background:#f0ecfa;color:#553592;border:1px solid #cbbcf0}
+.badge-talk{background:#eaf6f0;color:#0e674d;border:1px solid #a6d5c3}
+.badge-time{background:#123d32;color:#fff;border:1px solid #123d32}
+.kp-box{background:#eaf3ef;color:#103a2f;padding:6px 10px;border-radius:6px;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.tag-kp{background:#008162;color:#fff;padding:1px 6px;border-radius:4px;font-size:12px;margin-right:4px}
+.facts-wrap{margin:4px 0 6px}
+.tag-sec{font-size:12.5px;font-weight:700;color:#52645d;margin-bottom:2px}
+.facts-list{margin:0;padding-left:20px}
+.facts-list li{margin:2px 0;font-size:14.5px}
+mark{background:#fff0a8;color:#111;padding:0 3px;border-radius:3px;font-weight:700}
+code{background:#eef3f0;padding:1px 4px;border-radius:3px;font-size:13px}
+.data-lens-box{background:#eef7f8;border-left:4px solid #0e6778;color:#0b4854;padding:5px 9px;border-radius:5px;font-size:13.8px;margin:4px 0 6px}
+.tag-lens{background:#0e6778;color:#fff;padding:1px 6px;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:4px}
+.ask-row{border-top:1px dashed #cdd6d0;padding-top:5px;font-size:14px;display:grid;gap:3px}
+.tag-ask{background:#b77a1d;color:#fff;padding:1px 6px;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:4px}
+.tag-ev{background:#354a42;color:#fff;padding:1px 6px;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:4px}
+.ev-line{color:#3f544c;font-size:13px}
+details.verbatim{margin-top:6px;border-top:1px solid #edf2ef;padding-top:4px;font-size:13.5px;color:#333}
+details.verbatim summary{cursor:pointer;color:#007a5c;font-weight:700;font-size:12.5px}
+.v-body{background:#f8fbf9;padding:7px 10px;border-radius:5px;margin-top:4px}
+.v-body p{margin:3px 0}
+@media print{
+  @page{size:A4;margin:9mm 10mm}
+  body{background:#fff;padding:0;font-size:9pt;line-height:1.34}
+  .no-print{display:none!important}
+  h1{font-size:13.5pt;margin:0 0 3px}
+  .legend,.note{font-size:8pt;margin:2px 0 6px;padding:4px 8px}
+  .slide-card{break-inside:avoid;padding:6px 9px;margin-bottom:6px;border-width:1px;border-left-width:4px}
+  .slide-card.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card-head h2{font-size:10.5pt}
+  .badge{font-size:7.5pt;padding:1px 5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kp-box{font-size:9pt;padding:3px 7px;margin-bottom:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .facts-list li{font-size:8.7pt;margin:1px 0}
+  mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .data-lens-box{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8.6pt;padding:3px 7px;margin:3px 0 5px}
+  .ask-row{font-size:8.5pt;padding-top:3px}
+  .ev-line{font-size:8pt}
+  details.verbatim:not([open]){display:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <strong>2.4 第 1 堂｜60 頁四層速覽講稿（雙模式）</strong>
+  <button type="button" id="collapseAllBtn">全部收合（1 秒速覽模式）</button>
+  <button type="button" class="sec" id="expandAllBtn">全部展開逐字稿（備課用）</button>
+  <button type="button" class="sec" onclick="window.print()">列印速覽卡 A4</button>
+</div>
+<h1>2.4 AI 與行銷｜第 1 堂「AI 行銷大師賽」教師四層速覽講稿</h1>
+<p class="legend">2026 年 12 月 16 日（14:00–17:00）｜深綠膠囊＝每頁預計用時與建議鐘點時段（全堂 60 頁合共 180 分鐘）；藍色邊框＝紙本工作紙頁面；青藍條＝5 種商業數據分析視角關鍵頁（共 12 頁，20%）；黃色膠囊＝必提硬數字／時間碼／法例（學生全程不開機，大螢幕示範芥末朱古力，紙本獨立遷移榴槤洋芋片）。</p>
+<div class="note"><strong>使用方式：</strong>上堂請保持「1 秒速覽模式」（只看置頂【知識點】、動作徽章、電報體硬事實與【問／轉】）；課前備課可點每頁或上方「全部展開逐字稿」查看口語原文。</div>
+<article class="slide-card" id="s01">
+  <div class="card-head">
+    <h2>S01｜AI 行銷大師賽</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜14:00–14:01</span><span class="badge badge-lock">不開機</span><span class="badge badge-talk">開場定調</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 定調 2.4 第一堂〈AI 行銷大師賽〉：今日不是比誰問 AI 最快，而是比誰更對得準客群、數據與誠實底線。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>畫面 3 枚徽章：<mark>先 Persona，再標語</mark> ＋ <mark>顯性／隱性數據要分清</mark> ＋ <mark>可誇張語氣，不可誇大事實</mark></li><li>課堂模式：<mark>小組口頭討論</mark> × <mark>教師大螢幕投影示範</mark> × <mark>三頁紙本（6 項任務）唯一交收</mark></li><li>上課時段：<mark>2026 年 12 月 16 日（14:00–17:00）</mark>，全程 <mark>學生鎖屏不開機</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「先寫妥頁頂組別同組員姓名，今日邊組最對得準人又守到紅線就勝出！」→ 接 S02</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班說出今日三項學習要求與三件產出，並確認桌面已有三頁紙本工作紙。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「早晨！今日我們正式進入 2.4『AI 與行銷』第一堂：AI 行銷大師賽。先睇清楚畫面上三個核心要求：第一，先 Persona，再標語；第二，顯性同隱性數據要分清；第三，可以誇張語氣，但絕不可以誇大事實。今日全堂以小組口頭討論、老師大螢幕投影示範，加上桌面三頁紙本工作紙共六項任務作唯一正式交收，唔係比誰問 AI 最快，係比誰最對得準人！」</p>
+      <p><strong>【操作細節】</strong>展示封面頁並逐一點明三枚徽章及小組紙本規則；提醒全班保持鎖屏不開機，先在工作紙寫妥組別與組員姓名。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s02">
+  <div class="card-head">
+    <h2>S02｜四段路走完 2.4 第 1 堂：紙本就是你的證據</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜14:01–14:02</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">路線說明</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 先看清 3 小時四段路線圖與兩節準時小休，確立紙本工作紙為唯一交收證據。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>第 1 段 <mark>14:00–15:00</mark>：承接＋<mark>6′ 快默</mark>＋行銷演化＋<mark>香港 Persona 短片</mark></li><li>第 2 段 <mark>15:10–16:00</mark>：大螢幕<mark>芥末朱古力 Demo</mark> → 紙本<mark>榴槤洋芋片任務二至四</mark></li><li>第 3 段 <mark>16:10–16:35</mark>：<mark>Red Bull 虛假廣告案</mark> → 海報視覺設計＋百字反思（任務五、六）</li><li>第 4 段 <mark>16:35–17:00</mark>：小組發表 <mark>4′</mark> ＋ 不計分 Quiz <mark>2′</mark> ＋ <mark>5′ TBC 牆</mark> ＋ 收回三頁紙本（兩節小休 <mark>15:00–15:10</mark> / <mark>16:00–16:10</mark>）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 指路線圖：「全程不開機，準時 15:00 同 16:00 小休。」→ 接 S03</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生清楚今日不開電腦及交收節奏。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「快速掃一次今日四段路線：第一小時先承接上堂、用 6 分鐘做一次唔計分概念快默，跟住睇行銷點樣由大聲公演化到 AI 推薦，再睇香港廣東話 Persona 短片；15:10 後我喺大螢幕示範『芥末朱古力棒』，你哋喺紙本遷移做『榴槤洋芋片』；16:10 用美國紅牛訴訟案對照廣告紅線；最後小組口頭發表、快速 Quiz、5 分鐘問題牆同收齊三頁紙本。」</p>
+      <p><strong>【操作細節】</strong>指着四步路線圖說明節奏，強調 15:00 與 16:00 兩節小休不拖堂。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s03">
+  <div class="card-head">
+    <h2>S03｜帶走上堂的三把尺，走進行銷第一課</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜14:02–14:03</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">承接快問</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 承接 2.3〈無人店的代價〉三把尺，將「對誰而言」直接轉成行銷的「先定 Persona」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>① <mark>做得到 ≠ 應該做</mark>：無人店有夜更與長者代價；今日 <mark>AI 寫到標語 ≠ 可以直接出街</mark></li><li>② <mark>好處／代價對準持份者</mark>：問「對誰而言」，在行銷課先轉成具體 <mark>客群（Persona）</mark></li><li>③ <mark>AI 只是助手（Prompt B）</mark>：承接 2.3 用 Prompt B 捉漏與對照香港實況，今日一樣由人審核把關</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 【快問 2 人】背出一把上堂帶走的尺？點樣用到廣告標語度？→ 接 S04</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能複述上堂至少兩把尺並連繫到今日標語任務。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「上星期完成 2.3『無人店的代價』時，我哋帶走三把尺：第一，做得到唔等於應該做；第二，好處同代價永遠要對準特定持份者；第三，AI 只係助手，必須靠自己捉漏與核實。今日換咗單元做行銷，呢三把尺一樣要用，只係將視角對準『目標客群』同『宣傳句子有冇誇大失實』。」</p>
+      <p><strong>【操作細節】</strong>快問 2 位同學背出一把上堂帶走的尺，自然過渡到預留思考問題。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s04">
+  <div class="card-head">
+    <h2>S04｜當 AI 猜中你喜好再彈廣告折扣：算「幫到人」還是「過度誘導」？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜14:03–14:04</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">界線投票</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 拆解上堂預留思考問題，先在「幫到人」與「過度誘導／虛假宣傳」之間劃下初步界線。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>算「<mark>幫到人</mark>」的線：對準用戶真實剛性需要 ＋ <mark>誠實告知收集數據與用途</mark> ＋ 功效條款可查證</li><li>變成「<mark>過度誘導／虛假宣傳</mark>」：利用隱形情緒／停留數據施壓（如假倒數） ＋ AI 寫出 <mark>無法證實的保證句（如「保證見效」「全場最平」）</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 全班舉手估：「今日最易踩中邊一邊？」記住呢條界線，16:10 用紅牛案拆解！→ 接 S05</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能分辨「對準需要」與「隱形施壓／無法證實保證」的差別。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「記得上堂最後預留咗一條思考問題嗎？『當 AI 分析你表情與喜好才彈廣告折扣，幾時算幫到人，幾時算過度誘導或虛假宣傳？』左邊係幫到人——對準需要、用途透明、條款可查；右邊就跨線——靠隱形數據施壓，或者寫出無法支撐嘅保證句。呢條界線，我哋今日 16:10 會用紅牛案正式拍板。」</p>
+      <p><strong>【操作細節】</strong>全班舉手投票「最易跨線的一邊」，不做長講，隨即進入 6 分鐘熱身默書。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s05">
+  <div class="card-head">
+    <h2>S05｜課前 6 詞生存挑戰：先認字再寫印象，錯咗後面逐個補返！</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 5′｜14:04–14:09</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">課前 6 詞生存挑戰 5′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 改以 5′「課前 6 詞生存挑戰」不計分啟動核心詞彙，降測驗壓力並讓學生自評 __/6、定下課堂目標。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>流程：<mark>1′ 睇大螢幕詞表</mark> → <mark>2′ 圈印象＋短寫</mark>（工作紙頂部故意不印詞庫，唔識寫「？」）→ <mark>2′ 投影對／錯</mark>並寫低課前自評 <code>__/6</code>（目標落堂 <mark>6/6</mark>，完全不計分）</li><li>6 個核心詞：<mark>1. Persona（用戶畫像）</mark> ／ <mark>2. 顯性數據 Explicit data</mark> ／ <mark>3. 隱性數據 Implicit data</mark> ／ <mark>4. A/B 測試</mark> ／ <mark>5. Prompt（指令）</mark> ／ <mark>6. 反制指標 Counter-Metric</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「唔計分數、錯晒先過癮！睇吓落堂時可唔可以將自評分追返上 6/6。」→ 接 S06</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生在工作紙頂部完成 6 詞挑戰寫作，並記錄「課前自評 __/6」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「開正課前先玩個 5 分鐘『課前 6 詞生存挑戰』，完全唔計分！工作紙頂部特登唔印提示詞庫，淨係喺大螢幕放 1 分鐘畀大家睇：Persona、顯性數據、隱性數據、A/B 測試、Prompt 同反制指標。跟住 2 分鐘有幾多寫幾多，唔識放心留空或者寫問號；最後 2 分鐘鄰座標『對』定『錯』，寫低你嘅課前自評分數幾分——目標唔係一坐低就滿分，係睇吓落堂時可唔可以補到 6/6！」</p>
+      <p><strong>【操作細節】</strong>大螢幕展示 S05 底部 6 詞計時 1′，第 2–3 分鐘遮蔽提示讓學生於工作紙手寫，最後 2′ 口述答案標「對／錯」。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s06">
+  <div class="card-head">
+    <h2>S06｜「買尿布的人，通常也會買啤酒」——資料看得出什麼？看不出什麼？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:09–14:11</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Hook 討論</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 用校方經典「買尿布買啤酒」破題，指出商業數據的表面關聯受場景限制，不等於因果。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>表面關聯（Correlation）</mark>：收銀籃顯示兩貨品常同時結帳，AI 擅長從海量單據挖出關聯</li><li><mark>因果與雜訊追問</mark>：是否特定分店／週末時段巧合？換到 <mark>香港舊區士多或校園福利社</mark>，尿布配啤酒規律不再成立</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>① 數據雜訊與品質（Data Input &amp; Noise）</strong>：跨店或跨客群的舊交易關聯若無視場景差異照搬，表面「<mark>關聯規律</mark>」在本地小店即變成<mark>數據雜訊</mark>。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 【問全班】點解買尿布會順手買啤酒？搬返學校福利社仲成唔成立？→ 接 S07</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能說出至少一個「場景／客群不同令關聯失效」的例子。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「進入今日正題，先睇一個經典商業案例：便利店數據發現買尿布嘅人經常一齊買啤酒。AI 喺海量收銀單據入面搵得出『關聯』，但關聯不等於因果！換轉係我哋學校福利社或者舊區士多，尿布配啤酒仲成唔成立？唔成立——呢個就係今日第一個商業數據視角：任何數據關聯都受場景限制，照搬就會變數據雜訊。」</p>
+      <p><strong>【操作細節】</strong>提問全班「點解買尿布會順手買啤酒？」帶出生活場景思考，點破關聯不等於因果。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s07">
+  <div class="card-head">
+    <h2>S07｜行銷 1.0「大聲公」 vs 行銷 2.0「關鍵字」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:11–14:13</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">概念對比</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 區分行銷 1.0（無差別廣播）與行銷 2.0（被動回應搜尋），點出兩者仍要等顧客先開口。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>行銷 1.0｜大聲公時代</mark>：電視廣告、巴士燈箱、傳單，同一句口號對全港所有人齊聲喊</li><li><mark>行銷 2.0｜關鍵字時代</mark>：Google 搜尋廣告、比價網，收窄至對「<mark>正在主動搜尋的人</mark>」投放</li><li>共同限制：兩者都要等顧客自己先開口或先去搜尋，商戶才出現</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 請同學舉一個電視 1.0 廣告或 Google 2.0 搜尋結果例子。→ 接 S08</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能區分 1.0「無差別廣播」與 2.0「被動回應搜尋」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「行銷點樣走到去今日嘅 AI 時代？先睇頭兩代：1.0 係大聲公時代，好似電視黃金時段廣告，全屋苑老少都睇同一句，無分對象；2.0 係關鍵字時代，你上網打『保濕面膜』，Google 先彈廣告畀你，比以前準得多，但依然要等顧客自己先開口去搜尋。」</p>
+      <p><strong>【操作細節】</strong>請同學舉出一個見過的 1.0 電視廣告或 2.0 搜尋結果例子。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s08">
+  <div class="card-head">
+    <h2>S08｜行銷 3.0：還未開口搜尋，商品已經主動找上你</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:13–14:15</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">核心機制</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 講解行銷 3.0 AI 主動預測的三個引擎（貼標籤、預測模型、千人千面），呼應私隱風險。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>① <mark>用戶貼標籤</mark>：按停留、點擊、搜尋與時段自動貼上成千上萬個興趣標籤</li><li>② <mark>預測模型</mark>：如「<mark>流失預測</mark>」——連續 <mark>7 日</mark> 無開外賣 App 即自動派發免運費券</li><li>③ <mark>個人化體驗（千人千面）</mark>：同一個網店首頁，鄰座兩位同學看到的商品排序完全不同</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 邊睇三張卡邊提醒：「猜得準同過度誘導只差一線。」→ 接 S09</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能說出至少一個 AI 主動推薦（貼標籤／流失派券／首頁異序）的運作例子。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「去到 3.0 AI 時代就唔同啦——唔使等你去 search，系統已經主動搵你！背後靠三樣嘢：第一，貼標籤，將你日常滑動同停留變成數千個標籤；第二，預測模型，好似發現你耐無開 App 就主動派券挽留；第三，千人千面，同一網站每人見到嘅封面同排序都唔同。」</p>
+      <p><strong>【操作細節】</strong>逐張展示三張卡片，扣回 S04 的「幫到人 vs 過度誘導」問題。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s09">
+  <div class="card-head">
+    <h2>S09｜你有沒有試過「剛想完／剛提過，就立刻看到相關廣告」？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:15–14:17</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">舉手快問</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 用生活經歷揭開「剛想過就看到廣告」的推斷機制，順勢點破線下小店沒有這些數據故須先定 Persona。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>選項 A <mark>純屬巧合（Randomness）</mark>：市場廣告海量，大腦因<mark>倖存者偏差</mark>特別記得撞中那次</li><li>選項 B <mark>被隱性數據猜中（Data Inference）</mark>：限時動態多停 <mark>3 秒</mark>、滑動放慢、同屋企共用 Wi-Fi 紀錄已被模型推算偏好</li><li>轉折追問：學校福利社或街角士多 <mark>沒有這些網上追蹤數據</mark> → 必須先靠人定準客群</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 全班舉手投票邊個試過，隨即問：「學校福利社有冇呢啲網上數據？」→ 接 S10</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 明白「隱性行為推斷」並理解線下小店為何需要人手界定 Persona。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「全班舉手問一問：有冇試過啱啱心諗或者同朋友講起一樣嘢，手機轉頭就彈嗰樣產品廣告？多數人覺得恐怖，其實未必係偷聽，好多時係你嘅停留秒數、滑動放慢、同 Wi-Fi 關聯等『隱性數據』已經出賣咗你嘅偏好。但轉頭諗吓：學校福利社或者一間新開零食店有冇呢堆網上行為數據？無！所以我哋要先學識點樣定準『賣畀邊個』。」</p>
+      <p><strong>【操作細節】</strong>全班舉手後，強調線下小店沒有網上隱性大數據，自然銜接下一頁香港廣東話短片。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s10">
+  <div class="card-head">
+    <h2>S10｜問老闆「面膜賣給邊個」，點解只答「女人啊」會做唔起生意？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜14:17–14:20</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-video">播香港片 B 00:00–00:53｜1′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 播香港本地廣東話實戰片頭 53 秒：老闆推 5 折仍無人買單，病根在答客群時只答「女人啊」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>片源核實：<mark>MANOS 梅豪（2020-11-12）</mark>《點樣做 Persona？》（粵語，全片 <mark>03:38</mark>，<code>oxxs5dyaAwI</code>）</li><li><code>00:11</code> 實況：賣保濕面膜／Lotion 問受眾係邊個，老闆只答「<mark>女人啊／想變靚嘅女人啊</mark>」</li><li><code>00:29</code> 反差：推「<mark>5 折起</mark>」超低價優惠依然無人問津 → <code>00:53</code> 診斷：<mark>無清晰 Persona（用戶畫像）</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 播前盯緊：「做到 5 折都無客，老闆究竟答錯咗邊句？」00:53 暫停追問 → 接 S11</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能覆述老闆答錯在太籠統（「女人啊／想變靚嘅女人」）。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「我哋即刻睇香港本地實戰片（成長黑客營銷誌，全片 3 分 38 秒），先睇頭 53 秒。留意老闆賣保濕產品，做到『5 折起』都無人埋單，究竟佢講錯咗邊句？播片！」</p>
+      <p><strong>【操作細節】</strong>投影播放 oxxs5dyaAwI 00:00–00:53（約 1 分鐘）；在 00:53 畫面出現「Persona（用戶畫像）」字卡前先暫停 15 秒問學生。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s11">
+  <div class="card-head">
+    <h2>S11｜點解「想變靚嘅女人」同「20 歲／40 歲／懷孕媽媽」差咁遠？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:20–14:22</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">播片暫停追問</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 暫停對比「想變靚嘅女人」與具體人生階段痛點，帶出數據品質視角（Garbage in, garbage out）。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>空泛輸入：「<mark>想變靚嘅女人</mark>」涵蓋 18 至 65 歲，丟給 AI 只能產出「水潤亮白、人見人愛」空話</li><li>真實差異（<code>00:53–01:09</code>）：<mark>20 歲單身</mark> vs <mark>40 歲上班族</mark> vs <mark>懷孕媽媽</mark> vs <mark>中產／上流女性</mark> 顧慮完全不同（敏感／價錢／趕時間／產後保濕）</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>① 數據雜訊與品質（Data Input &amp; Noise）</strong>：把過闊、無差異的「<mark>想變靚嘅女人</mark>」當成客群輸入 AI，等於注入<mark>高雜訊條件（Garbage in, garbage out）</mark>，標語必然平庸。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 點名 1 位學生比較「20 歲大學生」同「懷孕媽媽」買護膚品最驚咩唔同？→ 接 S12</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能舉出兩個不同人生階段對同一產品的不同顧慮或痛點。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇到 00:53 你就明點解『5 折起』都救唔到生意！20 歲學生妹、懷孕媽媽同 40 歲職場女性買保濕，驚嘅嘢同想要嘅賣點完全唔一樣。如果你連呢一步都無分清，就叫 AI 寫十句廣告標語，AI 只可以畀你堆滿『水潤亮澤』嘅空泛句子——因為你一開始輸入嘅客群本身就係雜訊！」</p>
+      <p><strong>【操作細節】</strong>帶出數據視角 ①（輸入品質與雜訊），點名請一位學生比較「20 歲大學生」同「懷孕媽媽」買護膚品最關心什麼不同。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s12">
+  <div class="card-head">
+    <h2>S12｜什麼是 Persona（用戶畫像）？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:22–14:24</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">定義錨點</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 立穩 Persona 定義：不是人群大合照，而是具體到年齡、消費力、場景與痛點的一位活生生顧客。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>不是「大合照」：「中學生／年輕人／愛吃零食的人」依然太闊</li><li>而是「<mark>一位活生生的典型顧客</mark>」：① 基本輪廓（<mark>幾歲／身份／消費力</mark>） ② <mark>使用場景</mark>（放學小息／深夜溫書／露營） ③ <mark>核心顧慮或慾望</mark>（怕太辣／怕中伏／想打卡炫耀）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 核對三要素：輪廓＋場景＋顧慮，「無呢三樣就唔算 Persona」。→ 接 S13</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出 Persona 必須包含年齡／場景／痛點或顧慮。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「所以到底咩係 Persona？唔係將成班人影大合照叫『中學生』，而係幫產品畫出一位活生生嘅典型顧客：佢幾多歲？平時零用錢幾多？佢會喺邊個場景買呢包零食——係放學想整蠱朋友、定係自己夜晚溫書提神？佢最驚中伏定最想打卡炫耀？寫得出呢四件事，Persona 先算成型。」</p>
+      <p><strong>【操作細節】</strong>板書／口頭重申 Persona 三要素：輪廓＋場景＋顧慮／慾望。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s13">
+  <div class="card-head">
+    <h2>S13｜個人化行銷的三層鏈條：對誰 → 憑數據 → 說什麼</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:24–14:26</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">核心框架</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 總結 2.4a 核心分析三層鏈條：先定「對誰（Persona）」，再「憑數據」，最後先決定「說什麼」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>第一層 <mark>對誰（Persona）</mark>：界定一位典型目標客群的年齡、場景與真正顧慮</li><li>第二層 <mark>憑數據（Data）</mark>：分辨<mark>顯性數據</mark>（問卷、試食表）與<mark>隱性數據</mark>（點擊、停留）及缺失盲區</li><li>第三層 <mark>說什麼（Message）</mark>：據此用 AI 生成標語與視覺描述，且須經人查證 <mark>無誇大事實</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 打破習慣：「下次唔好一開 AI 就叫寫廣告，先過頭兩層！」→ 接 S14</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能按順序複述「對誰 → 憑數據 → 說什麼」三層邏輯。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「把剛才全部概念收束成一條三層鏈條，今日全堂設計都跟呢三層走：第一層『對誰』——先畫清 Persona；第二層『憑數據』——搵得出顯性定隱性數據去支撐你嘅判斷；第三層先至係『說什麼』——用 AI 出標語同海報視覺，再由人查實無誇大。無第一層『對誰』，後面 AI 幫你寫得幾靚都只係大聲公！」</p>
+      <p><strong>【操作細節】</strong>強調「先 Persona → 憑數據 → 後生成文案」，打破學生『一開 AI 就寫廣告』的習慣。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s14">
+  <div class="card-head">
+    <h2>S14｜同一包「二寶果汁糖」，你會怎樣向兩個客群推銷？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:26–14:28</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">雙客群演繹</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 用孫老師 2.4a P03「二寶果汁糖」示範：產品一粒未變，目標客群一轉，整套標語與賣點全變。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>客群 A <mark>放學愛嚐鮮中學生</mark>：在意口味刺激、親民、分食話題 → 「酸甜爆汁一粒過癮，放學拆包同同學 share 先夠醒！」</li><li>客群 B <mark>注重成分香港家長</mark>：在意真實果汁、太甜與牙齒健康 → 「含真實果汁配方、獨立細包方便控制份量，開心又放心。」</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 找兩位同學用廣東話即場讀出「講畀同學聽」vs「講畀阿媽聽」。→ 接 S15</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能針對中學生與家長寫出語氣與賣點截然不同的理由。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「用一包香港人都見過嘅『二寶果汁糖』試試：產品本身一粒都無改過，但如果今日賣畀中學生，你會講好食爆汁、同同學分享；但如果要令買餸嘅香港家長肯買畀小朋友，佢最驚太甜同添加劑，你要講真實果汁同獨立細包裝控制份量。見到未？客群一變，成套講法同海報畫面都要轉。」</p>
+      <p><strong>【操作細節】</strong>讓兩位同學各試用一句廣東話演繹「講畀同學聽」vs「講畀阿媽聽」。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s15">
+  <div class="card-head">
+    <h2>S15｜顯性數據 vs 隱性數據：哪一種最容易忽略私隱？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:28–14:30</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">數據＋法例</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 分清顯性數據與隱性數據，指出隱性數據最容易觸犯「用戶不知情」的私隱紅線。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>顯性數據（Explicit）</mark>：顧客主動填寫（報名表年齡、試食問卷勾「怕榴槤味」），顧客<mark>知情</mark></li><li><mark>隱性數據（Implicit）</mark>：行為自動推斷（停留秒數、重複回看、加購物車又放棄）</li><li>法例紅線：顧客未必察覺正被記錄，用前須交代收集目的與用途（香港 <mark>第 486 章《個人資料（私隱）條例》</mark> 原則）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 【快問】開張頭一週的小店，多數拿到邊種數據？點解拎唔到網購隱性數據？→ 接 S16</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能為顯性與隱性數據各舉一例，並指出隱性數據的私隱知情權問題。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「分清第二層『憑數據』嘅兩兄弟：顯性數據係客人親手填表、勾選問卷話你知嘅偏好，佢自己知情；隱性數據係從停留、點擊、回看甚至睇完唔買推斷出嚟——呢種最容易令客人唔知自己被記錄，所以香港《私隱條例》同公署框架要求商戶必須交代數據用途，唔可以偷偷濫用。」</p>
+      <p><strong>【操作細節】</strong>提問全班「點解小店開張頭一週多數只拿到顯性或現場試吃紀錄，好難拿到網購隱性數據？」</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s16">
+  <div class="card-head">
+    <h2>S16｜邊句你真係會轉發去班群？拆解 3 個令廣告爆紅的開關</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:30–14:32</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">30″ 舉手快問</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 用 30 秒舉手快問「邊句你會轉發去班群」精講《Contagious》，同時點破只計轉發數會漏計負評。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>已核實來源：<mark>FightMediocrity (2015-08-14)</mark>《Contagious》（<code>HfSs_hOAkzY</code>，<mark>08:07</mark>）</li><li>① <mark>社交炫耀＋好笑衝擊</mark>（<code>00:10 / 03:21</code>）：顯得夠潮有話題、驚訝好笑最易手快 share</li><li>② <mark>放學場景＋同學見到</mark>（<code>01:34 / 03:52</code>）：放學操場想起、拿在手被全班看見易跟風買</li><li>③ <mark>有梗故事＋負評警告</mark>（<code>04:51 / 05:40</code>）：故事易傳開，但「高轉發數」不等於有人回購</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>② 缺失數據與抽樣盲區（Missing Data &amp; Sampling Bias）</strong>：單看高轉發、高讚好會忽略<mark>試完中伏後靜默棄買或負評退貨的無聲多數</mark>，造成「好爆但蝕錢」的決策盲區。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 30 秒舉手投票邊類你最會 share 去班群？只睇轉發數有咩盲區？→ 接 S17</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 舉手揀出最吸引自己的轉發開關，並說出單看轉發數的盲區。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「連講三個概念有啲悶，玩個 30 秒舉手快問！參考呢條《Contagious》海外短片（已核實 8 分 07 秒），如果今日賣怪味零食，你最會轉發去班群係邊類？一、夠好笑夠炫耀；二、放學操場同學見到跟你買；三、包入一個有梗故事。但用數據視角睇，有個大盲區：好多片淨計轉發與讚好，無計買完中伏嘅退貨同負評！」</p>
+      <p><strong>【操作細節】</strong>快速舉手調查全班最易轉發的誘因（打斷連續講授），點出數據視角 ②（缺失負評／回購盲區）。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s17">
+  <div class="card-head">
+    <h2>S17｜海報 B 銷量高一倍，你睇得出這場「A/B 測試」錯咗邊嗎？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:32–14:34</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">15″ 捉 Bug 實驗</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 改成 15 秒「捉 Bug 實驗」讓學生親自喊出一次改太多變因，從而記實公平 A/B 測試 3 條鐵規。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>已核實來源：<mark>Business Microlearning (2026-05-10)</mark>《A/B Testing》（<code>hXEuj-jcUWY</code>，<mark>06:30</mark>）</li><li>15 秒捉 Bug：海報 A（<mark>黃底＋句 A＋$15</mark>） vs 海報 B（<mark>紅底＋句 B＋$12</mark>，銷量高一倍）→ 贏在哪裡？<mark>唔知，一次改太多嘢！</mark></li><li>公平 A/B 測試 3 條鐵規（<code>01:24–04:15</code>）：① <mark>一次只改 1 個變因</mark>（鎖死底色價錢只換標語） ② <mark>隨機分流＋等夠樣本</mark>（勿問頭 5 人拍板） ③ 先設明確指標</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 先停 15 秒等全班大聲指出「改咗紅底又減價點知邊樣贏！」再對 3 條鐵規。→ 接 S18</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能即場指認海報 A/B 實驗漏洞，並解釋為何每次只改一個變因。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「唔講枯燥定義，全班用 15 秒捉 Bug！左邊張海報 A 係黃底、句 A、賣 $15；右邊海報 B 係紅底、句 B、賣 $12，結果 B 銷量高一倍！停一秒問你：咁即係證明『句 B』勁過『句 A』嗎？……錯！因為一次改咗三樣嘢！看右卡 A/B 測試鐵規：圖、底色同價錢鎖死，每次只可以改一個變因，亦唔好只問頭 5 個朋友就拍板。」</p>
+      <p><strong>【操作細節】</strong>先遮口等全班用 15 秒講出「改了底色又減價分唔清」，再點右邊 3 條鐵規（可點頁底連結播 01:59–03:20）。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s18">
+  <div class="card-head">
+    <h2>S18｜大企業怎樣用 AI 把「對準人＋視覺＋共創」做到極致？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:34–14:36</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">企業案例</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 透過校方案例（Netflix / Sephora / 可口可樂）連結「看準客群猶豫 → 用合適視覺畫面回應」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>Netflix</mark>：同片按用戶口味派發<mark>十幾種個人化封面</mark>（動作爆炸 vs 主角合照）</li><li><mark>Sephora</mark>：<mark>AR 虛擬試妝</mark>，用 AI 臉部辨識降低怕買錯色號心理門檻</li><li><mark>可口可樂</mark>：<mark>Create Real Magic</mark> 開放 AI 平台給粉絲二創並放上時代廣場</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 提示：「一會設計海報視覺描述時，亦要學 Netflix 針對客群選主體同色調。」→ 接 S19</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能講出一個品牌例子背後的「目標客群顧慮」與「AI 視覺策略」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇吓校方舉嘅三個真實品牌例子：Netflix 同一套電影會整十幾張封面，鍾意動作片嘅見到爆炸、鍾意浪漫片嘅見到接吻，即係幫同一件貨切換視覺描述；Sephora AR 試妝減低試錯恐懼；可口可樂開放平台畀粉絲一齊設計海報。全部都係將『客群＋數據＋視覺』連埋一齊。」</p>
+      <p><strong>【操作細節】</strong>提醒學生一會寫海報視覺描述時，亦可學 Netflix 針對特定客群調整主體同色調。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s19">
+  <div class="card-head">
+    <h2>S19｜工作紙任務一（第 1 頁）：先圈選項再補短語，7 分鐘人人寫得完！</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 7′｜14:36–14:43</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務一 7′｜★ 必做</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 高鷹架任務一（★ 必做｜7′）：先用 1′ 示範第 1 題點圈，再留 6′ 讓全班「先圈選項再補短語」，確保人人寫得完。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>1–3 格（<mark>毋須死背</mark>）：先圈核心意思再補寫 1 個 <mark>5–10 字短例子</mark></li><li>第 4 格【<mark>商業數據視角題</mark>】：先勾選最易踩中的 1 個陷阱，再補寫 1 句原因</li><li>提示：第 7 分鐘結束後即入 30 秒<mark>盲點掃描①</mark>，隨時舉手問老師</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「今次全部加咗選項給你圈，我示範第 1 題點圈，大家 6 分鐘輕鬆寫完！」→ 接 S20</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班 9 成以上學生能輕鬆圈選並補齊任務一 1–4 短語。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「好，開第 1 頁工作紙『任務一』！驚大家要背定義寫到手軟，今次我哋將 1 至 4 題全部加咗選項給你圈，先圈選再補幾個字短例就搞掂！我用 1 分鐘示範第 1 題點圈，大家有足足 6 分鐘慢慢傾住寫完，第 4 條一樣先勾邊個數據盲區再補一句點解。」</p>
+      <p><strong>【操作細節】</strong>用「We Do → You Do」帶做第 1 題，給足 6′ 巡堂確保中下游學生亦能寫齊 1–4 題，才做盲點掃描①。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s20">
+  <div class="card-head">
+    <h2>S20｜做個 30 秒手勢掃描：截至這裡，有沒有哪個概念仍模糊？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:43–14:45</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">盲點掃描① 2′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 進行第一次 30 秒零成本手勢盲點掃描，只見紅手勢才補 1′ 澄清，否則直去香港片下半段。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>🟢 <mark>綠手勢</mark>：分清關聯≠因果、Persona、顯性／隱性與 A/B 單一變因 → 繼續播片</li><li>🟡 <mark>黃手勢</mark>：大概聽懂，想看老師待會實例示範</li><li>🔴 <mark>紅手勢</mark>：有 1 個詞彙完全混淆（如分不清顯性／隱性），即場用 <mark>1 分鐘</mark> 澄清</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「全班亮手勢！有紅手勢即管出聲，無就睇埋香港實戰片下半段！」→ 接 S21</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全員給出手勢回饋，疑問即時掃清不積壓。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「寫完任務一，全班做第一次 30 秒零成本盲點掃描：綠手勢代表聽清咗；黃手勢代表想陣間睇示範；紅手勢代表有個位仲卡住，放心舉起嚟講！」</p>
+      <p><strong>【操作細節】</strong>目測全班手勢分布；如有紅手勢即場補 1 分鐘例子澄清，否則立即切往 S21 播香港主片下半段。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s21">
+  <div class="card-head">
+    <h2>S21｜Persona 對真正賣貨有什麼用？（唔止係寫靚份功課）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:45–14:47</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-video">播香港片 B 01:09–01:32｜30″</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 播放香港主片 B 01:09–01:32：說明清晰 Persona 如何直接幫手摸清心理與引發共鳴，不用硬劈 5 折。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><code>01:13</code>：摸清目標顧客的<mark>真實心理與痛點</mark>（怕什麼、想解決什麼）</li><li><code>01:18</code>：掌握影響<mark>購買決策的真正因素</mark>（價錢？包裝？抑或社交炫耀）</li><li><code>01:24</code>：搵到精準切入點<mark>引發共鳴</mark>，令顧客自然想買單，無需盲目減價損耗毛利</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 播完這 23 秒即追問一個最尖銳的數據問題。→ 接 S22</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能解釋為何「切入點對準痛點」比單靠減價有效。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「頭先老闆因為唔清客群，做到 5 折都蝕客；而家繼續播 01:09 至 01:32，聽聽點樣靠清晰 Persona 幫到實戰賣貨——重點係摸清心理痛點、影響買單因素同埋引發共鳴。」</p>
+      <p><strong>【操作細節】</strong>播放 oxxs5dyaAwI 01:09–01:32（約 30 秒）並口頭勾劃這三點。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s22">
+  <div class="card-head">
+    <h2>S22｜如果只睇「廣告幾多讚／點擊」，店舖會漏收哪兩組真實商業數據？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:47–14:49</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">數據追問</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 揭穿「虛榮指標」陷阱：高讚好／好笑不等於真有購買轉換率與正向毛利。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>表面虛榮指標（Vanity Metrics）</mark>：IG <mark>500 個讚</mark>、瀏覽次數、朋友話好笑，但無人拎去收銀俾錢</li><li><mark>必須補收真實數據</mark>：① 進店問價／試食轉換率與<mark>回購率</mark> ② 真實<mark>毛利與退貨／負評投訴率</mark></li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>② 缺失數據與抽樣盲區（Missing Data &amp; Sampling Bias）</strong>：只量度好笑度與讚好數，會完全漏失「<mark>有無真金白銀買單、有無買完中伏不再回購</mark>」兩組最關鍵商業數據。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「搞笑標語有 500 個讚係咪代表好賣？你仲漏睇咗邊兩組真實數？」→ 接 S23</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出一個單靠點擊／讚好會錯判生意的例子。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「停一停問個尖銳問題：假設你整咗句超搞笑標語，IG 有 500 個讚，但係無任何實客紀錄——你漏收咗咩真實商業數據？第一，實際走去買單或者試食後回購嘅轉換率；第二，產品毛利同投訴率。如果人人只係睇完得啖笑唔買單，嗰 500 個讚只係虛榮數字！」</p>
+      <p><strong>【操作細節】</strong>板書或口頭強調「虛榮指標 vs 真實購買與回購數據」，為任務二、三鋪墊。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s23">
+  <div class="card-head">
+    <h2>S23｜Persona 精準細分：同一類性別，不同人群依然完全不同</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜14:49–14:52</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-video">播香港片 B 01:32–02:55｜1′23″</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 播放香港主片 B 01:32–02:55：示範同一產品必須主動放棄無關客群，每次只集中打中一個細分人群。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>片中對比 <mark><code>01:32–02:55</code></mark>：年輕學生／上班族（在乎<mark>上妝快捷、唔黏膩、平價</mark>） vs 熟齡／孕期顧客（在乎<mark>成分安全、無刺激</mark>）</li><li>遷移校園：同賣怪味零食，<mark>追求社交話題中學生</mark> vs <mark>只求安全健康小食家長</mark> 痛點完全兩樣</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 提醒學生：「一陣寫榴槤客群時，要夠膽『唔賣畀邊類人』。」→ 接 S24</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 明白「放棄無關客群」是精準行銷的關鍵一步。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇埋第三段 01:32 至 02:55，阿 M 點樣拆解即使同樣係女性顧客，點解年輕貪方便嘅女仔同關注成分安全嘅顧客需要完全唔同嘅賣點。你一會為福利社做產品行銷時一樣，千祈唔好貪心想一張海報同時討好中學生、老師同家長，要揀準一個細分人群先落手！」</p>
+      <p><strong>【操作細節】</strong>播放 oxxs5dyaAwI 01:32–02:55，提醒學生鎖定「不要貪心全部都要賣」。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s24">
+  <div class="card-head">
+    <h2>S24｜寫「超搞笑／超搶眼」標語時，同時要盯緊什麼「反制指標」？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜14:52–14:54</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">反制指標配對</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 把上堂的「反制指標 Counter-Metric」直接配對到搞笑廣告標語，防止為博吸睛趕走回頭客。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>主目標指標</mark>：駐足討論、點擊率、投票票數、首週試買銷量上升</li><li><mark>配對反制指標（煞車掣）</mark>：① 買完覺得貨不對辦／被誤導的<mark>投訴率與回購暴跌</mark> ② 校方／監管視為低俗誇大被逼下架之<mark>聲譽風險</mark></li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>③ 反制指標與權衡（Counter-Metric &amp; Trade-off）</strong>：只追「好笑吸睛」單一主指標會誘發誇大風險；必須配對<mark>回購率與投訴率</mark>作反制煞車。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 提醒學生記住「主指標＋反制指標」這對好拍檔，下午任務二至四全用上。→ 接 S25</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能為搞笑廣告標語配對至少一個具體的反制指標。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「承接上堂無人店學過嘅『反制指標 Counter-Metric』，今日行銷一樣要用！你想句標語夠有梗夠搶眼（主指標），但同時要加個煞車掣睇實有無副作用：如果靠太誇張甚至誤導吸到客，第一週試完一次個個話中伏再唔回頭（回購暴跌），甚至俾學校投訴要落架——呢啲就係要同步追蹤嘅反制指標。」</p>
+      <p><strong>【操作細節】</strong>請同學記住「主指標＋反制指標」這對好拍檔，下午做任務二、三、四都要用。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s25">
+  <div class="card-head">
+    <h2>S25｜四條問題畫出一位活生生的顧客（實戰方法總結）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜14:54–14:57</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-video">播香港片 B 02:55–03:38｜43″</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 播畢香港主片 B 最後 43 秒（02:55–03:38），收齊畫出活生生顧客的四條實戰提問。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>實戰 4 問（<code>02:55–03:38</code>）：① <mark>你想像的使用者是男是女？大概幾多歲？</mark> ② <mark>日常處境或生活背景／消費力</mark>（如中四生零用錢有限） ③ <mark>平時同朋友聊什麼、買的場合</mark> ④ 對著「<mark>這一個活人</mark>」用什麼語氣同重點話畀佢知</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 播完即預告小休後將這 4 問塞入大螢幕 Prompt A 示範。→ 接 S26</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能複述描繪 Persona 的四個基本維度。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「最後 43 秒（02:55–03:38）阿 M 教我哋一個最實用又唔使靠大公司軟件嘅方法：想像一個活生生嘅典型顧客，問清楚四條問題——男女、幾歲、日常處境、平時聊咩話題——然後對住呢個人寫出對白。一陣下半堂我會示範點樣將呢四點塞入 Prompt 裡面！」</p>
+      <p><strong>【操作細節】</strong>播完最後一段並做 10 秒小結，準備過渡到小休前預告頁。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s26">
+  <div class="card-head">
+    <h2>S26｜小休後實戰路線：教師投影芥末朱古力 → 你做榴槤洋芋片</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜14:57–15:00</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">半場小結</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 上半場總結並預告小休後分工：大螢幕芥末朱古力 Demo → 紙本榴槤洋芋片任務三至六。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>Step 1（S28–S35）：老師實時示範「<mark>芥末朱古力棒</mark>」Prompt A/B；學生做盲測＋5 項勾選</li><li>Step 2（S36–S39）：強制遷移校方「<mark>榴槤洋芋片</mark>」（任務三 Persona＋反制指標）</li><li>Step 3–4（S40–S57）：任務四（4 步分析鏈＋人機分工）→ 紅牛案 → 任務五、六＋口頭發表（全堂合共 <mark>6 項任務</mark>）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「準時 15:00 小休 10 分鐘，15:10 準時返位睇大螢幕示範！」→ 接 S27</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 了解小休後「大螢幕示範（芥末）vs 紙本獨立遷移（榴槤）」分工。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「上半場完！總結一下 15:10 小休完我哋做咩：先由我喺大螢幕示範『芥末朱古力棒』點樣問 AI 同捉漏；你哋唔使開電腦，先喺紙本做盲測同勾選，然後全面遷移去校方『福利社榴槤洋芋片』完成第 2、3 頁任務三至六。好，準時 15:00 小休 10 分鐘！」</p>
+      <p><strong>【操作細節】</strong>確認學生合上筆記安心小休，宣布 15:10 準時回來。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s27">
+  <div class="card-head">
+    <h2>S27｜小休 10 分鐘（15:00–15:10）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 10′｜15:00–15:10</span><span class="badge badge-break">小休 15:00–15:10</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 第一次小休（15:00–15:10，準時 10 分鐘），不安排任何書面或系統任務。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>離座飲水、去洗手間休息 <mark>10 分鐘</mark></li><li>教師利用最後 1 分鐘準備大螢幕切換教師操作台／Prompt A 示範畫面</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 15:10 準時全員返座進入下半場實戰 → 接 S28</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 準時於 15:10 全員返座。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「而家 15:00，小休 10 分鐘，大家飲水舒展吓，15:10 準時返嚟做下半場 AI 行銷大師賽實戰。」</p>
+      <p><strong>【操作細節】</strong>畫面停留小休頁，準備下半場開啟教師操作台或 Gemini Demo。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s28">
+  <div class="card-head">
+    <h2>S28｜防罰抄規則：老師示範「芥末朱古力棒」，你們只准做「榴槤洋芋片」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:10–15:12</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">防罰抄規則</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 立下防罰抄鐵規：大螢幕示範用「芥末朱古力棒」，學生紙本獨立主角一律做「榴槤洋芋片」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>大螢幕示範（教師操作）</mark>：孫老師示例「<mark>芥末朱古力棒</mark>」（學生不開機、只觀察與挑 AI 毛病）</li><li><mark>紙本獨立主角（任務三至六）</mark>：校方「<mark>福利社榴槤口味洋芋片</mark>」（<mark>禁抄芥末</mark>；任務二只做盲測勾選裁決，不抄螢幕句；每人交自己一份）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 全班核對：「大螢幕係邊隻零食？（芥末）你哋份紙呢？（榴槤）」→ 接 S29</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 確認全班沒有開電腦且明白「大螢幕＝芥末、紙本＝榴槤」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「15:10 準時開始下半場！講清楚一條鐵規：大螢幕示範用『芥末朱古力棒』，你哋全班紙本任務三至六一律做校方『福利社榴槤口味洋芋片』，嚴禁寫芥末，而且任務二係要做審核官唔係抄螢幕句子！雖然大家可以小組討論，但每人最後都要交自己嗰份三頁紙本。」</p>
+      <p><strong>【操作細節】</strong>指着兩張卡片強調防罰抄情境遷移規則，準備切換示範台。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s29">
+  <div class="card-head">
+    <h2>S29｜為什麼 Prompt A 要寫齊這 4 塊？（唔好只寫「幫我作句廣告」）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:12–15:14</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Prompt 結構</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 拆解 Prompt A 四塊寫法（角色、具體 Persona、產出要求、Canva 視覺欄位），對照校方 Prompt 規範。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>① 角色＋產品定位：創意文案助手，推銷試食用「<mark>芥末朱古力棒</mark>」</li><li>② 具體 Persona：<mark>14–17 歲</mark>放學想買「搞笑又可打卡炫耀」零食的中學生</li><li>③ 產出要求：寫 <mark>5 句</mark> 帶校園幽默標語（可用誇張修辭）＋ 最佳一句海報描述</li><li>④ 視覺欄位：強制列明<mark>主體動作、背景、主要色調、文字排位</mark>（可直接套 Canva）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「邊一段負責話畀 AI 知『賣畀邊個』？」指明第 2 塊後先不按送出！→ 接 S30</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能指出 Prompt A 內哪一段負責設定「對誰（Persona）」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇吓我點樣寫 Prompt A 交畀 Gemini，唔係求其打一句『幫我寫朱古力廣告』，而係拆齊四塊：第一定好產品，第二將剛才講嘅 14 至 17 歲打卡場景塞入去，第三要求出 5 句帶校園幽默標語，第四強制佢列齊海報主體、背景、色調同文字排位，等你可以直接套入 Canva！」</p>
+      <p><strong>【操作細節】</strong>投影展示 Prompt A 結構，對照校方教案建議的 Prompt A＋B 合併節奏。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s30">
+  <div class="card-head">
+    <h2>S30｜按送出前先估：Gemini 交出 5 句標語後，還欠缺什麼不能直接印海報？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜15:14–15:17</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務二 A 盲測 3′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 強制先做任務二 A 30 秒盲測落注，避免先看答案再馬後炮。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>未展開 Prompt A 結果前，學生用 <mark>30 秒</mark> 在紙本圈選 <mark>1–2 項</mark> 預測風險並寫 1 句理由</li><li>4 個預測項：<mark>缺本店真實成本／進貨價與預計銷量數字</mark>、夾雜無法證實保證句、缺反制指標（棄買／負評）、缺人手判斷校規與受眾界線</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「圈完唔准改！準備好我哋即刻展開大螢幕 Prompt A 示範輸出。」→ 接 S31</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 每位同學於任務二 A 圈選預測項並寫上簡短理由。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「我隻手擺喺滑鼠上面準備貼上 Prompt A，不過按之前全班先做 30 秒盲測：睇工作紙任務二 A，你估 AI 一陣生成完『芥末朱古力棒』標語同海報之後，仲差啲咩令店員唔敢即刻拎去印？圈 1 至 2 項再寫一句理由，圈完我哋現場跑結果揭曉！」</p>
+      <p><strong>【操作細節】</strong>等 30 秒確認同學動筆圈選後，切至操作台／apls4 展開 Prompt A 參考輸出或現場貼進 Gemini 示範。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s31">
+  <div class="card-head">
+    <h2>S31｜Prompt A 生出 5 句標語同海報描述，邊度做得好？邊度危危哋？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:17–15:19</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Demo 解讀</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 揭曉 Prompt A 示範結果：肯定快而像樣的初稿，同時點破混入其中的「保證全班成為焦點」踩界隱患。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>做得快又靚：幾秒產出 5 句校園標語（如「<mark>一口芥末衝擊：同學都想問你吃甚麼</mark>」）＋儲物櫃海報具體視覺描述</li><li>真實風險：夾雜「<mark>保證全班成為焦點！</mark>」無法查證保證句 ＋ <mark>零成本價錢與試食實數</mark></li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>⑤ AI 輔助分析與查證（AI-Assisted Analysis &amp; Fact-Check）</strong>：AI 能在秒間生成吸睛初稿，但會自然混入<mark>無從查證的社交保證句</mark>與空白營運數字，必須逐字審核。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 帶全班指認螢幕那句『保證全班成為焦點』點解唔可以直接拎去印？→ 接 S32</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能在大螢幕範例中指認出哪句屬誇大保證、哪些實數完全空白。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「揭曉 Prompt A 輸出！你會見到 AI 表現其實唔錯，即刻交到『一口芥末衝擊：同學都想問你吃甚麼』同儲物櫃海報畫面；但問題同時出現——佢順手夾咗一句『保證全班成為焦點』！呢句即刻踩界：你點保證全班一定圍過嚟？仲有，佢完全唔知成本幾錢、無人問過萬一太嗆無人回購點算。呢度要用數據視角 ⑤ 去查證！」</p>
+      <p><strong>【操作細節】</strong>在大螢幕標示出 Demo 裡那句誇大詞「保證全班成為焦點」與「缺成本／試食實數」。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s32">
+  <div class="card-head">
+    <h2>S32｜不屈就初稿：貼上 Prompt B 逼 AI 自查誇大、必收實數與人機界線</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:19–15:21</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Prompt B 示範</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 展示教師操作台 Prompt B 顧問追問，示範逼 AI 自查誇大、補 3 組實數與反制指標及畫清人機界線。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>標註性質：明確告知此為「<mark>教學示範參考（非即時 AI 生成）</mark>」或操作台現場實測回覆</li><li>Prompt B 三大重點：① 點名刪改「保證全班成為焦點」 ② 補<mark>進貨與售價淨毛利＋30 位試食反應＋一週回購與太嗆棄食率</mark> ③ 劃清<mark>AI 擴寫排版 vs 人核校規拍板</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 打開操作台 Prompt B 回覆後，即時進入全班 5 項體檢核對。→ 接 S33</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生能說明 Prompt B 補出了哪些 Prompt A 漏掉的合規與實數重點。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「所以我哋唔止停喺 Prompt A，直接貼上 Prompt B 逼 AI 做合規同數據顧問，問三件事：第一，邊句保證句有誇大風險、點改？第二，正式印海報前要收邊 3 組實數同反制指標？第三，邊兩步一定要交畀人自己拍板？大螢幕睇完之後，全班一齊幫 AI 做 5 項界線體檢。」</p>
+      <p><strong>【操作細節】</strong>投影展開操作台或網站的 Prompt B 參考回覆，引導全班核對下一頁的 5 項體檢。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s33">
+  <div class="card-head">
+    <h2>S33｜對照大螢幕做 5 項「AI 行銷數據界線體檢表」：直接打勾！</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜15:21–15:24</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務二 B 2′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 2′ 完成紙本任務二 B 五項 AI 界線體檢表：全班舉手核對直接勾選「有寫／欠缺」，一字都不用抄。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>5 項核對：① 有否提供成本實數 ② 有否列轉換率／反制指標 ③ 有否分清顯隱數據 ④ 有否自動剔除誇大保證句 ⑤ 有否代決定最貼校規底線</li><li>操作提醒（不抄字）：直接勾「<mark>有寫／欠缺</mark>」，嚴禁抄寫大螢幕任何長段文字</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 逐條唸出 1–5 題，全班同步舉手核對打勾！→ 接 S34</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生完成任務二 B 全部 5 題勾選，無照抄螢幕長句。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「好，望實大螢幕結果，花 2 分鐘完成工作紙第 1 頁中間『任務二 B』五項體檢表——只需要口頭舉手核對，然後喺紙上面直勾『有寫』定『欠缺』，一個字都唔使抄！」</p>
+      <p><strong>【操作細節】</strong>逐題唸出 1–5 項，全班舉手核對並在紙本勾選。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s34">
+  <div class="card-head">
+    <h2>S34｜任務二 C1：直接圈 1 句 Demo 說法，做經理判「接受／反駁／待查」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜15:24–15:27</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務二 C1｜圈選裁決 3′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 完成任務二 C1（★ 必做｜3′）：淘汰過時「捉 AI 味」，直接從工作紙預印選項挑 1 句判「接受／反駁／待查」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>工作紙已預印選項（免重抄）：<mark>「保證全班成為焦點」</mark> 或 <mark>「中學生一定鍾意」</mark>（兩份都係 AI 寫，專捉商業地雷）</li><li>裁決動作（圈裁決＋補 1 句理由）：圈「<mark>接受／反駁／待查</mark>」並補 1 句短理由</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「唔使抄全文，直接喺 C1 格圈一句同圈裁決講 1 句理由！」→ 接 S35</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 每份工作紙 C1 格已圈選句子、裁決並附上合理短理由。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇任務二 C1：今次唔玩估係咪 AI 寫，因為兩份都係 AI 寫；我哋要練嘅係做經理捉地雷！工作紙已經幫你印定兩句大螢幕出現過嘅高危句子，直接圈一句再判『接受、反駁定待查』，寫多 1 句短理由就完成！」</p>
+      <p><strong>【操作細節】</strong>小組口頭交換意見 1 分鐘後，學生各自在 C1 格圈句、圈裁決並補 1 句短理由。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s35">
+  <div class="card-head">
+    <h2>S35｜任務二 C2：從選項圈出 2 組必收真實數據，把第 1 頁穩陣收齊</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜15:27–15:30</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務二 C2｜圈 2 實數 3′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 完成任務二 C2（★ 必做｜3′）：從 4 個實數選項圈出最關鍵 2 組＋補 1 句，將第 1 頁穩陣收齊。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>禁止只選「<mark>覺得好笑／讚好數</mark>」等虛榮指標</li><li>工作紙 C2 圈選鷹架（圈 2 項＋補 1 句）：<mark>進貨成本淨毛利</mark>、<mark>20 人試食肯買率</mark>、<mark>一週回購率（反制）</mark>、<mark>太嗆棄買負評宗數（反制）</mark></li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>③ 反制指標與權衡（Counter-Metric &amp; Trade-off）</strong>：透過任務二 C2 圈選鷹架強制學生在追求好笑銷量之外納入<mark>回購率／棄買負評</mark>作平衡判準。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 巡堂確認 9 成學生寫齊第 1 頁，準備翻去第 2 頁轉主角！→ 接 S36</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 第 1 頁挑戰格、任務一及任務二 A/B/C 全部填妥。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「完成第 1 頁最後一格 C2：工作紙已經列好四組數據選項給你揀——記住避開只睇『好笑同讚好』，從真實成本毛利、20 人試食肯買率、一週回購同棄買負評入面圈 2 組，寫低一句點解最關鍵，第 1 頁就全部大功告成！」</p>
+      <p><strong>【操作細節】</strong>投影確認數據視角 ③（反制指標與權衡），巡堂確認 9 成學生完成第 1 頁。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s36">
+  <div class="card-head">
+    <h2>S36｜翻到工作紙第 2 頁：全面切換校方主角「福利社榴槤口味洋芋片」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:30–15:32</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">情境遷移切換</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 正式情境切換到第 2 頁校方主角「福利社榴槤口味洋芋片」，先挖出與芥末完全不同的現實痛點。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>福利社痛點：<mark>濃烈氣味</mark>（拆開怕成間課室有味被同學老師嫌棄） ＋ 怕買貴又難食浪費零用錢</li><li>強制規定：任務三至六一律做「<mark>榴槤洋芋片</mark>」（<mark>禁寫芥末</mark>），鎖定戶外／派對／重口味榴槤控等場景</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「翻開第 2 頁！芥末收埋，點解同學唔敢買榴槤洋芋片？搵出一個安全開包場景！」→ 接 S37</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 各小組確定鎖定「榴槤洋芋片」的特定細分客群方向。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「翻開第 2 頁！由呢刻開始收起大螢幕嘅芥末朱古力棒，全面換成校方真實情境：『學校福利社引進咗一款榴槤口味洋芋片，但無人敢買』。大家先小組傾一傾：點解同學唔敢買？好簡單——怕成間班房都係味畀人鬧、怕買返嚟唔啱食蝕零用錢！咁究竟應該賣畀邊一群人先至啱？」</p>
+      <p><strong>【操作細節】</strong>口頭引導小組找出榴槤洋芋片專屬場景（如「放學戶外公園大冒險」「重度榴槤迷」等），嚴禁出現芥末字眼。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s37">
+  <div class="card-head">
+    <h2>S37｜任務三：先跟老師示範 1 分鐘，再用 5′ 圈＋補「榴槤洋芋片」Persona</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 6′｜15:32–15:38</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務三 6′｜★ 必做</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 高鷹架任務三（6′｜We Do → You Do）：老師先口頭示範 1′ 點圈，再留足 5′ 圈＋補「榴槤洋芋片」4 欄 Persona。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>4 欄高鷹架結構：① <mark>具體輪廓</mark>（圈選項＋補細節） ② <mark>消費場景</mark>（操場／露營／整蠱） ③ <mark>顧慮與購買觸發點</mark>（圈怕太臭／蝕錢） ④ <mark>刻意排除誰</mark>（圈課室溫書同學＋1 句原因）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「先聽我 1 分鐘示範芥末點圈，跟住 5 分鐘大家靠圈選＋短句寫齊第 2 頁上半！」→ 接 S38</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 9 成學生完成任務三 4 欄圈選與短語補充，並明確排除課室怕臭人群。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「開第 2 頁任務三！今次我有足足 6 分鐘畀大家寫，仲做晒選項喺紙上面唔使望住空白發呆！頭 1 分鐘聽我快手示範一次『芥末朱古力』點樣一圈一補，跟住 5 分鐘大家一齊填實『榴槤洋芋片』四格——記住第 4 格『刻意排除誰』先至係精準定位靈魂！」</p>
+      <p><strong>【操作細節】</strong>用 1′ 口頭示範芥末 Persona（We Do），留足 5′ 巡堂幫助較慢同學完成圈選與短語補充（You Do）。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s38">
+  <div class="card-head">
+    <h2>S38｜怎樣用低成本真實數據，驗證你的「榴槤客群」沒有估錯？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:38–15:40</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">福利社實數提示</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 提醒學生無網店後台一樣可收線下真實數據，示範低成本顯性＋觀察數據與氣味反制指標。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>福利社拿得到的低成本數據：小息 <mark>20 人試味簡表</mark>（顯性） ＋ <mark>試吃盒擺籃球場口 vs 小食部櫃位</mark>停留比較（隱性觀察）</li><li>必配反制指標：① 帶入課室引致<mark>氣味投訴宗數</mark> ② 試食後<mark>無人真金白銀回購比率</mark></li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>② 缺失數據與抽樣盲區（Missing Data &amp; Sampling Bias）</strong>：若只計「派完幾多包免費試食」而沒計現場<mark>無人回購率與課室氣味投訴</mark>，會誤把免費消耗當成真需求。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「一陣寫任務四第 2 格時，呢幾組福利社真實數據可以直接落地用！」→ 接 S39</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出一項校園福利社可實際執行的試食數據與反制指標。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「填緊數據之前提示一句數據視角 ②：福利社無網店點擊紀錄，點樣收真實數據？一樣收到！顯性數據可以小息問 20 個同學試食填兩格；現場觀察（隱性行為）可以比較擺喺小食部角落同擺喺門口邊個位置多啲人停低望。但記住加個反制指標：萬一同學拎入班房俾風紀同學投訴太臭，呢個投訴宗數一定要計落去！」</p>
+      <p><strong>【操作細節】</strong>口頭引導學生把這類福利社可落地的數據與反制指標寫進接下來任務四。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s39">
+  <div class="card-head">
+    <h2>S39｜第二次手勢掃描：每組的榴槤 Persona 與反制指標對焦未？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:40–15:42</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">盲點掃描② 2′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 進行第二次 30 秒手勢盲點掃描，確保每組榴槤 Persona 與反制指標對焦才進入 20′ 重頭寫作。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>🟢 綠手勢：鎖定具體榴槤場景與排除項，準備寫任務四</li><li>🟡 黃手勢：想聽一句「描述／診斷／預測／建議」4 選 1 示範</li><li>🔴 紅手勢：寫闊到「全校學生」或未定反制指標 → <mark>1′ 即場微調</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 快速掃清黃／紅手勢後，計時 6′ 寫任務四上半截。→ 接 S40</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 各組均對焦具體榴槤客群與明確反制指標，準備進行任務四。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「開做第 2 頁重頭戲任務四之前，做第二次盲點掃描：大家拎手勢出來——綠代表榴槤客群已經對焦；黃代表想聽吓分析鏈四種題型點揀；紅代表仲唔知點定反制指標，舉手我即場點醒你。」</p>
+      <p><strong>【操作細節】</strong>快速點評黃／紅手勢，隨即進入 20 分鐘第 2 頁深度實作。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s40">
+  <div class="card-head">
+    <h2>S40｜任務四（1–4 步）：商業數據分析鏈（先圈選項＋再補 1 句發現）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 7′｜15:42–15:49</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務四 1–4 步 7′｜★ 必做</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 高鷹架任務四上半（★ 必做 7′）：每步提供現成選項先圈再補 1 句發現，並附榴槤診斷例句降落筆門檻。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>4 步圈＋補結構：① <mark>核心商業問題</mark> ② <mark>實數＋反制指標</mark> ③ <mark>四選一分析＋例句</mark>（例｜<mark>診斷：七成同學唔買唔係嫌難食，係怕課室太臭！</mark>） ④ <mark>決定＋仍須查證限制</mark>（快組完成後做頁底 ☆加碼）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 指給全班看步驟 3 榴槤例句，1′ 示範連貫圈法後巡堂 6′ 確保跟得上！→ 接 S41</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 9 成學生完成任務四第 1–4 格圈選＋短句，前後問題與反制指標連貫。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「進入全場最易卡關嘅任務四，今次我們徹底拆解佢——工作紙每步都幫大家準備好選擇題，先圈選再補一句話就搞掂！計時 7 分鐘完成 1 至 4 步，唔識落筆睇實步驟 3 條榴槤例句：『診斷：七成同學唔買係怕課室太臭』！寫完嘅快組可以挑戰第 2 頁最底嘅 $100 試食預算加碼題。」</p>
+      <p><strong>【操作細節】</strong>用 1′ 口頭示範如何由步驟 1 連貫圈到步驟 4，餘下 6′ 巡堂支援較慢學生完成 ★必做格。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s41">
+  <div class="card-head">
+    <h2>S41｜任務四（5a vs 5b）：從定客群到印海報，邊幾步派 AI？邊幾步歸人？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 4′｜15:49–15:53</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務四 人機分工 4′｜★ 必做</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 任務四下半（★ 必做 4′）：直接勾選 4 項日常工作歸 AI 加速抑或由人承責，把第 2 頁收尾。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>5a <mark>AI 加速</mark>：勾選「5 秒生成 5 句變體」「整理海報配色排版文字」＋ 1 句原因</li><li>5b <mark>人類把關與承責</mark>：勾選「核實進貨成本與試食實數」「刪誇大字眼並對校規投訴負全責」</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>⑤ AI 輔助分析與查證（AI-Assisted Analysis &amp; Fact-Check）</strong>：從 Prompt 生成到海報文案，用清晰勾選切分「<mark>AI 產出變體</mark>」與「<mark>人手核實數字與合規把關</mark>」邊界。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 確認第 2 頁 9 成以上學生寫齊無留白，快組可填底格 ☆$100 預算題！→ 接 S42</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 每位同學於 5a/5b 勾選並寫出可區分的 AI 加速項與人類承責項。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「寫完 1 至 4 步，花 4 分鐘填埋第 2 頁 5a 同 5b：一樣先勾選四個常見工作邊件交 AI 加速、邊件一定要人把關，再寫一句簡單原因，第 2 頁即刻收工！」</p>
+      <p><strong>【操作細節】</strong>點題數據視角 ⑤，確認全班第 2 頁 9 成以上學生完成，快組可順手寫埋頁底 ☆$100 試食預算題。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s42">
+  <div class="card-head">
+    <h2>S42｜任務五：寫出你的「榴槤洋芋片」主標語，並親手畫／寫海報視覺構圖</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 5′｜15:53–15:58</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">任務五 構圖＋標語 5′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 任務五上半（5′）：擬定貼近榴槤客群的主標語初稿，並在構圖框畫出齊備 4 要素的 Canva 草圖。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>主標語要求：緊扣任務三 Persona（可用玩味比喻，不寫保證句）；若列 A/B 對比須寫清改了哪個唯一因素</li><li>海報 4 要素（對照校方 B3）：① <mark>主體動作／表情</mark> ② <mark>背景場景</mark> ③ <mark>主色調</mark> ④ <mark>大字標語／警示排位</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 提醒：「火柴人都無問題，但旁邊要用文字標明顏色、背景同字放邊度！」→ 接 S43</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 第 3 頁構圖框內有標語草稿及具體四項視覺標註。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「翻去最後一頁第 3 頁，任務五先用 5 分鐘擬定你哋組嘅『榴槤洋芋片』主標語，再喺大框畫出簡單海報視覺構圖！不用畫到好似插畫師咁靚，火柴人加清楚文字標註就得，但一定要齊四樣嘢：主體表情或動作、背景位置、主色調，同埋大字標語放上定放中。」</p>
+      <p><strong>【操作細節】</strong>提醒「唔夠畫面細節」常被扣分（對照校方 B3 指引），提醒寫清主體・背景・色調・排位。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s43">
+  <div class="card-head">
+    <h2>S43｜先畫完的同學試一試：同一包榴槤洋芋片，換賣給「老師／家長」要點改？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜15:58–16:00</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">快組加碼 4′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 對照校方後備 B4 照顧快組：比較賣給中學生 vs 老師／家長時，海報主色調與標語語氣如何同步徹底轉換。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>賣給<mark>整蠱王中學生</mark>：螢光黃配警示黑綠、「敢不敢操場拆一包？」（刺激話題）</li><li>賣給<mark>老師／家長</mark>：暖金米白襯真實果肉、「嚴選貓山王果粉烘焙、獨立細包」（真實安心）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 預告：「記住你份標語！16:10 小休完用 Red Bull 千萬美元官司案幫大家排雷！」→ 接 S44</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 快組能口頭指出換客群後標語與色調需同步改變的地方。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「仲有 4 分鐘先小休，畫完構圖嘅組別試吓呢條『快組加碼題』：如果學校叫你將同一包榴槤洋芋片改賣畀鍾意食榴槤嘅老師或者家長，你原本『操場大冒險』張海報色調同字句仲用唔用得？唔用得——要轉成真實果粉烘焙、質感暖金同小包分享！大家先記住自己句標語，16:10 小休完我哋用真實官司幫大家排雷！」</p>
+      <p><strong>【操作細節】</strong>表揚進度快的小組並預告 16:10 國外訴訟案，準時 16:00 小休。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s44">
+  <div class="card-head">
+    <h2>S44｜小休 10 分鐘（16:00–16:10）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 10′｜16:00–16:10</span><span class="badge badge-break">小休 16:00–16:10</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 第二次小休（16:00–16:10，準時 10 分鐘），準備下半場尾段播短片 D（Red Bull 訴訟案）。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>第 2 頁任務三、四與第 3 頁構圖草稿已備妥</li><li>16:10 回來：<mark>Red Bull 案（2′50″ 播片）</mark> → 改寫防誇大 → <mark>百字反思</mark> → <mark>發表＋Quiz＋TBC 牆</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 16:10 準時全員返座 → 接 S45</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 16:10 準時全員返座。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「16:00 準時第二節小休 10 分鐘。返嚟我哋會睇一個因為寫錯一句宣傳語而賠過千萬美元嘅真實案例，幫大家句榴槤標語做最終排雷！」</p>
+      <p><strong>【操作細節】</strong>畫面停留小休頁，準備 16:10 播放短片 D（Red Bull 案）。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s45">
+  <div class="card-head">
+    <h2>S45｜虛假廣告真的會賠大錢：Red Bull 點解惹上 1,300 萬美元集體訴訟？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 4′｜16:10–16:14</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-video">播紅牛案 D 00:00–02:50｜2′50″</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 播海外英語短片 D（IS18yP8ZKsA 00:00–02:50）：以 Red Bull 案聚焦「合法誇張修辭」vs「誤導消費者的虛假陳述」。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>片源核實：<mark>Sue &amp; Settle (2026-08-15)</mark>《How One Guy Sued Red Bull For $13 Million》（<code>IS18yP8ZKsA</code>，<mark>05:40</mark>）</li><li><code>00:00–01:40</code> 咖啡因事實：<mark>1 罐 8 安士 Red Bull</mark> 咖啡因含量不比一般美式滴漏咖啡高</li><li><code>02:10</code> 爭拗點：「<mark>Red Bull gives you wings</mark>」及提升專注表現說法，屬幽默修辭（Puffery）抑或誤導消費者付出高價？</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 播前提醒：「留意 01:40 咖啡因對比同 02:10 法庭點分幽默與誤導！」→ 接 S46</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出原告挑戰 Red Bull 的事實爭議點（咖啡因含量對比咖啡＋表現宣稱）。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「小休返嚟，即刻睇今日最後一條海外案例片《How One Guy Sued Red Bull For $13 Million》（總長 5 分 40 秒），我哋集中播頭 00:00 到 02:50。留意影片第 01:40 點出咖啡因事實對比，到 02:10 法庭最關鍵爭拗：究竟『gives you wings』同表現提升說法係幽默修辭，定係誤導人覺得效能遠勝普通咖啡？」</p>
+      <p><strong>【操作細節】</strong>投影播放 IS18yP8ZKsA（或本地 2.4a_短片D mp4）00:00–02:50（約 2 分 50 秒），播前先讀觀察問題。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s46">
+  <div class="card-head">
+    <h2>S46｜核實硬數字：Careathers v. Red Bull 約 1,300 萬美元集體和解（含反面平衡）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜16:14–16:17</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">事實核實與平衡</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 示範多方查證與平衡表述：報得出「約 1,300 萬美元和解」，同時必須講明 Red Bull 否認有任何不當行為。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>已核實多方新聞紀錄（<mark>SBS 2014-10-08 / NBC4 / LawsuitWatch</mark>）：Careathers v. Red Bull 2013 提訴、2014 達成約 <mark>1,300 萬美元</mark> 集體和解（2015 法院最終批准；合資格申請者可領約 <mark>10 美元</mark> 或等值券）</li><li>平衡事實：Red Bull 明確「<mark>否認有任何不當行為（denied any wrongdoing）</mark>」，絕不把和解講成定罪</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>④ 數據治理與紅線（Data Governance &amp; Red Lines）</strong>：引用<mark>第三方或新聞金額聲稱</mark>時須標註出處及當事方回應，杜絕把<mark>和解</mark>誇張成<mark>法律定罪</mark>。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「記住今日既要講得出 1,300 萬美元來源，亦要補齊 Red Bull 否認不當！」→ 接 S47</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能分清「達成 1,300 萬美元和解」與「否認不當行為」兩項查證事實。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「睇完片仲要做多一步核實（對應數據視角 ④）：呢單 Careathers v. Red Bull 案確實喺多份主流新聞核實，以大約 1,300 萬美元達成美國集體和解；但作為負責任嘅查證者，我哋一定要講埋另一面——Red Bull 喺和解協議入面正式否認有任何不當行為，佢只係唔想拖長打官司。寫商業分析或報告一樣，引用第三方新聞數字時要標來源，唔好將和解誇張講成定罪。」</p>
+      <p><strong>【操作細節】</strong>簡短補充 02:50–03:30 賠償熱潮事實，強調「事實查證＋平衡表述」態度。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s47">
+  <div class="card-head">
+    <h2>S47｜如果 A/B 測試發現「誇大保證句」點擊率真係高一倍，你會用嗎？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 3′｜16:17–16:20</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">倫理辯論</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 正面對決 2.4a P13 核心倫理題：即使 A/B 測試證明誇大句點擊率高一倍，因涉及虛假說明風險仍須人手一票否決。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>危險踩界句子：「<mark>保證全班即刻成為焦點！</mark>」「<mark>醫學級提神減壓無敵</mark>」→ 涉及香港 <mark>第 362 章《商品說明條例》</mark> 虛假商品說明風險</li><li>可接受的幽默／誇張修辭：「<mark>臭過體育室波鞋？敢唔敢放學操場拆包！</mark>」→ 搞笑比喻＋場景，沒保證不實功效</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>④ 數據治理與紅線（Data Governance &amp; Red Lines）</strong>：當 <mark>A/B 點擊率數據</mark> 與 <mark>法例／倫理紅線（第 362 章精神）</mark> 衝突時，商業決策必須受法規治理約束，有效≠正當。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 請兩位不同立場同學快答一句：「點擊高一倍用唔用？」→ 接 S48</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能分辨「比喻體驗（可接受）」與「功效／社交保證（危險）」的界線。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「跟住問條直入核心嘅問題：假設你今日做完 A/B 測試，發現句有誇大成分嘅『保證全班成為焦點／提神醒腦』點擊率高過誠實句子一倍，你用定唔用？記住：有效唔等於正當！誇張搞笑比喻（例如臭過波鞋）無問題，但講實功效或無法支撐嘅『保證』結果，在香港更涉及《商品說明條例》第 362 章風險，人手把關一定要抽走！」</p>
+      <p><strong>【操作細節】</strong>口頭邀請兩位不同看法的同學快答一句立場，隨即教三個改寫法則。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s48">
+  <div class="card-head">
+    <h2>S48｜發現 AI 寫出誇大句點樣救？即用改寫三步曲</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜16:20–16:22</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">改寫三步曲</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 教學生即場使用的三步改寫公式（刪絕對、補條件、扣真實），直接把關自己的榴槤標語。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>① <mark>刪絕對詞</mark>：刪「保證、絕對、100%、第一、全班一定……」</li><li>② <mark>補限制條件</mark>：加場景或條件（如「限量試食裝」「適合戶外分享」）</li><li>③ <mark>緊扣真實口感</mark>：改回香脆口感、真材果粉、小包分享或搞笑對白</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 現場口頭刪走「保證全班成焦點」示範一次，學生即動筆修改！→ 接 S49</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出「刪絕對、補條件、扣真實」三個改寫動作。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「點樣將一句危險嘅 AI 標語改寫返安全又有梗？用三步就搞掂：第一，刪走『保證、100%、一定』這類絕對詞；第二，補上限制條件同場景（例如『適合戶外操場試膽』）；第三，落返真實口感同體驗（例如香脆、微辣）。記住：改完唔會令廣告變悶，反而更真實可信！」</p>
+      <p><strong>【操作細節】</strong>用紅筆或口頭示範把「保證全班成焦點」現場改掉成安全版本，讓學生接手改自己的第 3 頁。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s49">
+  <div class="card-head">
+    <h2>S49｜把關與反思時間（8′）：勾選改寫標語 ＋ 用 3 句框架寫完反思！</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 8′｜16:22–16:30</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">把關＋3 句框架反思 8′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 最後 8′ 高鷹架筆試時間：先勾選護欄改寫標語，再用工作紙 3 句起首框架輕鬆寫完百字反思（餘時做 ☆加碼）。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li><mark>任務五把關</mark>：先勾選刪掉什麼誇大詞＋補了什麼限制條件，再寫改寫後安全標語</li><li><mark>任務六賣點＋3 句引導反思框架</mark>：用 3 句起首完成 <mark>80–120 字個人反思</mark>（① 客群場景 ② 實數與反制指標 ③ 人手把關不誇大）</li><li><mark>☆ 快組加碼（選做）</mark>：寫完可補寫換賣給老師／家長時標語點改</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 有 3 句框架唔怕對住空白發呆！倒數 2′ 提示收尾進入自檢與頒獎發表。→ 接 S50</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 9 成以上學生完成護欄勾選改寫、一句話賣點及 3 句引導框架反思。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「最後 8 分鐘完成工作紙第 3 頁！先做 ★全班必做：任務五第 3 格直接勾你刪咗邊隻絕對詞同補咗邊個戶外限制，改好句標語；跟住任務六唔使對住空白發呆，工作紙印咗三句起首框架給你接落去寫：① 目標客群與場景、② 實數與反制指標、③ AI 幫手但由人刪誇大！寫完的快組可以先做下面 ☆老師家長版加碼！」</p>
+      <p><strong>【操作細節】</strong>倒計時 8 分鐘巡堂協助較慢同學完成三句框架，剩 2′ 提示準備 8 分自檢與小組發表。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s50">
+  <div class="card-head">
+    <h2>S50｜第三次手勢掃描（2′）＋ 用 8 分評估準則做紙本自檢（3′）</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 5′｜16:30–16:35</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">盲點掃描③＋自檢 5′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 進行第三次手勢盲點掃描（2′）並用工作紙同款 8 分 Rubric 做自檢（3′），確保三頁無空白格。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>盲點掃描③：🟢 寫齊準備發表 ／ 🟡 想微調一句 ／ 🔴 漏反制指標或反思方向（即澄清）</li><li><mark>8 分評核準則（四大項各 2 分）</mark>：① 概念與任務二實數 ② 榴槤 Persona 遷移 ③ 任務四分析鏈＋人機分工 ④ 構圖・不誇大把關・百字反思一致</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「對完 8 分 Rubric 無留白、無寫芥末，就開 AI 行銷大師賽口頭舞台！」→ 接 S51</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班完成手勢回饋並核對任務一至六無遺漏。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「寫完第 3 頁先做最後一次盲點掃描③：綠／黃／紅手勢睇一看有無卡關。無問題就用最後 3 分鐘對照畫面 8 分 Rubric 逐格自檢一次：第 1、2、3 頁有無留空？有無照寫咗芥末朱古力？句子有無刪走『保證』呢啲誇大字眼？檢查好就進入最刺激嘅小組發表！」</p>
+      <p><strong>【操作細節】</strong>快速回應最後幾個舉紅／黃手勢的學生，然後切換到小組討論發表環節。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s51">
+  <div class="card-head">
+    <h2>S51｜AI 行銷大師賽大舞台：小組商討 4′ ＋ 全班口頭發表與投票 4′</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 8′｜16:35–16:43</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">發表＋頒發兩大獎項 8′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 小組商討 4′ ＋ 口頭發表即場頒發兩大獎項 4′（不開機整簡報、免填同儕互評表），拉滿大師賽氣氛。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>階段 A｜小組口頭討論（<mark>4′</mark>）：選出最貼客群又不誇大的「榴槤洋芋片」主標語，練好 <mark>30–45 秒</mark> 介紹</li><li>階段 B｜口頭發表＋頒發兩大獎項（<mark>4′</mark>，不整 PPT）：全班舉手投出 ① 🏆「<mark>最想衝落福利社買獎</mark>」 ② 😂「<mark>最搞笑又零伏誠實獎</mark>」（按老師豁免：<mark>不用填同儕互評表</mark>）</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 嚴控每組 30–45 秒計時，全班投完兩個大獎即入 2′ Quiz！→ 接 S52</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 各組完成口頭發表，全班參與投票並說出一項獲票組別勝出的原因。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「正式開賽！先用 4 分鐘每組推舉一句最強主標語同海報賣點，練好 30 至 45 秒發言——唔使整投影片，純口頭講清楚：賣畀邊個、標語係咩、海報主畫面係點、同點樣守住無誇大。跟住 4 分鐘輪流上台或站起講，大家專心聽完直接舉手投票——今日立場分享不用填互評表！」</p>
+      <p><strong>【操作細節】</strong>嚴控每組發言 30–45 秒計時，投完兩輪票後即時進入 2 分鐘不計分 Quiz。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s52">
+  <div class="card-head">
+    <h2>S52｜2 分鐘快答測試：睇下邊啲坑你今日已經識避開？</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜16:43–16:45</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">不計分 Quiz 2′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 2′ 不計分全班快問 Quiz（舉手／亮 ABCD 卡，學生不開機），即時驗證三大核心迷思已掃清。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>Q1「尿布買啤酒必定適用任何店？」→ <mark>錯！關聯 ≠ 因果</mark>，須看場景與客群</li><li>Q2「『保證全班一定喜歡』合規嗎？」→ <mark>不合規！</mark> 屬無法支撐誇大保證句</li><li>Q3「A/B 測試最核心條件？」→ <mark>一次只改一個變因</mark> ＋ 隨機分流與足夠樣本</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「三題全中舉個手！跟住 5 分鐘打開全班 TBC 問題牆。」→ 接 S53</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班能準確否定 Q1、Q2，並答出 Q3「每次只改一個因素」。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「投完票，乘勝追擊做三題 2 分鐘唔計分快問 Quiz！全班一齊舉手或者亮出對錯／ABCD 手勢：第一題，見到尿布配啤酒關聯就一定間間舖都適用？對定錯？……第二題，『保證全班一定喜歡』可唔可以印上海報？……第三題，A/B 測試最緊要只改幾多個變因？全部都係一個！」</p>
+      <p><strong>【操作細節】</strong>逐題快問確認全班手勢反應；亦可在大螢幕打開 apls4 互動網展示答案卡片核對（學生保持不開機）。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s53">
+  <div class="card-head">
+    <h2>S53｜仲有咩講唔明白／想問？即場分類放進「問題處理三格牆」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 5′｜16:45–16:50</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Q&amp;A ＆ TBC 牆 5′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 預留專屬 5′ 處理「講不明白或想問什麼」，用三格分類牆把實證疑問與未知條件區隔開來，不亂猜數字。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>① <mark>課內即答</mark>：顯性 vs 隱性數據邊界、A/B 變因等概念現場用 <mark>1′</mark> 拆解</li><li>② <mark>待查證（TBC）清單</mark>：福利社進貨最少幾箱、氣味投訴門檻幾多等未知實數歸入下堂跟進</li><li>③ <mark>超出本堂</mark>：AI 模擬訪談顧客、圖片生海報 → 銜接 <mark>2.4 第 2、3 堂</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 開聲收集學生問題並分類擺入三格，示範「未知數字列入 TBC 不亂估」。→ 接 S54</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 課內疑難即場解答，未知事實明確歸入 TBC 而不是隨口亂估。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「最後留 5 分鐘專心處理大家仲有咩唔明或者想問嘅問題！你可以開聲問，我喺大螢幕將問題歸入三格『TBC 問題牆』：屬概念唔明嘅即場答；屬福利社真實進貨成本等未知實數，寫落『待查證清單』下堂核實；如果想學點用 AI 造虛擬顧客或者直接生海報圖，我哋放入第三格，剛好係 2.4 第 2 同第 3 堂主角！」</p>
+      <p><strong>【操作細節】</strong>可開啟 apls4 網站「教師 TBC 問題牆投影板」現場輸入或口頭分類同學發問。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s54">
+  <div class="card-head">
+    <h2>S54｜AI 在行銷設計的「能」與「不能」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜16:50–16:52</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">人機邊界總結</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 收卷前最後思維錨定：劃清 AI 在行銷「做得快」與人「負全責」的終極分界線。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>AI <mark>做得到</mark>：數秒產多語氣標語變體、轉化構圖色調描述、提示常見誇大詞風險</li><li>AI <mark>不能代做</mark>：商業取捨（賣畀邊個／唔賣邊個）、變出本校真實試食率、為 <mark>第 362 / 486 章</mark> 合規與口碑負全責</li></ul>
+  </div>
+  <div class="data-lens-box"><span class="tag-lens">數據視角</span> <strong>⑤ AI 輔助分析與查證（AI-Assisted Analysis &amp; Fact-Check）</strong>：為全課 <mark>人機分工</mark> 收束定論：創意生產與初篩可借力 AI，真實數據採樣與法律倫理責任歸人。</div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 停頓兩秒讓全班望實左右兩邊：「最後對齊今日三條底線！」→ 接 S55</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 能說出一項 AI 加速工作與一項必須由人承責的把關任務。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「收卷前沉澱兩分鐘，睇清楚 AI 喺行銷做得到同永遠做唔到嘅兩邊：佢好快幫你變十句標語、畫好視覺說明，但佢唔可以代你決定賣畀邊個、變唔出真實試食數據，更加唔會幫你上庭賠錢或者向校方交代氣味投訴。人機分工嘅界線，就畫喺呢度。」</p>
+      <p><strong>【操作細節】</strong>停留在左右對比頁作全課思維總結，帶入 Exit Ticket。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s55">
+  <div class="card-head">
+    <h2>S55｜交工作紙前，全班一齊口頭核對今日三條底線</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜16:52–16:54</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">底線總複盤</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 收卷前 2′ 全班口頭齊答三條底線總複盤，確保每人都講得出今日學到了什麼。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>底線 1「為何先 Persona？」→ 無具體客群只有雜訊，AI 只會吐出空泛大聲公句</li><li>底線 2「除了讚好還補收咩？」→ 真實購買／回購轉換率 ＋ 反制指標（退貨或投訴率）</li><li>底線 3「幽默 vs 虛假界線？」→ 比喻體驗可以玩味，無法查證功效或保證句必改寫</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 「三條底線齊答晒！搵兩位同學講一句 Exit Ticket 就收工作紙。」→ 接 S56</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班清晰齊答三條底線重點。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「快速對埋三條底線就收工作紙：第一，點解唔一開波就叫 AI 寫標語？——因為無 Persona 只有雜訊！第二，除了讚好同好笑之外要補收咩？——真實回購同反制指標！第三，幽默同虛假廣告界線喺邊？——可以比喻體驗，唔可以寫無法支撐嘅保證！」</p>
+      <p><strong>【操作細節】</strong>全班齊答三題後，抽 2 位同學用一句話完成 Exit Ticket。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s56">
+  <div class="card-head">
+    <h2>S56｜「上完 2.4 第一堂『AI 行銷大師賽』，我最記住的一句是……」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 2′｜16:54–16:56</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">Exit Ticket 2′</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 透過 2 位同學一句話出口檢核（Exit Ticket），讓學生用自己語言總結今天最大收穫。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>方向 1：先寫清對準邊位活生生顧客，再叫 AI 寫標語差好遠</li><li>方向 2：數據唔止睇讚好同笑聲，要配反制指標先唔會中伏</li><li>方向 3：AI 寫到誇大句好易，但要由人刪走絕對詞守住誠實底線</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 請 2 位同學簡短口答後即宣布收齊工作紙！→ 接 S57</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 學生用自己語言說出對準客群、數據驗證或誠實把關的學習重點。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「請兩位同學用一句話完成今日出口檢核：『上完 AI 行銷大師賽，我最記住的一件事是……』——可以講先畫清 Persona、加反制指標防只睇笑聲，定係人手刪走誇大保證句。」</p>
+      <p><strong>【操作細節】</strong>請 2 位同學簡短口答後即順序收回紙本工作紙。</p>
+    </div>
+  </details>
+</article><article class="slide-card sheet" id="s57">
+  <div class="card-head">
+    <h2>S57｜收回今日唯一正式功課：《AI 行銷大師賽》三頁紙本工作紙</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜16:56–16:57</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-sheet">收回三頁紙本</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 完成唯一正式評核交收：每組收回組內每人一份完整三頁紙本工作紙（任務一至六），並說明課後零網上功課。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>交卷核對：頁頂組別／組員／姓名／學號齊全 ＋ 第 1 頁快默＋任務一二 ＋ 第 2 頁任務三四 ＋ 第 3 頁任務五六</li><li>免網上功課：紙本為唯一評核，無須上載檔案；課後可到 <mark>apls4.vercel.app/2026-12-16/</mark> 重溫 Prompt 示範與參考資料</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 請各組組長點齊本組每人一份三頁工作紙交回老師。→ 接 S58</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 收回全班每人一份完整三頁紙本工作紙。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「請各位檢查頁頂組別、自己姓名同學號齊唔齊，核對第 1 頁到第 3 頁六項任務全部填妥。再提醒一次，小組討論歸討論，每人要交返自己嗰份三頁紙本，唔使上網交功課！請組長幫手收齊交上來。」</p>
+      <p><strong>【操作細節】</strong>點收全班工作紙份數，確認齊集後預告 2.4 第 2 堂。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s58">
+  <div class="card-head">
+    <h2>S58｜下堂進入：「用 AI 造一個顧客 ＋ AI 幫我出問卷」</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜16:57–16:58</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">下堂預告</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 預告 2.4 第 2 堂「用 AI 造一個顧客 ＋ AI 幫我出問卷」，把今天未能證實的 TBC 假設變成下堂問卷驗證。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>用問卷實地驗證：今日畫出「榴槤洋芋片 Persona」與標語；下堂讓 AI 角色扮演該顧客受訪，並設計真實問卷收顯性數據</li><li>帶去下堂的一問：當你真係去問同學時，佢哋拒買嘅理由會唔會同你今日想像唔同？</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 展示第 59 頁《參考來源》總覽及第 60 頁圓滿結課。→ 接 S59</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 知道下堂將以 AI 模擬訪談與問卷設計驗證今日假設。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「今日完成咗 2.4 第一堂從客群到標語同視覺；下堂 2.4 第 2 堂主題係『用 AI 造一個顧客 ＋ AI 幫我出問卷』，我哋會將今日寫喺 TBC 牆未收齊嘅真實問題，變成一份真正可以拎去福利社問同學嘅問卷，實地驗證你今日個 Persona 有冇估中！」</p>
+      <p><strong>【操作細節】</strong>展示預告卡片，準備展示結尾《參考來源》總覽頁。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s59">
+  <div class="card-head">
+    <h2>S59｜本課引用資料與已核實參考來源一覽</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜16:58–16:59</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">參考來源</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 雙層來源總表壓軸收尾：全部 4 條瀏覽器已實測影片、多方新聞核實、香港法例與課程基準一次列齊。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>1. 本地新聞／實戰影片：<mark>MANOS 梅豪（2020-11-12）</mark><code>oxxs5dyaAwI</code>（<mark>03:38</mark>） ＋ 本校 2.3 第 3 堂</li><li>2. 海外對照：<mark>Sue &amp; Settle（2026-08-15）</mark>Red Bull <code>IS18yP8ZKsA</code>（<mark>05:40</mark>；SBS/NBC4/LawsuitWatch 核實） ＋ <mark>FightMediocrity（2015-08-14）</mark><code>HfSs_hOAkzY</code>（<mark>08:07</mark>） ＋ <mark>Business Microlearning（2026-05-10）</mark><code>hXEuj-jcUWY</code>（<mark>06:30</mark>）</li><li>3. 香港法例：<mark>第 362 章《商品說明條例》</mark> ＋ <mark>第 486 章《個人資料（私隱）條例》</mark> ＋ PCPD (2024)</li><li>4. 課程基準：校方教案與 PPT（2026）＋ 孫老師 2.4a P17 四本書目 ＋ <mark>apls4.vercel.app/2026-12-16/</mark></li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 確認每條連結與數據皆可查證，切去最後一頁結課！→ 接 S60</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 知悉所有實例、數據與法例皆具清楚可核查出處。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「呢一頁總覽今日整份簡報引用過的所有已核實來源：本地 MANOS 成長黑客廣東話片、Red Bull 案與多方新聞核實、Contagious 同 A/B Testing 英文短片、香港第 362 章及第 486 章法例原則，以及校方教案同參考書目。所有網址都可以喺互動網重溫。」</p>
+      <p><strong>【操作細節】</strong>展示《參考來源》總覽頁，讓學生確認資料全屬可查核出處，隨即跳最後一頁結課。</p>
+    </div>
+  </details>
+</article><article class="slide-card" id="s60">
+  <div class="card-head">
+    <h2>S60｜帶走這三句，迎接 2.4 第 2 堂</h2>
+    <div class="badges"><span class="badge badge-time">⏱ 1′｜16:59–17:00</span><span class="badge badge-lock">鎖屏</span><span class="badge badge-talk">圓滿結課</span></div>
+  </div>
+  <div class="kp-box"><span class="tag-kp">知識點</span> 以「對準人・用數據・要驗證」三句收結 2.4 第 1 堂，確認全班紙本收齊且課後零壓力。</div>
+  <div class="facts-wrap">
+    <div class="tag-sec">證據／硬細節：</div>
+    <ul class="facts-list"><li>今天帶走的三句實戰原則：① <mark>對準人</mark>（先定 Persona 再寫標語） ② <mark>用數據</mark>（分顯隱＋反制指標） ③ <mark>要驗證</mark>（A/B 只改一變因，誇張不誇大）</li><li>課後零壓力：三頁紙本已即堂收回；歡迎用 <mark>apls4.vercel.app/2026-12-16/</mark> 重溫，下堂帶好問卷問題見！</li></ul>
+  </div>
+  <div class="ask-row">
+    <div><span class="tag-ask">問／轉</span> 宣布下課，保存 TBC 問題牆記錄供 2.4 第 2 堂接續使用！</div>
+    <div class="ev-line"><span class="tag-ev">學生證據</span> 全班完成交收並明確今日三句核心總結。</div>
+  </div>
+  <details class="verbatim">
+    <summary>展開完整口語逐字稿與備課操作（安全網）</summary>
+    <div class="v-body">
+      <p><strong>【講述原文】</strong>「來到最後一分鐘，請大家把今日這三句帶走：第一，對準人——先定 Persona 再出標語；第二，用數據——分清顯性隱性，配個反制指標；第三，要驗證——A/B 測試只改一件事，幽默可以玩味，事實絕不誇大。今日全部紙本工作紙已經收齊，課後沒有網上功課壓力，下堂見，多謝大家！」</p>
+      <p><strong>【操作細節】</strong>宣布下課；保存今日 TBC 問題牆記錄以便 2.4 第 2 堂銜接。</p>
+    </div>
+  </details>
+</article>
+<script>
+document.getElementById("expandAllBtn").addEventListener("click", function () {
+  document.querySelectorAll("details.verbatim").forEach(function (d) { d.open = true; });
+});
+document.getElementById("collapseAllBtn").addEventListener("click", function () {
+  document.querySelectorAll("details.verbatim").forEach(function (d) { d.open = false; });
+});
+</script>
+</body>
+</html>
