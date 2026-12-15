@@ -3,169 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>教師專區（譚 Sir 專用）｜2026-12-16 APL 2.4 第 1 堂「AI 行銷大師賽」</title>
+<title>譚 Sir 教學入口｜12 月 16 日「AI 行銷大師賽」</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.65 "Microsoft JhengHei",sans-serif;color:#162e28;background:#f2f7f3}
-.hero-top{background:#123d32;color:#fff;padding:22px 18px;border-bottom:4px solid #008162}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.hero-top h1{margin:0 0 6px;font-size:23px}
+body{margin:0;font:16px/1.6 "Microsoft JhengHei",sans-serif;color:#162e28;background:#f2f7f3}
+.hero-top{background:#123d32;color:#fff;padding:18px;border-bottom:4px solid #008162}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero-top h1{margin:0 0 4px;font-size:22px}
 .hero-top p{margin:0;opacity:.92;font-size:14.5px}
-.quickstart{background:#fff;border:2px solid #008162;border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 3px 10px rgba(18,61,50,.08)}
-.quickstart h2{margin:0 0 8px;font-size:20px;color:#123d32}
-.qs-lead{margin:0 0 14px;color:#27473e;font-size:15px}
-.calm-box{background:#eef7f1;border-left:5px solid #008162;border-radius:6px;padding:12px 14px;margin-bottom:14px;font-size:14.5px}
-.calm-box strong{color:#123d32}
-.prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 14px}
-.prep-item{background:#f8fbf9;border:1px solid #cbded0;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.prep-item h3{margin:0 0 4px;font-size:16px;color:#123d32}
-.prep-item p{margin:0;font-size:13.8px;color:#415850}
-.core-strip{background:#fff9ea;border:1px solid #e6cb88;border-left:5px solid #b77a1d;border-radius:8px;padding:12px 14px;font-size:14.3px;color:#3d3012}
-.core-strip ul{margin:6px 0 0;padding-left:20px}
-.core-strip li{margin:4px 0}
-.btn-main{display:inline-block;background:#008162;color:#fff;text-decoration:none;font-weight:700;padding:10px 15px;border-radius:8px;font-size:14.5px;text-align:center}
+.grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 16px}
+@media (max-width:640px){.grid-2x2{grid-template-columns:1fr}}
+.card{background:#fff;border:1.5px solid #cbded0;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(18,61,50,.06)}
+.card h2{margin:0 0 6px;font-size:18px;color:#123d32}
+.card p{margin:0;font-size:14.5px;color:#415850}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-main{display:inline-block;background:#008162;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;font-size:15px}
 .btn-main:hover{background:#006950}
-.sec-title{font-size:17px;color:#123d32;border-left:5px solid #008162;padding-left:10px;margin:24px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #cbded0;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.card h3{margin:0 0 4px;font-size:16px;color:#123d32}
-.card p{margin:0;font-size:13.8px;color:#52645d}
-.btn-sec{display:inline-block;background:#e3eee6;color:#123d32;text-decoration:none;font-weight:700;padding:7px 13px;border-radius:6px;font-size:14px;align-self:flex-start}
-.btn-sec:hover{background:#d0e4d7}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-footer{margin:28px 0 32px;padding-top:12px;border-top:1px solid #cbded0;font-size:13.5px;color:#52645d}
+.link-sub{color:#006950;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.link-sub:hover{color:#123d32}
+.strip{background:#fff;border-left:5px solid #008162;border-radius:8px;padding:14px 16px;margin:14px 0;border-top:1px solid #d7e6db;border-right:1px solid #d7e6db;border-bottom:1px solid #d7e6db}
+.strip strong{color:#123d32;font-size:15.5px}
+.strip ul{margin:6px 0 0;padding-left:20px}
+.strip li{margin:4px 0;font-size:14.5px;color:#27473e}
+details.more{background:#fff;border:1px solid #cbded0;border-radius:8px;padding:12px 16px;margin:14px 0 28px}
+details.more summary{cursor:pointer;font-weight:700;color:#123d32;font-size:15px}
+details.more ul{margin:10px 0 4px;padding-left:20px}
+details.more li{margin:6px 0;font-size:14.5px}
+details.more a{color:#007a5c;font-weight:700}
 </style>
 </head>
 <body>
 <header class="hero-top">
   <div class="wrap">
-    <h1>教師專區（譚 Sir 專用）｜2.4 AI 與行銷 · 第 1 堂「AI 行銷大師賽」</h1>
-    <p>2026 年 12 月 16 日（14:00–17:00，180 分鐘）｜全套簡報、講稿、操作台、工作紙與參考答案（學生頁不連入此區）</p>
+    <h1>譚 Sir 教學入口｜12 月 16 日「AI 行銷大師賽」</h1>
+    <p>14:00–17:00（3 小時）｜唔使識 AI 都教到，上堂只需用下面 4 個檔案（全部開新分頁）</p>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="quickstart">
-    <h2>給譚 Sir 的 3 分鐘上手懶人包（唔識 AI 都完全教到）</h2>
-    <p class="qs-lead">這套課件專為「唔使熟 AI 工具都可以順暢教足 3 小時」而設計，所有用語、提問、示範結果與答案都已經寫好，只需照頁講、照片播。</p>
-
-    <div class="calm-box">
-      <strong>零 AI 操作壓力：</strong>全堂<strong>完全唔需要</strong>自己開 ChatGPT 或 Gemini 都可以教晒！S29–S32 大螢幕示範已經在「教師操作台」預備好<strong>離線教學示範參考</strong>，直接投影或照讀就可以；如果課室順暢想即場試開 Gemini，亦只需按一下「複製 Prompt A／B」貼上即可，完全唔使自己寫指令。
-    </div>
-
-    <div class="prep-grid">
-      <div class="prep-item">
-        <div>
-          <h3>1. 投影用｜60 頁簡報 PDF</h3>
-          <p>免開 PowerPoint、全螢幕即播不走版；9 頁影片內已嵌好 YouTube 連結，直接點擊即可播片。</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn-main" href="slides-60.pdf" target="_blank" rel="noopener">開啟 60 頁簡報 PDF →</a>
-          <a class="btn-sec" href="slides-60.pptx" target="_blank" rel="noopener">下載 PPTX（含講者備忘）</a>
-        </div>
+  <section class="grid-2x2" aria-label="上堂必用 4 樣嘢">
+    <div class="card">
+      <div>
+        <h2>1. 投影簡報（60 頁 PDF）</h2>
+        <p>全螢幕即播，裡面影片直接撳就跳去指定時間。</p>
       </div>
-
-      <div class="prep-item">
-        <div>
-          <h3>2. 講台用｜精簡提示卡 / 互動講稿</h3>
-          <p>提示卡 PDF 可印出嚟帶上講台，每頁已寫好預計分鐘、重點同提問；用平板開完整講稿可逐字照讀。</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn-main" href="teacher-cue-cards.pdf" target="_blank" rel="noopener">開啟提示卡 PDF →</a>
-          <a class="btn-sec" href="teacher-script.html" target="_blank" rel="noopener">開啟 60 頁完整講稿</a>
-        </div>
-      </div>
-
-      <div class="prep-item">
-        <div>
-          <h3>3. 派俾學生｜3 頁 A4 紙本工作紙</h3>
-          <p>課前影印每人一份；紙本係唯一正式交收，學生全程唔使開電腦，亦無任何網上功課壓力。</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn-main" href="worksheet-zh.pdf" target="_blank" rel="noopener">下載工作紙 PDF →</a>
-          <a class="btn-sec" href="teacher-answer-key.pdf" target="_blank" rel="noopener">開啟教師參考答案 PDF</a>
-        </div>
+      <div class="actions">
+        <a class="btn-main" href="slides-60.pdf" target="_blank" rel="noopener">開啟簡報 PDF →</a>
+        <a class="link-sub" href="slides-60.pptx" target="_blank" rel="noopener">下載 PowerPoint 版（PPTX）</a>
       </div>
     </div>
 
-    <div class="core-strip">
-      <strong>今日 3 個核心重點 ＋ 最安心節奏提示：</strong>
-      <ul>
-        <li><strong>三大核心概念：</strong>① 先搵準客群（Persona）→ ② 用數據做 A/B 測試、唔好靠估 → ③ 廣告可以誇張語氣，但唔可以作大虛假事實（守住法例紅線）。</li>
-        <li><strong>分層節奏好安心：</strong>工作紙已分好「<strong>★ 必做</strong>」同「<strong>☆ 快組加碼</strong>」；學生做完「★ 必做」就已經達標，唔使勉強追晒「☆」。</li>
-        <li><strong>準時小休：</strong>15:00 及 16:00 準時各小休 10 分鐘（共 180 分鐘，已連兩節小休計入時間表）。</li>
-      </ul>
+    <div class="card">
+      <div>
+        <h2>2. 講台提示卡（PDF）</h2>
+        <p>印出嚟拎上手，每頁有建議時間、重點同提問。</p>
+      </div>
+      <div class="actions">
+        <a class="btn-main" href="teacher-cue-cards.pdf" target="_blank" rel="noopener">開啟提示卡 PDF →</a>
+        <a class="link-sub" href="teacher-script.html" target="_blank" rel="noopener">睇完整逐字稿</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h2>3. 學生工作紙（3 頁 A4）</h2>
+        <p>課前影印每人一份；紙本係唯一交收，學生唔使開電腦。</p>
+      </div>
+      <div class="actions">
+        <a class="btn-main" href="worksheet-zh.pdf" target="_blank" rel="noopener">下載工作紙 PDF →</a>
+        <a class="link-sub" href="teacher-answer-key.pdf" target="_blank" rel="noopener">開啟教師參考答案</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h2>4. 教師操作台（播片＋示範）</h2>
+        <p>4 條片逐段撳就播；AI 示範已寫好現成結果，唔開 AI 都照教到。</p>
+      </div>
+      <div class="actions">
+        <a class="btn-main" href="teacher-console.html" target="_blank" rel="noopener">開啟教師操作台 →</a>
+      </div>
     </div>
   </section>
 
-  <h2 class="sec-title">一、上堂必開（簡報、講稿、提示卡、操作台；全部以新分頁開啟）</h2>
-  <div class="grid">
-    <div class="card">
-      <div><h3>60 頁教學簡報（向量 PDF）</h3><p>與 PPTX 畫面完全一致，課室無 PowerPoint 時直接全螢幕投影，支援直接點擊 YouTube 影片連結。</p></div>
-      <a class="btn-sec" href="slides-60.pdf" target="_blank" rel="noopener">開啟 60 頁簡報 PDF</a>
-    </div>
-    <div class="card">
-      <div><h3>60 頁教學簡報（PPTX 含講者備忘錄）</h3><p>每頁備註欄已附【預計用時】與講授提示，開 Presenter View 一眼睇晒。</p></div>
-      <a class="btn-sec" href="slides-60.pptx" target="_blank" rel="noopener">下載 PPTX 簡報</a>
-    </div>
-    <div class="card">
-      <div><h3>60 頁精簡速覽提示卡（13 頁 A4 PDF）</h3><p>專為帶上講台列印而設，每頁濃縮用時膠囊、核心重點、過渡提問與暫停點。</p></div>
-      <a class="btn-sec" href="teacher-cue-cards.pdf" target="_blank" rel="noopener">開啟提示卡 PDF</a>
-    </div>
-    <div class="card">
-      <div><h3>60 頁完整互動講稿（三欄引導）</h3><p>每頁標明知識點、硬證據、提問轉場與可展開口語逐字稿，可按需要全部展開或收合。</p></div>
-      <a class="btn-sec" href="teacher-script.html" target="_blank" rel="noopener">開啟完整講稿</a>
-    </div>
-    <div class="card">
-      <div><h3>教師操作台（離線示範 ＋ 複製 Prompt ＋ 影片時間碼）</h3><p>內置 4 條已實測 YouTube 影片時間碼、一鍵複製 Prompt A/B，以及免開 AI 嘅離線示範參考。</p></div>
-      <a class="btn-sec" href="teacher-console.html" target="_blank" rel="noopener">開啟教師操作台</a>
-    </div>
-    <div class="card">
-      <div><h3>三小時試跑時間表（附 60 頁逐頁用時）</h3><p>15 個教學時段總覽（含 15:00 與 16:00 兩節小休）＋ 全 60 頁逐頁分鐘速查表。</p></div>
-      <a class="btn-sec" href="timetable.html" target="_blank" rel="noopener">開啟時間表</a>
-    </div>
-    <div class="card">
-      <div><h3>工作紙與互動逐頁教師指引</h3><p>一眼對照邊幾頁只須講授、邊幾頁停低派／做紙本工作紙任務一至六。</p></div>
-      <a class="btn-sec" href="page-guide.html" target="_blank" rel="noopener">開啟逐頁指引</a>
-    </div>
-  </div>
+  <section class="strip">
+    <strong>30 秒上堂備忘</strong>
+    <ul>
+      <li><strong>今日只教 3 件事：</strong>① 搵準客群（Persona）→ ② 用數據做 A/B 測試 → ③ 廣告唔可以作大事實</li>
+      <li><strong>唔使驚做唔晒：</strong>工作紙分「★ 必做」同「☆ 加碼」，學生做完 ★ 已達標</li>
+      <li><strong>準時小休：</strong>15:00 及 16:00 各休息 10 分鐘</li>
+    </ul>
+  </section>
 
-  <h2 class="sec-title">二、工作紙與參考答案</h2>
-  <div class="grid">
-    <div class="card">
-      <div><h3>學生個人工作紙（3 頁 A4 · 6 項階梯任務）</h3><p>高鷹架設計，清楚分開「★ 必做」與「☆ 快組加碼」，課前影印每人一份。</p></div>
-      <div class="btn-row">
-        <a class="btn-sec" href="worksheet-zh.pdf" target="_blank" rel="noopener">下載工作紙 PDF</a>
-        <a class="btn-sec" href="worksheet-zh.html" target="_blank" rel="noopener">開啟 HTML 版</a>
-      </div>
-    </div>
-    <div class="card">
-      <div><h3>教師工作紙參考答案（含任務四 4 款範例 ＋ 8 分 Rubric）</h3><p>逐題備齊完整示範答案、4 款商業分析類型對照與獨立 8 分評分準則。</p></div>
-      <div class="btn-row">
-        <a class="btn-sec" href="teacher-answer-key.pdf" target="_blank" rel="noopener">開啟答案 PDF</a>
-        <a class="btn-sec" href="teacher-answer-key.html" target="_blank" rel="noopener">開啟 HTML 版</a>
-      </div>
-    </div>
-    <div class="card">
-      <div><h3>線上學生互動頁（堂上投影示範 / 學生課後重溫）</h3><p>前往 <code>2026-12-16/</code> 學生公開主頁（學生頁不會連結到教師專區）。</p></div>
-      <a class="btn-sec" href="../" target="_blank" rel="noopener">前往學生互動頁</a>
-    </div>
-  </div>
-
-  <h2 class="sec-title">三、品質驗收記錄</h2>
-  <div class="grid">
-    <div class="card">
-      <div><h3>全套課件驗收記錄（一頁總結）</h3><p>記錄 60 頁簡報×講稿對齊、YouTube 連結實測、逐頁用時 180 分鐘與自動化 QA 結果。</p></div>
-      <div class="btn-row">
-        <a class="btn-sec" href="acceptance-record.pdf" target="_blank" rel="noopener">開啟驗收 PDF</a>
-        <a class="btn-sec" href="acceptance-record.html" target="_blank" rel="noopener">開啟 HTML 版</a>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    HKIT APL AI 應用學習 · 2.4 AI 與行銷 第 1 堂教師線上專區（2026-12-16）
-  </footer>
+  <details class="more">
+    <summary>其他備用檔案（有需要才展開）</summary>
+    <ul>
+      <li><a href="timetable.html" target="_blank" rel="noopener">三小時時間表（附 60 頁逐頁用時）</a></li>
+      <li><a href="page-guide.html" target="_blank" rel="noopener">逐頁派工作紙指引</a></li>
+      <li><a href="../" target="_blank" rel="noopener">線上學生頁（堂上示範／課後重溫）</a></li>
+      <li><a href="worksheet-zh.html" target="_blank" rel="noopener">工作紙 HTML 版</a> ｜ <a href="teacher-answer-key.html" target="_blank" rel="noopener">參考答案 HTML 版</a></li>
+      <li><a href="acceptance-record.pdf" target="_blank" rel="noopener">課件驗收記錄 PDF</a></li>
+    </ul>
+  </details>
 </main>
 </body>
 </html>
