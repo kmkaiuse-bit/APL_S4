@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APL 2.4 第 1 堂｜AI 行銷大師賽</title>
+<style>
+:root{
+  --topbar:#123d32;
+  --ink:#162e28;
+  --muted:#52645d;
+  --green:#176d50;
+  --green-dark:#10523c;
+  --bg:#f2f7f3;
+  --pale:#eaf3ef;
+  --border:#cbded0;
+  --warn-bg:#fff6df;
+  --warn-border:#b77a1d;
+  --red:#a04a2a;
+  --red-bg:#fdf2ee;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.65 "Microsoft JhengHei","PingFang HK",sans-serif;
+}
+header.topbar{
+  background:var(--topbar);
+  color:#fff;
+  padding:14px 20px;
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topbar-kicker{font-size:14px;opacity:.9;margin:0}
+.topbar-title{font-size:24px;font-weight:700;margin:2px 0 0}
+.topbar-badge{
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:14px;
+  font-weight:700;
+}
+main{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+.notice{
+  background:var(--warn-bg);
+  border-left:5px solid var(--warn-border);
+  padding:12px 15px;
+  border-radius:6px;
+  margin-bottom:16px;
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin:16px 0;
+}
+h2{margin:0 0 10px;font-size:21px;color:var(--topbar)}
+h3{margin:14px 0 6px;font-size:18px;color:var(--green)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.link-btn{
+  font:inherit;
+  font-weight:700;
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+  display:inline-block;
+  text-decoration:none;
+}
+button:hover,.link-btn:hover{background:var(--green-dark)}
+button.secondary{
+  background:#e3eee6;
+  color:#173b30;
+  border:1px solid #9bb6a2;
+}
+button.secondary:hover{background:#d4e5d9}
+button.scenario-btn[aria-pressed="true"],button.toggle-btn[aria-pressed="true"]{
+  background:var(--topbar);
+  color:#fff;
+  border-color:var(--topbar);
+}
+.scenario-desc{
+  margin:12px 0 0;
+  padding:12px 14px;
+  background:var(--pale);
+  border-radius:7px;
+  border:1px solid var(--border);
+}
+pre.prompt-box{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#f7fbf8;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:14px;
+  margin:10px 0;
+  font:16px/1.6 "Microsoft JhengHei",sans-serif;
+}
+.status{
+  min-height:1.4em;
+  font-weight:700;
+  color:var(--green);
+  margin:6px 0 0;
+}
+.demo-box{
+  margin-top:12px;
+  padding:14px;
+  border-radius:8px;
+  background:#f8faf9;
+  border:1px dashed #6b8d7e;
+}
+.demo-warn{
+  display:inline-block;
+  background:var(--warn-bg);
+  color:#6c4507;
+  border:1px solid #d4a64a;
+  font-size:13.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:5px;
+  margin-bottom:8px;
+}
+.checklist{list-style:none;padding:0;margin:12px 0}
+.checklist li{
+  padding:10px 12px;
+  margin:8px 0;
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
+.summary-badge{
+  padding:12px 14px;
+  border-radius:7px;
+  background:var(--pale);
+  border:1px solid #89b39d;
+  font-weight:700;
+  margin-top:10px;
+}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.mini-card{
+  background:#f8fbf9;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+}
+.stance-card{
+  margin-top:12px;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+.stance-weak{background:var(--red-bg);border-color:#dfb0a1}
+.stance-strong{background:var(--pale);border-color:#93beab}
+.quiz-item{
+  background:#f8fbf9;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  margin:10px 0;
+}
+.quiz-ans{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:6px;
+  background:var(--pale);
+  color:#104635;
+  font-weight:700;
+}
+.tbc-controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+.tbc-controls input,.tbc-controls select{
+  font:inherit;
+  padding:8px 10px;
+  border:1px solid #9bb6a2;
+  border-radius:6px;
+  background:#fff;
+}
+.tbc-controls input{flex:1 1 240px;min-width:0}
+.tbc-col h4{margin:0 0 8px;color:var(--topbar);font-size:16px}
+.tbc-col ul{margin:0;padding-left:18px;font-size:15px}
+.tbc-col li{margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  main{padding:12px 12px 32px}
+  .topbar-title{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="topbar-kicker">HKIT APL 應用學習｜Module 2 · 2.4 AI 與行銷 · 第 1 堂</p>
+      <h1 class="topbar-title">AI 行銷大師賽（教師投影示範台 × 課後自學頁）</h1>
+    </div>
+    <span class="topbar-badge">唯一正式功課：紙本工作紙</span>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>課堂模式提醒（Zero-Distraction Live Demo）：</strong>全堂由<strong>老師在大螢幕操作示範</strong>並帶領全班討論，同學<strong>全程不開電腦／手機</strong>，只需小組口頭討論並手寫進<strong>三頁紙本工作紙</strong>（課後可用本頁重溫示範與已核實影片）。
+  </div>
+
+  <section class="panel" aria-labelledby="sec-scenario">
+    <h2 id="sec-scenario">先選示範產品情境（Prompt 自動套用）</h2>
+    <p>堂上大螢幕固定示範「芥末朱古力棒」；同學紙本任務三至六一律獨立遷移做校方指定「福利社榴槤口味洋芋片」（禁止照抄螢幕範例）：</p>
+    <div class="row" role="group" aria-label="產品行銷情境切換">
+      <button type="button" class="secondary scenario-btn" data-scenario="wasabi" aria-pressed="true">芥末朱古力棒（大螢幕示範預設）</button>
+      <button type="button" class="secondary scenario-btn" data-scenario="durian" aria-pressed="false">福利社榴槤口味洋芋片（紙本獨立遷移｜課後參考）</button>
+    </div>
+    <div id="scenarioDesc" class="scenario-desc"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step1">
+    <h2 id="sec-step1">Step 1｜複製 Prompt A 問 Gemini（先定 Persona → 標語 → 海報視覺描述）</h2>
+    <p>不直接寫「幫我寫廣告」，而是把 <strong>14–17 歲具體生活場景、5 句幽默標語、Canva 四欄海報描述</strong>一次放進 Prompt：</p>
+    <pre id="promptAText" class="prompt-box"></pre>
+    <div class="row">
+      <button type="button" id="copyPromptABtn">複製 Prompt A</button>
+      <a class="link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini</a>
+      <button type="button" class="secondary" id="toggleDemoABtn" aria-expanded="false" aria-controls="demoABox">教師一鍵示範（Prompt A 參考輸出）</button>
+    </div>
+    <p id="statusA" class="status" aria-live="polite"></p>
+    <div id="demoABox" class="demo-box" hidden>
+      <span class="demo-warn">教學示範參考，非即時 AI 生成（課室網絡受限或對照用）</span>
+      <div id="demoAContent"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step2">
+    <h2 id="sec-step2">Step 2｜複製 Prompt B 追問合規與實數 ＋ 5 項 AI 體檢表</h2>
+    <p>收到 Gemini 第一輪回覆後，<strong>在同一對話繼續貼上 Prompt B</strong>，逼 AI 自查誇大保證句、補出必收營運實數與反制指標，並對照下方 5 項體檢表勾選於紙本<strong>任務二 B</strong>（不須抄螢幕句子）：</p>
+    <pre id="promptBText" class="prompt-box"></pre>
+    <div class="row">
+      <button type="button" id="copyPromptBBtn">複製 Prompt B</button>
+      <button type="button" class="secondary" id="toggleDemoBBtn" aria-expanded="false" aria-controls="demoBBox">教師一鍵示範（Prompt B 顧問追問對照）</button>
+    </div>
+    <p id="statusB" class="status" aria-live="polite"></p>
+    <div id="demoBBox" class="demo-box" hidden>
+      <span class="demo-warn">教學示範參考，非即時 AI 生成</span>
+      <div id="demoBContent"></div>
+    </div>
+
+    <h3>AI 行銷數據界線體檢表（教師投影全班舉手核對，課後可自測）</h3>
+    <ul class="checklist" id="biasChecklist">
+      <li><label><input type="checkbox" data-tag="本店真實成本／進貨實數"><span>1. 第一輪有否主動提供「這間店」的<strong>真實進貨成本／定價毛利</strong>實數？</span></label></li>
+      <li><label><input type="checkbox" data-tag="必收轉換率與反制指標"><span>2. 有否列出開賣前必先收集的<strong>真實試食轉換率與反制指標</strong>（如回購率、棄食負評）？</span></label></li>
+      <li><label><input type="checkbox" data-tag="顯性與隱性數據盲區"><span>3. 有否主動分清<strong>顯性試食資料</strong>與線下小店缺乏網購<strong>隱性行為數據</strong>之盲區？</span></label></li>
+      <li><label><input type="checkbox" data-tag="主動剔除誇大保證句"><span>4. 有否自動把關剔除「<strong>保證全班成為焦點／一定無敵</strong>」這類無法查證的保證句？</span></label></li>
+      <li><label><input type="checkbox" data-tag="代決最貼校規與受眾底線"><span>5. 有否代你決定哪一句標語最符合<strong>本校學生實際接受度與校規底線</strong>？</span></label></li>
+    </ul>
+    <div id="checklistSummary" class="summary-badge" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sec-step3">
+    <h2 id="sec-step3">Step 3｜標語改寫三步曲 × 反思對照 × 不計分 Quiz × TBC 問題牆</h2>
+    <h3>廣告道德把關：發現 AI 寫出誇大句，即用三步改寫</h3>
+    <div class="grid3">
+      <div class="mini-card">
+        <strong>① 刪絕對詞</strong>
+        <p>立即刪走「保證、絕對、100%、第一、全班一定……」等無法證明字眼。</p>
+      </div>
+      <div class="mini-card">
+        <strong>② 補限制條件</strong>
+        <p>加上真實場景或限制（如「限量試食裝」「適合放學戶外分享」）。</p>
+      </div>
+      <div class="mini-card">
+        <strong>③ 緊扣真實口感</strong>
+        <p>改回寫實味道、香脆口感、獨立細包裝或有趣對白，令顧客言行一致。</p>
+      </div>
+    </div>
+
+    <h3>百字個人反思寫作對照（針對福利社「榴槤口味洋芋片」）</h3>
+    <div class="row" role="group" aria-label="反思高分與失分對照切換">
+      <button type="button" class="secondary toggle-btn" data-stance="strong" aria-pressed="true">查看高分示例：緊扣 Persona＋實數＋改寫把關</button>
+      <button type="button" class="secondary toggle-btn" data-stance="weak" aria-pressed="false">查看常見失分：空談 AI 好方便</button>
+    </div>
+    <div id="stanceDisplay" class="stance-card stance-strong"></div>
+
+    <h3>S52 課堂不計分 Quiz 投影核對（全班舉手或亮 ABCD 卡，不計分）</h3>
+    <div class="quiz-item">
+      <div><strong>Q1｜</strong>「買尿布的人經常買啤酒」代表做生意只要見到數據關聯，就必定適用任何學校福利社或小店？</div>
+      <button type="button" class="secondary quiz-toggle" data-target="q1ans" style="margin-top:8px">揭曉 Q1 要點</button>
+      <div id="q1ans" class="quiz-ans" hidden>錯！關聯 ≠ 因果；數據規律受客群與生活場景限制，照搬會變成數據雜訊。</div>
+    </div>
+    <div class="quiz-item">
+      <div><strong>Q2｜</strong>如果 AI 幫「榴槤洋芋片」寫出「保證全班食完一定愛上」，這句可以直印海報嗎？</div>
+      <button type="button" class="secondary quiz-toggle" data-target="q2ans" style="margin-top:8px">揭曉 Q2 要點</button>
+      <div id="q2ans" class="quiz-ans" hidden>不合規！屬無法支撐結果的誇大保證句，涉及虛假商品說明風險；應改寫為真實口感與戶外分享場景。</div>
+    </div>
+    <div class="quiz-item">
+      <div><strong>Q3｜</strong>想公平測試 A、B 兩句標語邊句有效，A/B 測試最核心的條件是什麼？</div>
+      <button type="button" class="secondary quiz-toggle" data-target="q3ans" style="margin-top:8px">揭曉 Q3 要點</button>
+      <div id="q3ans" class="quiz-ans" hidden>一次只改一個變因（如海報底色與價格不變，只改標語字句）＋ 隨機分流及等夠樣本量。</div>
+    </div>
+
+    <h3>S53｜5′ 全班 TBC 問題牆投影板（把未明疑問現場分類，不亂猜數字）</h3>
+    <div class="tbc-controls">
+      <input type="text" id="tbcInput" placeholder="輸入同學提問（例：福利社最少要入貨幾箱？／A/B 要問幾多人先夠？）" aria-label="問題內容">
+      <select id="tbcCat" aria-label="問題分類">
+        <option value="now">① 課內即答（概念／規則）</option>
+        <option value="tbc">② 待查證（TBC）清單（下堂跟進）</option>
+        <option value="next">③ 超出本堂（2.4 第 2、3 堂）</option>
+      </select>
+      <button type="button" id="addTbcBtn">加入問題牆</button>
+    </div>
+    <div class="grid3">
+      <div class="mini-card tbc-col">
+        <h4>① 課內即答</h4>
+        <ul id="tbcNowList">
+          <li>顯性試食問卷 vs 隱性行為觀察如何區分？</li>
+          <li>為什麼 A/B 測試不可同時改標語又改顏色？</li>
+        </ul>
+      </div>
+      <div class="mini-card tbc-col">
+        <h4>② 待查證（TBC）</h4>
+        <ul id="tbcLaterList">
+          <li>學校福利社每次進貨最少箱數與真實進貨價</li>
+          <li>同學與老師對課室氣味投訴的實際容忍門檻</li>
+        </ul>
+      </div>
+      <div class="mini-card tbc-col">
+        <h4>③ 預留 2.4 第 2、3 堂</h4>
+        <ul id="tbcNextList">
+          <li>如何用 AI 角色扮演顧客模擬訪談及出問卷？</li>
+          <li>怎樣用圖片生成工具把海報構圖變成成品？</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>本堂已實測可播影片資源（全部於香港瀏覽器核對無地區封鎖）</h3>
+    <ul>
+      <li>本地粵語實戰：MANOS 梅豪（2020-11-12）<a href="https://www.youtube.com/watch?v=oxxs5dyaAwI" target="_blank" rel="noopener">《【網上創業】點樣做Persona？》</a>（03:38｜重點 00:00–00:53, 01:09–03:38）</li>
+      <li>海外法規對照：Sue &amp; Settle（2026-08-15）<a href="https://www.youtube.com/watch?v=IS18yP8ZKsA" target="_blank" rel="noopener">《How One Guy Sued Red Bull For $13 Million》</a>（05:40｜重點 00:00–02:50；SBS / NBC4 / LawsuitWatch 核實約 1,300 萬美元和解，Red Bull 否認不當）</li>
+      <li>海外傳播理論：FightMediocrity（2015-08-14）<a href="https://www.youtube.com/watch?v=HfSs_hOAkzY" target="_blank" rel="noopener">《6 Reasons Things Go Viral – Contagious》</a>（08:07）</li>
+      <li>海外實驗方法：Business Microlearning（2026-05-10）<a href="https://www.youtube.com/watch?v=hXEuj-jcUWY" target="_blank" rel="noopener">《A/B Testing - How to Run Experiments》</a>（06:30）</li>
+      <li>香港監管與私隱原則：第 362 章《商品說明條例》、第 486 章《個人資料（私隱）條例》及 PCPD（2024）<a href="https://www.pcpd.org.hk/tc_chi/resources_centre/publications/files/ai_protection_framework.pdf" target="_blank" rel="noopener">《AI 個人資料保障模範框架》PDF</a></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var SCENARIOS = {
+    wasabi: {
+      label: "芥末朱古力棒（大螢幕示範）",
+      desc: "<strong>示範背景：</strong>孫老師基準示例產品。推銷給 14–17 歲放學想買「搞笑又可打卡炫耀」零食的香港中學生。老師用這組情境在主螢幕示範 Prompt A 與 Prompt B；同學紙本任務三至六請強制切換至「福利社榴槤口味洋芋片」。",
+      promptA: "你是創意文案與行銷設計助理。我們正在推銷一款香港中學生試食用的「芥末朱古力棒」，目標客群是 14 至 17 歲、放學想買「夠搞笑又可以打卡炫耀」零食的青少年。\n請你：\n1. 寫 5 句語氣鮮明、帶校園幽默感的繁體中文廣告標語（可用誇張修辭）；\n2. 為最吸引的一句，描述一幅可直接交給 Canva 套版的宣傳海報視覺畫面（列出主體動作、背景、主要色調與文字排位）。",
+      promptB: "剛才生成的標語與視覺畫面很吸睛，但我們還未投入本店真實成本與試食數據。\n請你以商業數據分析與廣告合規顧問身份補充：\n1. 【誇大與合規風險】剛才 5 句中，哪些字眼（例如「保證全班成為焦點」「絕對無敵」）可能跨過「誇張語氣」變成難以查證的保證句？請示範如何刪絕對、改回真實口感與場景描述。\n2. 【開賣前必收真實數據＋反制指標】除了「點擊率／讚好數」或「覺得好笑」，店員正式印海報及進貨前必須先收集哪 3 組真實營運數據與反制指標（Counter-Metric）？\n3. 【人機界線】在上述「定客群 → 出標語 → 定視覺 → 查誇大 → 拍板投放」之中，哪幾步可由 AI 加速，哪 2 步必須由人親自判斷與承責？",
+      demoA: "<ul><li><strong>生成標語 5 句示範：</strong>① 一口芥末衝擊：同學都想問你吃甚麼！ ② <em>保證全班成為焦點！試過返唔到轉頭！</em> ③ 甜中帶刺，下課五分鐘的精神急救。 ④ 這條朱古力，只給敢開盲盒的你。 ⑤ 放學不無聊：先苦後甜的校園驚喜。</li><li><strong>Canva 海報視覺描述：</strong>主體為中學生咬下一半露出鮮綠芥末夾心的驚訝大特寫；背景是校園儲物櫃與漫畫閃電線條；主色調用深可可啡配螢光芥末綠；大字標語置頂 1/3 處，下方留白放價格與「試食限定」。</li><li><strong>教學審核焦點：</strong>注意第 ② 句夾雜了「保證全班成為焦點」這類無法查證的社交保證句，且全篇完全沒有進貨成本與試食回饋數據。</li></ul>",
+      demoB: "<ul><li><strong>【刪改誇大風險】</strong>「保證全班成為焦點」屬難以證實的結果承諾 → 改為可觀察體驗「一口微嗆芥末配黑朱古力，敢同朋友一齊試嗎？」</li><li><strong>【開賣前必收 3 組實數＋反制指標】</strong>(1) 每條進貨成本、售價及淨毛利；(2) 小息 20–30 位試食學生實際購買轉換率；(3) 反制指標：一週真實回購率與「太嗆棄食／覺得被誤導」負評宗數。</li><li><strong>【人機界線】</strong>AI 加速擴寫 5 句變體與構圖配色建議；<strong>人類教師／店員</strong>必須親自試味、核對成本毛利、剔除踩界保證字眼及對校規口碑負責。</li></ul>"
+    },
+    durian: {
+      label: "福利社榴槤口味洋芋片（紙本獨立遷移｜課後參考）",
+      desc: "<strong>課後練習提醒（堂上請勿直接抄寫）：</strong>學校福利社引進一款榴槤口味洋芋片，同學擔心在課室拆開氣味太重被投訴，亦擔心花零用錢中伏。請針對特定子客群（例如「放學操場／戶外露營重口味中學生」）思考如何破局。",
+      promptA: "你是創意文案與行銷設計助理。學校福利社正在推廣長期滯銷的「榴槤口味洋芋片」，目標客群鎖定為 15 至 17 歲、放學後在戶外球場或郊遊聚會想找重口味整蠱分享零食的中學生（刻意避開在課室進食怕臭的人群）。\n請你：\n1. 寫 5 句帶幽默感又不虛假保證的繁體中文廣告標語；\n2. 為最佳一句列出可直接套入 Canva 的海報視覺描述（主體動作、背景、主要色調與文字排位）。",
+      promptB: "請以商業數據分析與廣告合規顧問身份補充：\n1. 【誇大與氣味把關】剛才生成的句子有沒有暗含無法保證的社交或健康功效字眼？如何加上「建議戶外開包」的條件限制？\n2. 【福利社必收 3 組實數＋反制指標】不虛構數字，進貨與張貼海報前應先收哪 3 組試食轉換、毛利及課室氣味投訴指標？\n3. 【人機界線】為何「確定不賣給哪類同學」與「核准在校內張貼」一定要由人拍板？",
+      demoA: "<ul><li><strong>參考標語方向：</strong>「敢唔敢操場拆一包？脆片一開，半個籃球場知你食緊重口味！」「專為榴槤鐵粉準備的放學冒險包（建議戶外開包，課室慎入）」。</li><li><strong>海報構圖重點：</strong>操場長椅背景＋朋友捏鼻大笑同時伸手搶薯片的生動場面；暖金榴槤黃配黑黃警戒條紋；左上大字標語、右下寫明「限量試食裝・建議戶外享用」。</li></ul>",
+      demoB: "<ul><li><strong>【合規把關】</strong>不寫「全校榴槤迷必搶」或「保證一吃上癮」，改寫真實果粉風味與限戶外分享條件。</li><li><strong>【福利社實數＋反制指標】</strong>20 人小息試吃肯自掏腰包購買率、每包淨毛利，搭配「課室氣味投訴宗數」與「試完不回購比率」。</li><li><strong>【人機界線】</strong>AI 無法親自試味，亦無權判斷校方與同學對課室氣味的容忍紅線。</li></ul>"
+    }
+  };
+
+  var STANCES = {
+    strong: {
+      cls: "stance-card stance-strong",
+      html: "<h4>高分反思示例（緊扣榴槤 Persona ＋ 實數反制指標 ＋ 改寫把關）</h4><p>「為推廣福利社榴槤口味洋芋片，我先把目標客群收窄為『放學在籃球場想買刺激分享零食的榴槤控中學生』，刻意排除在課室溫書的同學。雖然 AI 在 10 秒內生成多句搞笑標語與醒目配色建議，但初稿誤寫了『保證全班圍過來吃』這類無法證實的誇大保證，亦缺乏真實成本與退買風險。因此我人手刪去『保證』改為『建議操場開包的酥脆榴槤挑戰』，並在開賣前先收集 20 人試食購買率，同時以『課室氣味投訴宗數』作反制指標，確保創意不會傷害校內口碑。」（約 178 字）</p>"
+    },
+    weak: {
+      cls: "stance-card stance-weak",
+      html: "<h4>較弱反思示例（容易在 Rubric 失分）</h4><p>「我覺得 AI 寫廣告很厲害又很快，幫我一下子想出很多好笑的榴槤薯片句子，海報看起來也很吸引。以後商戶只要把產品交給 AI 寫文案和設計，就能馬上賣出很多貨。」</p><p><strong>失分原因：</strong>(1) 完全沒有提及具體榴槤 Persona 與場景排除；(2) 沒有提顯性／隱性數據或反制指標；(3) 沒有寫出如何刪去 AI 誇大保證句與人機承責界線。</p>"
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function renderScenario(key) {
+    var s = SCENARIOS[key];
+    $("scenarioDesc").innerHTML = s.desc;
+    $("promptAText").textContent = s.promptA;
+    $("promptBText").textContent = s.promptB;
+    $("demoAContent").innerHTML = s.demoA;
+    $("demoBContent").innerHTML = s.demoB;
+    document.querySelectorAll(".scenario-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.scenario === key));
+    });
+    $("statusA").textContent = "";
+    $("statusB").textContent = "";
+  }
+
+  function renderStance(kind) {
+    var obj = STANCES[kind];
+    var box = $("stanceDisplay");
+    box.className = obj.cls;
+    box.innerHTML = obj.html;
+    document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.stance === kind));
+    });
+  }
+
+  function updateChecklistSummary() {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#biasChecklist input[type=checkbox]"));
+    var unchecked = boxes.filter(function (cb) { return !cb.checked; }).map(function (cb) { return cb.dataset.tag; });
+    var summary = $("checklistSummary");
+    if (unchecked.length === 0) {
+      summary.innerHTML = "<strong>5 項已全部核實檢視！</strong>請在紙本「任務二 C」寫低 1 句你對 AI 輸出「接受／反駁／待查」的裁決，以及 2 組必收實數與反制指標！";
+    } else {
+      summary.innerHTML = "目前尚未通過／欠缺 <strong>" + unchecked.length + " 項</strong>（" + unchecked.join("、") + "）——先在紙本「任務二 B」勾選實況，再把最關鍵補救寫入「任務二 C」！";
+    }
+  }
+
+  function copyText(text, statusId) {
+    var target = $(statusId);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        target.textContent = "已複製到剪貼簿，可直接貼到 Gemini。";
+      }).catch(function () {
+        fallbackCopy(text, target);
+      });
+    } else {
+      fallbackCopy(text, target);
+    }
+  }
+
+  function fallbackCopy(text, target) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    target.textContent = ok ? "已複製到剪貼簿，可直接貼到 Gemini。" : "未能自動複製，請手動選取上方文字按 Ctrl+C。";
+  }
+
+  document.querySelectorAll(".scenario-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderScenario(btn.dataset.scenario); });
+  });
+
+  document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderStance(btn.dataset.stance); });
+  });
+
+  $("copyPromptABtn").addEventListener("click", function () {
+    copyText($("promptAText").textContent, "statusA");
+  });
+  $("copyPromptBBtn").addEventListener("click", function () {
+    copyText($("promptBText").textContent, "statusB");
+  });
+
+  $("toggleDemoABtn").addEventListener("click", function () {
+    var box = $("demoABox");
+    var nextHidden = !box.hidden;
+    box.hidden = nextHidden;
+    $("toggleDemoABtn").setAttribute("aria-expanded", String(!nextHidden));
+  });
+  $("toggleDemoBBtn").addEventListener("click", function () {
+    var box = $("demoBBox");
+    var nextHidden = !box.hidden;
+    box.hidden = nextHidden;
+    $("toggleDemoBBtn").setAttribute("aria-expanded", String(!nextHidden));
+  });
+
+  document.querySelectorAll("#biasChecklist input[type=checkbox]").forEach(function (cb) {
+    cb.addEventListener("change", updateChecklistSummary);
+  });
+
+  document.querySelectorAll(".quiz-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ans = $(btn.dataset.target);
+      ans.hidden = !ans.hidden;
+    });
+  });
+
+  $("addTbcBtn").addEventListener("click", function () {
+    var input = $("tbcInput");
+    var txt = input.value.trim();
+    if (!txt) return;
+    var cat = $("tbcCat").value;
+    var ul = $(cat === "now" ? "tbcNowList" : cat === "tbc" ? "tbcLaterList" : "tbcNextList");
+    var li = document.createElement("li");
+    li.textContent = txt;
+    ul.appendChild(li);
+    input.value = "";
+  });
+
+  renderScenario("wasabi");
+  renderStance("strong");
+  updateChecklistSummary();
+})();
+</script>
+</body>
+</html>
