@@ -14,8 +14,9 @@ body{margin:0;font:16px/1.6 "Microsoft JhengHei",sans-serif;color:#162e28;backgr
 .grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 16px}
 @media (max-width:640px){.grid-2x2{grid-template-columns:1fr}}
 .card{background:#fff;border:1.5px solid #cbded0;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(18,61,50,.06)}
-.card h2{margin:0 0 6px;font-size:18px;color:#123d32}
-.card p{margin:0;font-size:14.5px;color:#415850}
+.card h2{margin:0 0 8px;font-size:18px;color:#123d32}
+.card p{margin:4px 0 0;font-size:14px;color:#415850;line-height:1.55}
+.card p strong{color:#123d32}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .btn-main{display:inline-block;background:#008162;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;font-size:15px}
 .btn-main:hover{background:#006950}
@@ -45,7 +46,8 @@ details.more a{color:#007a5c;font-weight:700}
     <div class="card">
       <div>
         <h2>1. 投影簡報（60 頁 PDF）</h2>
-        <p>全螢幕即播，裡面影片直接撳就跳去指定時間。</p>
+        <p><strong>有咩用：</strong>上堂投影俾學生睇嘅主簡報（免安裝 PowerPoint、不走版）。</p>
+        <p><strong>點樣用：</strong>全螢幕播放，見到影片頁直接撳綠色掣跳去 YouTube 指定時間；要改字或睇備忘可下載 PowerPoint 版。</p>
       </div>
       <div class="actions">
         <a class="btn-main" href="slides-60.pdf" target="_blank" rel="noopener">開啟簡報 PDF →</a>
@@ -56,7 +58,8 @@ details.more a{color:#007a5c;font-weight:700}
     <div class="card">
       <div>
         <h2>2. 講台提示卡（PDF）</h2>
-        <p>印出嚟拎上手，每頁有建議時間、重點同提問。</p>
+        <p><strong>有咩用：</strong>濃縮全 60 頁重點、時間分配同提問，幫你控制 3 小時節奏。</p>
+        <p><strong>點樣用：</strong>課前印出嚟放講台邊講邊睇；想預先睇晒每頁完整對白，可開旁邊「完整逐字稿」。</p>
       </div>
       <div class="actions">
         <a class="btn-main" href="teacher-cue-cards.pdf" target="_blank" rel="noopener">開啟提示卡 PDF →</a>
@@ -67,7 +70,8 @@ details.more a{color:#007a5c;font-weight:700}
     <div class="card">
       <div>
         <h2>3. 學生工作紙（3 頁 A4）</h2>
-        <p>課前影印每人一份；紙本係唯一交收，學生唔使開電腦。</p>
+        <p><strong>有咩用：</strong>學生今日唯一要交嘅課堂評核，已分好「★ 必做」同「☆ 加碼」。</p>
+        <p><strong>點樣用：</strong>課前影印每人一份，堂上收齊紙本即可；對答案或改卷時開旁邊「教師參考答案」。</p>
       </div>
       <div class="actions">
         <a class="btn-main" href="worksheet-zh.pdf" target="_blank" rel="noopener">下載工作紙 PDF →</a>
@@ -78,7 +82,8 @@ details.more a{color:#007a5c;font-weight:700}
     <div class="card">
       <div>
         <h2>4. 教師操作台（播片＋示範）</h2>
-        <p>4 條片逐段撳就播；AI 示範已寫好現成結果，唔開 AI 都照教到。</p>
+        <p><strong>有咩用：</strong>集中 4 條影片分段連結同 AI 示範內容，方便即場切換。</p>
+        <p><strong>點樣用：</strong>播片直接撳時間碼跳段；S29–S32 示範照讀入面「離線參考」就教到，想試真 AI 亦只需按一鍵複製貼上。</p>
       </div>
       <div class="actions">
         <a class="btn-main" href="teacher-console.html" target="_blank" rel="noopener">開啟教師操作台 →</a>
@@ -98,11 +103,12 @@ details.more a{color:#007a5c;font-weight:700}
   <details class="more">
     <summary>其他備用檔案（有需要才展開）</summary>
     <ul>
-      <li><a href="timetable.html" target="_blank" rel="noopener">三小時時間表（附 60 頁逐頁用時）</a></li>
-      <li><a href="page-guide.html" target="_blank" rel="noopener">逐頁派工作紙指引</a></li>
-      <li><a href="../" target="_blank" rel="noopener">線上學生頁（堂上示範／課後重溫）</a></li>
-      <li><a href="worksheet-zh.html" target="_blank" rel="noopener">工作紙 HTML 版</a> ｜ <a href="teacher-answer-key.html" target="_blank" rel="noopener">參考答案 HTML 版</a></li>
-      <li><a href="acceptance-record.pdf" target="_blank" rel="noopener">課件驗收記錄 PDF</a></li>
+      <li><a href="timetable.html" target="_blank" rel="noopener">三小時時間表（附 60 頁逐頁用時）</a>：<strong>有咩用：</strong>一表睇晒 14:00–17:00 節奏與每頁分鐘｜<strong>點樣用：</strong>備課時掌握幾點講到邊頁同小休時間。</li>
+      <li><a href="page-guide.html" target="_blank" rel="noopener">逐頁派工作紙指引</a>：<strong>有咩用：</strong>標明邊幾頁講授、邊幾頁要學生動筆｜<strong>點樣用：</strong>唔肯定幾時叫學生填工作紙時開嚟對照。</li>
+      <li><a href="../" target="_blank" rel="noopener">線上學生頁（堂上示範／課後重溫）</a>：<strong>有咩用：</strong>學生公開重溫頁（不含教師檔案）｜<strong>點樣用：</strong>課後可把連結發去班群俾學生重溫，或堂上投影參考。</li>
+      <li><a href="worksheet-zh.html" target="_blank" rel="noopener">工作紙 HTML 版</a>：<strong>有咩用：</strong>網頁版工作紙｜<strong>點樣用：</strong>唔開 PDF 時可直接喺瀏覽器放大投影題目。</li>
+      <li><a href="teacher-answer-key.html" target="_blank" rel="noopener">參考答案 HTML 版</a>：<strong>有咩用：</strong>網頁版教師答案｜<strong>點樣用：</strong>用手機或平板巡堂對答案時開嚟睇。</li>
+      <li><a href="acceptance-record.pdf" target="_blank" rel="noopener">課件驗收記錄 PDF</a>：<strong>有咩用：</strong>課件檢查與時間核對摘要｜<strong>點樣用：</strong>只供存檔或主管查閱，上堂毋須開啟。</li>
     </ul>
   </details>
 </main>
